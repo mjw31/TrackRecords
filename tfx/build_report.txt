@@ -14,7 +14,7 @@
      4  relays given runners from likely lineup
     10  state honors (active records, DE #1)
      4  national champions
-     2  Penn Relays champions
+     3  Penn Relays champions
      6  All-American finishes
    318  relays still without runners
     12  relays moved to the other team (runners or time fit the other team)

@@ -67,6 +67,6 @@ only append. `scripts/milesplit_import.py` merges them at build time and skips a
 ## Rules that must not change
 - 300m/500m/600m/1000m are indoor-only events.
 - National champion / All-American honors count only Championship-section results (`scripts/national_web.py`).
-- Penn Relays champion badges count Championship of America wins only (`PENN_RELAYS_TITLES` in `scripts/national_web.py`).
+- Penn Relays champion badges count Championship of America relay wins and individual championship events, not section wins (`PENN_RELAYS_TITLES` in `scripts/national_web.py`).
 - State record badges are for **active** Delaware state records only (`scripts/state_web.py`).
 - The kiosk is always full screen; there is no full-screen button.
