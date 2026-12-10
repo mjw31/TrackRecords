@@ -160,7 +160,7 @@ meet_id,name,meet_date,season_id
 159,Independance,2002-04-19,3
 160,Red Lion,2002-04-22,3
 161,Westtown,2002-04-23,3
-162,PENN RELAYS,2002-04-25,3
+162,Penn Relays,2002-04-25,3
 163,Wilmington Christian,2002-04-26,3
 164,Tower Hill/St. Mark’s,2002-04-30,3
 165,Caravel,2002-05-02,3
@@ -225,7 +225,7 @@ meet_id,name,meet_date,season_id
 224,,2004-04-15,3
 225,Glasgow Invitational,2004-04-17,3
 226,Tower Hill/Westtown,2004-04-20,3
-227,PENN Relays,2004-04-22,3
+227,Penn Relays,2004-04-22,3
 228,,2004-04-29,3
 229,Twilight Relays,2004-05-01,3
 230,St. Mark’s & Rising Sun,2004-05-04,3
@@ -413,7 +413,7 @@ meet_id,name,meet_date,season_id
 412,Twilight Relays,2010-04-16,3
 413,Glasgow Invitational,2010-04-17,3
 414,West Chester Invitational,2010-04-21,3
-415,The Penn Relays,2010-04-22,3
+415,Penn Relays,2010-04-22,3
 416,First State Invitational,2010-05-01,3
 417,New Castle County Championships,2010-05-08,3
 418,New Castle County Championship,2010-05-08,3
@@ -450,7 +450,7 @@ meet_id,name,meet_date,season_id
 449,Westtown-Germantown Friends,2011-04-21,3
 450,St. Marks,2011-04-26,3
 451,Westtown/Kennett,2011-04-29,3
-452,The Penn Relays,2011-04-29,3
+452,Penn Relays,2011-04-29,3
 453,Unionville Invitational,2011-04-30,3
 454,Westtown/Delco Christian,2011-05-02,3
 455,Henderson Invitational,2011-05-06,3
@@ -532,7 +532,7 @@ meet_id,name,meet_date,season_id
 531,Westtown School,2013-04-19,3
 532,Art Madric Invitational,2013-04-20,3
 533,Caravel Academy,2013-04-22,3
-534,PENN RELAYS,2013-04-25,3
+534,Penn Relays,2013-04-25,3
 535,Unionville Invitational,2013-04-27,3
 536,Henderson Invitational,2013-05-03,3
 537,Rich McKinnon Meet/Mt. Pleasant,2013-05-03,3
@@ -889,7 +889,7 @@ meet_id,name,meet_date,season_id
 888,"""Fords Classic, Haverford, PA""",2025-04-11,3
 889,Twilight Invitational,2025-04-16,3
 890,Bob Friday Warrior Invitational,2025-04-21,3
-891,PENN RELAYS,2025-04-24,3
+891,Penn Relays,2025-04-24,3
 892,Bob Behr Invitational,2025-04-26,3
 893,Track Night NYC,2025-05-02,3
 894,Puma International,2025-05-03,3
@@ -967,7 +967,7 @@ meet_id,name,meet_date,season_id
 966,Diamond State Relays,2004-04-03,3
 967,Adidas Outdoor Nationals,2004-06-19,3
 968,Diamond State Relays,2005-04-04,3
-969,PENN RELAYS,2005-04-28,3
+969,Penn Relays,2005-04-28,3
 970,Diamond State Relays,2006-04-01,3
 971,Penn Relays,2006-04-27,3
 972,Penn Relays,2006-04-28,3
@@ -980,41 +980,39 @@ meet_id,name,meet_date,season_id
 979,Penn Relays,2009-04-23,3
 980,Nike Outdoor National Championship,2009-06-19,3
 981,AI Relays,2010-03-26,3
-982,The Penn Relays,2010-04-23,3
-983,The Penn Relays,2010-04-24,3
+982,Penn Relays,2010-04-23,3
+983,Penn Relays,2010-04-24,3
 984,New Balance Indoor Nationals - NYC Armory,2011-03-13,2
-985,The Penn Relays,2011-04-28,3
+985,Penn Relays,2011-04-28,3
 986,New Balance Indoor Championship,2014-03-15,2
 987,DIAA State Championship,2014-05-17,3
 988,Penn Relays,2015-04-23,3
 989,Penn Relays,2016-04-28,3
 990,Penn Relays,2016-04-29,3
-991,PENN RELAYS,2017-04-27,3
-992,PENN RELAYS,2017-04-28,3
-993,PENN RELAYS,2019-04-27,3
+991,Penn Relays,2017-04-27,3
+992,Penn Relays,2017-04-28,3
+993,Penn Relays,2019-04-27,3
 994,Millrose Games Indoors,2024-02-11,2
 995,New Balance Indoor Nationals,2024-03-08,2
 996,Nike Indoor Nationals,2024-03-09,2
-997,PENN RELAYS,2025-04-25,3
-998,Penn relays,2025-04-25,3
-999,Penn Relays,2025-04-25,3
-1000,PENN RELAYS,2025-04-26,3
-1001,Penn Relays,2026-04-23,3
-1002,Penn Relays,2026-04-25,3
-1003,DISC RELAYS,,3
-1004,Indoor,,2
-1005,Bears High School Indoor Invitational,,2
-1006,Officials Hall of Fame Indoor Invitational,,2
-1007,DIAA State Indoor Championship - OTT Center,,2
-1008,University of Delaware Invitational,,3
-1009,"""Fords Classic, Haverford, PA""",,3
-1010,Twilight Invitational,,3
-1011,Bob Friday Warrior Invitational,,3
-1012,Tower Hill Indoor Invitational 1,,2
-1013,Ursinus Bear Indoor Invitational,,2
-1014,DISC Tower Hill Indoor Championship,,2
-1015,DIAA Indoor State Championship,,2
-1016,Salesianum/St.Mark's,,3
-1017,Twilight Relays,,3
-1018,New Castle County Championship,,3
-1019,Meet of Champions,,3
+997,Penn Relays,2025-04-25,3
+998,Penn Relays,2025-04-26,3
+999,Penn Relays,2026-04-23,3
+1000,Penn Relays,2026-04-25,3
+1001,DISC RELAYS,,3
+1002,Indoor,,2
+1003,Bears High School Indoor Invitational,,2
+1004,Officials Hall of Fame Indoor Invitational,,2
+1005,DIAA State Indoor Championship - OTT Center,,2
+1006,University of Delaware Invitational,,3
+1007,"""Fords Classic, Haverford, PA""",,3
+1008,Twilight Invitational,,3
+1009,Bob Friday Warrior Invitational,,3
+1010,Tower Hill Indoor Invitational 1,,2
+1011,Ursinus Bear Indoor Invitational,,2
+1012,DISC Tower Hill Indoor Championship,,2
+1013,DIAA Indoor State Championship,,2
+1014,Salesianum/St.Mark's,,3
+1015,Twilight Relays,,3
+1016,New Castle County Championship,,3
+1017,Meet of Champions,,3

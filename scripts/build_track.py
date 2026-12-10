@@ -10,6 +10,13 @@ C = pickle.load(open('tfx/clean.pkl', 'rb'))
 indiv, relays = C['indiv'], C['relays']
 report = Counter()
 
+# one spelling for the Penn Relays ("The Penn Relays", "PENN RELAYS", "Penn relays" -> "Penn Relays")
+import re as _re
+for _r in indiv + relays:
+    if _r.get('meet') and _re.fullmatch(r'(the\s+)?penn\s+relays(\s+carnival)?', _r['meet'].strip(), _re.I):
+        if _r['meet'] != 'Penn Relays': report['Penn Relays meet names standardised'] += 1
+        _r['meet'] = 'Penn Relays'
+
 # ---------------- national-meet results found online (athletes often entered as "Adrenaline TC")
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import pandas as _pd

@@ -1,3 +1,4 @@
+    45  Penn Relays meet names standardised
     21  national-meet results added from published results
      5  national-meet relays added from published results
     20  events added
@@ -20,7 +21,7 @@
     12  relays moved to the other team (runners or time fit the other team)
   8537  relay legs recorded
   8465  relay legs linked to an athlete
-  1019  meets
+  1017  meets
 Ariana Hernandez (results) = Arianna Hernandez (titles)
 Nick Robinson: titles list class of 2016, results imply 2015
 Nicolas Pizarro (results) = Nic Pizarro (titles)
