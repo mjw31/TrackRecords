@@ -2,7 +2,7 @@
 import sys
 from streamlit.testing.v1 import AppTest
 ok = True
-for page in ("board.py", "titles.py", "leaderboards.py"):
+for page in ("board.py", "titles.py"):
     at = AppTest.from_file(f"../streamlit_app/{page}", default_timeout=120).run()
     text = " ".join(str(getattr(e, "value", "")) for e in at.main)
     frames = " ".join(df.value.astype(str).to_string() for df in at.dataframe)

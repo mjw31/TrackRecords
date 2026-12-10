@@ -52,6 +52,5 @@ iframe { border: 0; }
 nav = st.navigation([
     st.Page("board.py", title="Record board", default=True),
     st.Page("titles.py", title="State titles"),
-    st.Page("leaderboards.py", title="Lists and tables"),
 ], position="top")
 nav.run()
