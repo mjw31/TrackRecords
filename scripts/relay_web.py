@@ -86,3 +86,38 @@ WEB_LINEUPS += [
     ('2026-05-04', 'DISC', 'Boys', '4x400m Relay', 225.8, ['Gavin Blalock', 'Ayinde McLendon', 'Josiah Redman', 'Brayden Taylor'], 'https://de.milesplit.com/meets/746244-disc-conference-track-and-field-championship-2026/results/1296121/raw'),
     ('2026-05-04', 'DISC', 'Boys', '4x400m Relay', 309.57, ['Maxwell Mecha', 'Pheonix Henderson', 'Kevin Tier', 'Oliver Concavage'], 'https://de.milesplit.com/meets/746244-disc-conference-track-and-field-championship-2026/results/1296121/raw'),
 ]
+
+WEB_LINEUPS += [
+    # New Castle County 2025
+    ('2025-05-10', 'New Castle County', 'Girls', '4x200m Relay', 108.61, ['Arianna Montgomery', 'Cereniti Johnson', 'Jada Boothe', 'Karen Tanner'], 'https://de.milesplit.com/meets/681022-2025-new-castle-county-championships-2025/results/1171978/raw'),
+    ('2025-05-10', 'New Castle County', 'Boys', '4x200m Relay', 100.0, ['Noah Rodriguez', 'Ayinde McLendon', 'Julian Cooke', 'Gavin Blalock'], 'https://de.milesplit.com/meets/681022-2025-new-castle-county-championships-2025/results/1171978/raw'),
+    ('2025-05-10', 'New Castle County', 'Boys', '4x400m Relay', 205.52, ['Luke Kain', 'Ben Pizarro', 'Gavin Leffler', 'Jackson Downin'], 'https://de.milesplit.com/meets/681022-2025-new-castle-county-championships-2025/results/1171978/raw'),
+    ('2025-05-10', 'New Castle County', 'Girls', 'Sprint Medley Relay', 322.32, ['Harleen Syan', 'Mia Gordon', 'Brook Egan', 'Erica Davis'], 'https://de.milesplit.com/meets/681022-2025-new-castle-county-championships-2025/results/1171978/raw'),
+    ('2025-05-10', 'New Castle County', 'Boys', 'Sprint Medley Relay', 250.12, ['Paramvir Syan', 'Max Ferrell', 'Alex Reynolds-Austria', 'Oscar McKee'], 'https://de.milesplit.com/meets/681022-2025-new-castle-county-championships-2025/results/1171978/raw'),
+    ('2025-05-10', 'New Castle County', 'Girls', '4x800m Relay', 614.86, ['Mina Rugg', 'Valencia Esaka', 'Clare Minihan', 'Krissa Woods'], 'https://de.milesplit.com/meets/681022-2025-new-castle-county-championships-2025/results/1171978/raw'),
+    ('2025-05-10', 'New Castle County', 'Boys', '4x800m Relay', 480.95, ['Dylan McCarthy', 'Luke Kain', 'Jackson Downin', 'Ben Pizarro'], 'https://de.milesplit.com/meets/681022-2025-new-castle-county-championships-2025/results/1171978/raw'),
+    # Meet of Champions 2025
+    ('2025-05-20', 'Meet of Champions', 'Girls', '4x200m Relay', 113.05, ['Camille Johnson', 'Aziza Prince', 'Jordan Cooke', 'Arianna Montgomery'], 'https://de.milesplit.com/meets/689886-diaa-meet-of-champions-2025/results/1178494/raw'),
+    ('2025-05-20', 'Meet of Champions', 'Girls', '4x400m Relay', 232.6, ['Simone Bessong', 'Ruby Schwelm', 'Krissa Woods', 'Cereniti Johnson'], 'https://de.milesplit.com/meets/689886-diaa-meet-of-champions-2025/results/1178494/raw'),
+    ('2025-05-20', 'Meet of Champions', 'Boys', '4x400m Relay', 204.44, ['Ayinde McLendon', 'Luke Kain', 'Ben Pizarro', 'Jackson Downin'], 'https://de.milesplit.com/meets/689886-diaa-meet-of-champions-2025/results/1178494/raw'),
+    # Twilight 2025
+    ('2025-04-16', 'Twilight', 'Boys', 'Swedish Medley Relay', 130.23, ['Jaden Brown', 'Gavin Conlan', 'Jackson Downin', 'Max Ferrell'], 'https://de.milesplit.com/meets/662223-twilight-invitational-2025/results/1150183/raw'),
+    ('2025-04-16', 'Twilight', 'Girls', 'Sprint Medley Relay', 335.04, ['Taryn Kanemori', 'Erica Davis', 'Jordan Cooke', 'Brook Egan'], 'https://de.milesplit.com/meets/662223-twilight-invitational-2025/results/1150183/raw'),
+    ('2025-04-16', 'Twilight', 'Boys', '4x1600m Relay', 1328.36, ['Oscar McKee', 'Alex Reynolds-Austria', 'Gavin Conlan', 'Jacob Politis'], 'https://de.milesplit.com/meets/662223-twilight-invitational-2025/results/1150183/raw'),
+    ('2025-04-16', 'Twilight', 'Girls', 'Distance Medley Relay', 858.56, ['Mina Rugg', 'Krissa Woods', 'Joy Guo', 'Clare Minihan'], 'https://de.milesplit.com/meets/662223-twilight-invitational-2025/results/1150183/raw'),
+    # AI Relays 2019
+    ('2019-03-22', 'AI Relays', 'Girls', '4x100m Relay', 62.15, ['Aine Halligan', 'Catherine Manning-Greene', 'Simone Minor', 'Anna Fisher'], 'https://de.milesplit.com/meets/341885-2019-tiger-field-and-track-relays-2019/results/634150/raw'),
+    ('2019-03-22', 'AI Relays', 'Girls', '4x200m Relay', 130.79, ['Mia Farina', 'Catherine Manning-Greene', 'Anna Fisher', 'Simone Minor'], 'https://de.milesplit.com/meets/341885-2019-tiger-field-and-track-relays-2019/results/634150/raw'),
+    ('2019-03-22', 'AI Relays', 'Girls', 'Swedish Medley Relay', 163.72, ['Mia Farina', 'Delaney Campanelli', 'Kimmi Woods', 'Simone Minor'], 'https://de.milesplit.com/meets/341885-2019-tiger-field-and-track-relays-2019/results/634150/raw'),
+    ('2019-03-22', 'AI Relays', 'Girls', 'Sprint Medley Relay', 304.22, ['Charlotte Davey', 'Mia Farina', 'Martha Holler', 'Elaina Teklits'], 'https://de.milesplit.com/meets/341885-2019-tiger-field-and-track-relays-2019/results/634150/raw'),
+    ('2019-03-22', 'AI Relays', 'Girls', 'Distance Medley Relay', 842.15, ['Eirinn Sikes', 'Grace Mckelvey', 'Elaina Teklits', 'Julianna Barry'], 'https://de.milesplit.com/meets/341885-2019-tiger-field-and-track-relays-2019/results/634150/raw'),
+    ('2019-03-22', 'AI Relays', 'Boys', '4x100m Relay', 52.41, ['Chase Brothers', 'Darien Henderson', 'Michael Portale', 'Manvir Syan'], 'https://de.milesplit.com/meets/341885-2019-tiger-field-and-track-relays-2019/results/634150/raw'),
+    ('2019-03-22', 'AI Relays', 'Boys', '4x200m Relay', 105.09, ['Manvir Syan', 'Michael Portale', 'Omari Banks', 'Chase Brothers'], 'https://de.milesplit.com/meets/341885-2019-tiger-field-and-track-relays-2019/results/634150/raw'),
+    ('2019-03-22', 'AI Relays', 'Boys', '4x800m Relay', 519.05, ['Brendan Balthis', 'Nicholas Garrett', 'Declan McDonnell', 'Napoleon Hernandez'], 'https://de.milesplit.com/meets/341885-2019-tiger-field-and-track-relays-2019/results/634150/raw'),
+    ('2019-03-22', 'AI Relays', 'Boys', '4x800m Relay', 569.15, ['Brett Balthis', 'Luke Kaucic', 'Andre Latina', 'Sasha Latina'], 'https://de.milesplit.com/meets/341885-2019-tiger-field-and-track-relays-2019/results/634150/raw'),
+    ('2019-03-22', 'AI Relays', 'Boys', '4x1600m Relay', 1161.79, ['Brendan Balthis', 'Nicholas Garrett', 'Sasha Latina', 'Declan McDonnell'], 'https://de.milesplit.com/meets/341885-2019-tiger-field-and-track-relays-2019/results/634150/raw'),
+    ('2019-03-22', 'AI Relays', 'Boys', '4x1600m Relay', 1282.21, ['Brett Balthis', 'Patrick Harris', 'Andre Latina', 'Luke Kaucic'], 'https://de.milesplit.com/meets/341885-2019-tiger-field-and-track-relays-2019/results/634150/raw'),
+    ('2019-03-22', 'AI Relays', 'Boys', 'Swedish Medley Relay', 142.86, ['Cameron Wright', 'Jonah Thomas', 'Omari Banks', 'Ben Mongare'], 'https://de.milesplit.com/meets/341885-2019-tiger-field-and-track-relays-2019/results/634150/raw'),
+    ('2019-03-22', 'AI Relays', 'Boys', 'Sprint Medley Relay', 266.2, ['Napoleon Hernandez', 'Ben Mongare', 'Samuel Ginn', 'Darien Henderson'], 'https://de.milesplit.com/meets/341885-2019-tiger-field-and-track-relays-2019/results/634150/raw'),
+    ('2019-03-22', 'AI Relays', 'Boys', 'Distance Medley Relay', 813.86, ['Samuel Ginn', 'Locke Jones', 'Bijan Torres', 'Patrick Harris'], 'https://de.milesplit.com/meets/341885-2019-tiger-field-and-track-relays-2019/results/634150/raw'),
+]

@@ -6,8 +6,8 @@
     62  track athletes linked to existing records
     89  relay title legs given a full name (surname only on the sheet)
      0  relay title legs still surname only
-    59  relays given runners from published results
-     6  published line-ups with no matching relay
+    76  relays given runners from published results
+    17  published line-ups with no matching relay
      3  relays given runners from comments
      3  relays given runners from same race entered twice
      3  relays given runners from state title record
@@ -15,7 +15,7 @@
     10  state honors (active records, DE #1)
      4  national champions
      6  All-American finishes
-   335  relays still without runners
+   318  relays still without runners
     12  relays moved to the other team (runners or time fit the other team)
   8537  relay legs recorded
   8465  relay legs linked to an athlete
