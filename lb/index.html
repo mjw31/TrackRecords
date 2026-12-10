@@ -55,7 +55,7 @@ a{color:var(--gold2)}
     <button class="brand" id="homeBtn" aria-label="Back to the records board"><img class="logo" src="logo.png" alt="" onerror="this.remove()"><b>TATNALL</b><span>Track &amp; Field records</span></button>
     <div class="grow"></div>
     <div class="seg" role="group" aria-label="Girls or boys" id="gSeg"><button data-v="0" aria-pressed="true">Girls</button><button data-v="1" aria-pressed="false">Boys</button></div>
-    <div class="seg" role="group" aria-label="Season" id="sSeg"><button data-v="1" aria-pressed="true">Outdoor</button><button data-v="0" aria-pressed="false">Indoor</button></div>
+    <div class="seg" role="group" aria-label="Season" id="sSeg"><button data-v="2" aria-pressed="true">All</button><button data-v="1" aria-pressed="false">Outdoor</button><button data-v="0" aria-pressed="false">Indoor</button></div>
     <button class="act" id="findBtn">Find an athlete</button>
   </div>
 </header>
@@ -78,7 +78,7 @@ a{color:var(--gold2)}
 .rail h2{font:800 1rem/1 "Barlow Condensed",sans-serif;color:var(--mute);text-transform:uppercase;letter-spacing:.08em;margin:10px 0 0}
 .rail button{background:var(--plate);border:2px solid var(--line);border-radius:12px;min-height:58px;font-weight:700;font-size:1.05rem;padding:0 .9em;text-align:left}
 .rail button:active{border-color:var(--gold)}
-.rail .pair{display:grid;grid-template-columns:1fr 1fr;gap:8px}.rail .pair button{text-align:center;padding:0 .3em}
+.rail .pair{display:grid;grid-template-columns:1fr 1fr;gap:8px}.rail .pair button{text-align:center;padding:0 .3em}.rail .pair.three{grid-template-columns:1fr 1fr 1fr}.rail .pair.three button{font-size:.92rem}
 .rail button[aria-pressed=true],.rail button.gold{background:var(--gold);border-color:var(--gold);color:#120f05;font-weight:800}
 .t5s{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,19em),1fr));gap:14px}
 .t5{background:var(--plate);border:1px solid var(--line);border-top:4px solid var(--golddk);border-radius:10px;overflow:hidden}
@@ -211,9 +211,9 @@ const $ = id => document.getElementById(id);
 const esc = v => String(v ?? '').replace(/[&<>"']/g, ch => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
 const GR = {12:'Sr',11:'Jr',10:'So',9:'Fr',8:'8th',7:'7th',6:'6th',5:'5th'};
 const GRL = {hs:'High school',12:'Seniors',11:'Juniors',10:'Sophomores',9:'Freshmen',8:'8th grade',7:'7th grade'};
-const SEA = ['Indoor','Outdoor'];
+const SEA = ['Indoor','Outdoor',''];        /* season 2 = indoor and outdoor together (the default) */
 const MERGED = ['1500m','1600m','3000m','3200m'];      /* always folded into Mile / 2 Mile */
-const st = {g:0, s:1};
+const st = {g:0, s:2};
 let D = null, stack = [], cur = {v:'home'};
 const IDLE_MS = 120000;
 
@@ -233,7 +233,7 @@ const honBadge = a => { const h = honByA.get(a), sh = (shByA.get(a) || []).filte
   if(sh.length) out += sh.some(x => x[6] === 'R') ? '<span class="hon s" title="Holds a Delaware state record">STATE RECORD</span>' : '<span class="hon d" title="Delaware all-time #1">DE #1</span>';
   return out; };
 const SHL = {R:'Delaware state record', F:'Former Delaware state record', D:'Delaware all-time #1'};
-const shRow = (a, e, s, v, from) => (shByA.get(a) || []).find(x => x[2] === s && ((x[1] === e && x[4] === v) || (from && from === x[4] + ' ' + D.E[x[1]][0])));
+const shRow = (a, e, s, v, from) => (v = String(v).replace(/i$/, ''), (shByA.get(a) || [])).find(x => (s === 2 || x[2] === s) && ((x[1] === e && x[4] === v) || (from && from === x[4] + ' ' + D.E[x[1]][0])));
 const markTag = h => h ? `<span class="hon ${h[6] === 'R' ? 's' : h[6] === 'D' ? 'd' : 'a'} relhon">${h[6] === 'R' ? 'STATE RECORD' : h[6] === 'D' ? 'DE ALL-TIME #1' : 'FORMER STATE RECORD'}</span>` : '';
 const nameBtn = (a, cls = 'nm') => typeof a === 'number' ? `<button class="${cls}" data-a="${a}">${esc(D.A[a][0])}${honBadge(a)}</button>` : `<span class="nm static">${esc(a)}</span>`;
 const relHon = i => { const h = honByR.get(i); if(!h) return ''; return h[8] === 'C' ? `<span class="hon c relhon">★ NATIONAL CHAMPIONS</span>` : h[8] === 'P' ? `<span class="hon p relhon">PENN RELAYS CHAMPIONS</span>` : `<span class="hon a relhon">ALL-AMERICAN · ${h[9]}${['','st','nd','rd'][h[9]] || 'th'} AT NATIONALS</span>`; };
@@ -246,13 +246,23 @@ let honByA = new Map(), honByR = new Map(), relIdx = new Map(), shByA = new Map(
 let byKey = new Map(), relByKey = new Map(), rankCache = new Map(), bByA = new Map(), rByA = new Map(), ttByA = new Map();
 const push = (m, k, v) => (m.get(k) || m.set(k, []).get(k)).push(v);
 function index(){
+  /* events contested in both seasons: their indoor marks carry a trailing i so one combined list can hold both */
+  const seen = new Map();
+  for(const r of D.B) seen.set(r[1], (seen.get(r[1]) || 0) | (r[2] ? 2 : 1));
+  for(const r of D.R) seen.set(r[1], (seen.get(r[1]) || 0) | (r[2] ? 2 : 1));
+  const both = e => seen.get(e) === 3;
+  for(const r of D.B) if(r[2] === 0 && both(r[1])) r[5] += 'i';
+  for(const r of D.R) if(r[2] === 0 && both(r[1])) r[4] += 'i';
+  for(const p of D.P) if(p[2] === 0 && both(p[1])) p[5] += 'i';
   for(const r of D.B){
     if(MERGED.includes(D.E[r[1]][0])) continue;
     push(byKey, r[1] + '|' + r[2] + '|' + D.A[r[0]][2], r);
+    push(byKey, r[1] + '|2|' + D.A[r[0]][2], r);
     push(bByA, r[0], r);
   }
   for(const r of D.R){
     push(relByKey, r[1] + '|' + r[2] + '|' + r[0], r);
+    push(relByKey, r[1] + '|2|' + r[0], r);
     for(const a of r[8]) if(typeof a === 'number') push(rByA, a, r);
   }
   for(const t of D.TT) push(ttByA, t[0], t);
@@ -330,11 +340,11 @@ function drawHome(relayView){
   $('view').innerHTML = `<div class="home"><div class="homemain">
       <div class="vh"><h1>${gname(st.g)} ${SEA[st.s].toLowerCase()} <em>${relayView ? 'relays' : 'top 5'}</em></h1><p>${relayView ? 'The five fastest relays in each event, best time each year. Tap a relay for the full list, runners and record history.' : "Tap an event for its full all-time list and record history. Tap a name for that athlete's summary."}</p></div>
       ${cats.map((c, i) => `${relayView ? '' : `<div class="cat" id="cat${i}">${esc(c)}</div>`}<div class="t5s">${evs.filter(e => catOf(e) === c).map(card).join('')}</div>`).join('')}
-      <div class="foot">${D.meta.performances.toLocaleString()} performances and ${D.meta.relays.toLocaleString()} relays, ${D.meta.first.slice(0,4)}–${D.meta.last.slice(0,4)}. 1500m and 1600m races count toward the mile (×1.0729 and ×1.0058), and 3000m and 3200m races toward 2 miles. Hand times (h) rank as electronic: +0.24s up to 300m, +0.14s from 400m. * = stored only as a converted mark. ★ NAT'L CHAMP = national champion and PENN RELAYS CHAMP = won a Championship of America relay or an individual championship event at the Penn Relays. ALL-AMERICAN = top-6 finish in the Championship section at New Balance or Nike Nationals. STATE RECORD = current Delaware state record (DIAA list); DE #1 = fastest in Delaware history per published sources. <a href="https://claude.ai/artifact/AFc4cgJPWFPd8P6uYM2d2a">State titles dashboard →</a></div>
+      <div class="foot">${D.meta.performances.toLocaleString()} performances and ${D.meta.relays.toLocaleString()} relays, ${D.meta.first.slice(0,4)}–${D.meta.last.slice(0,4)}. 1500m and 1600m races count toward the mile (×1.0729 and ×1.0058), and 3000m and 3200m races toward 2 miles. Hand times (h) rank as electronic: +0.24s up to 300m, +0.14s from 400m. * = stored only as a converted mark. ★ NAT'L CHAMP = national champion and PENN RELAYS CHAMP = won a Championship of America relay or an individual championship event at the Penn Relays. i after a mark = run or jumped indoors (events held in both seasons share one list; use the season filter to split them). ALL-AMERICAN = top-6 finish in the Championship section at New Balance or Nike Nationals. STATE RECORD = current Delaware state record (DIAA list); DE #1 = fastest in Delaware history per published sources. <a href="https://claude.ai/artifact/AFc4cgJPWFPd8P6uYM2d2a">State titles dashboard →</a></div>
     </div>
     <aside class="rail" aria-label="Views">
       <h2>Team</h2><div class="pair">${seg('gSeg', 0, 'Girls', st.g === 0)}${seg('gSeg', 1, 'Boys', st.g === 1)}</div>
-      <h2>Season</h2><div class="pair">${seg('sSeg', 1, 'Outdoor', st.s === 1)}${seg('sSeg', 0, 'Indoor', st.s === 0)}</div>
+      <h2>Season filter</h2><div class="pair three">${seg('sSeg', 2, 'All', st.s === 2)}${seg('sSeg', 1, 'Outdoor', st.s === 1)}${seg('sSeg', 0, 'Indoor', st.s === 0)}</div>
       <h2>Views</h2><button data-view="home" aria-pressed="${!relayView}">Individual events</button><button data-view="relays" aria-pressed="${!!relayView}">Relays</button><button data-find="1">Find an athlete</button>
       ${relayView ? '' : `<h2>Jump to</h2>${cats.map((c, i) => `<button data-jump="cat${i}">${esc(c)}</button>`).join('')}`}
     </aside></div>`;
@@ -377,9 +387,13 @@ function progression(e){
     for(const r of byYear) if(best === null || r[3] < best){ best = r[3]; out.push({x:r[5] + .5, v:r[3], disp:r[4], who:r[8], text:r[7] || 'Runners not recorded', when:String(r[5]), meet:D.M[r[6]]}); }
     return out;
   }
-  return D.P.filter(p => p[1] === e && p[2] === st.s && D.A[p[0]][2] === st.g).map(p => {
+  const pts = D.P.filter(p => p[1] === e && (st.s === 2 || p[2] === st.s) && D.A[p[0]][2] === st.g).map(p => {
     const d = p[6]; return {x: +d.slice(0,4) + (+d.slice(5,7) - 1)/12 + (+d.slice(8,10) - 1)/365, v:p[4], disp:p[5], who:[p[0]], when:d, meet:D.M[p[7]], gr:GR[p[3]], from:p[9]};
   });
+  if(st.s !== 2) return pts;
+  const c = better(e), out = []; pts.sort((x, y) => x.x - y.x);
+  for(const p of pts) if(!out.length || c(p.v, out[out.length - 1].v) < 0) out.push(p);
+  return out;
 }
 function whoHtml(p){ return p.who.length ? p.who.map(a => nameBtn(a)).join(', ') : `<span class="nm static">${esc(p.text)}</span>`; }
 function drawProg(){
@@ -489,7 +503,7 @@ document.addEventListener('click', ev => {
   if(t.dataset.find){ go({v:'find'}); return; }
   if(t.dataset.view){ if(t.dataset.view === 'home') home(); else if(cur.v !== 'relays') go({v:'relays'}); return; }
   if(t.dataset.a !== undefined){ const a = +t.dataset.a; if(D.A[a][2] !== st.g) setSeg('gSeg', D.A[a][2]); go({v:'athlete', a}); return; }
-  if(t.matches('tr.tap')){ setSeg('sSeg', +t.dataset.s); go({v:'event', e:+t.dataset.e}); return; }
+  if(t.matches('tr.tap')){ go({v:'event', e:+t.dataset.e}); return; }
   if(t.dataset.e !== undefined){
     const e = +t.dataset.e;
     if(cur.v === 'event'){ cur = {v:'event', e}; render(); } else go({v:'event', e});
