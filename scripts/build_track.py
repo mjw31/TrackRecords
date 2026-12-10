@@ -13,7 +13,7 @@ report = Counter()
 # ---------------- national-meet results found online (athletes often entered as "Adrenaline TC")
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import pandas as _pd
-from national_web import RESULTS as WEB_RESULTS, RELAYS as WEB_RELAYS, NATIONAL_TITLES, ALL_AMERICANS
+from national_web import RESULTS as WEB_RESULTS, RELAYS as WEB_RELAYS, NATIONAL_TITLES, ALL_AMERICANS, PENN_RELAYS_TITLES
 from state_web import STATE_HONORS
 def _inches(m):
     ft, inch = m.split('-'); return int(ft) * 12 + float(inch)
@@ -271,7 +271,7 @@ CREATE TABLE national_honors (
     national_honor_id    INTEGER PRIMARY KEY,
     performance_id       INTEGER REFERENCES performances(performance_id),
     relay_performance_id INTEGER REFERENCES relay_performances(relay_performance_id),
-    honor                TEXT NOT NULL CHECK (honor IN ('National champion', 'All-American')),
+    honor                TEXT NOT NULL CHECK (honor IN ('National champion', 'All-American', 'Penn Relays champion')),
     place                INTEGER CHECK (place BETWEEN 1 AND 6),
     division             TEXT NOT NULL,
     source               TEXT,
@@ -642,6 +642,9 @@ def _honor_target(d, g, ev, mark, who):
 for d, meet, g, ev, mark, division, who, url in NATIONAL_TITLES:
     pid, rid = _honor_target(d, g, ev, mark, who)
     cur.execute("INSERT INTO national_honors(performance_id, relay_performance_id, honor, place, division, source) VALUES (?,?,'National champion',1,?,?)", (pid, rid, division, url))
+for d, g, ev, mark, division, who, url in PENN_RELAYS_TITLES:
+    pid, rid = _honor_target(d, g, ev, mark, who)
+    cur.execute("INSERT INTO national_honors(performance_id, relay_performance_id, honor, place, division, source) VALUES (?,?,'Penn Relays champion',1,?,?)", (pid, rid, division, url))
 for place, d, meet, g, ev, mark, who, url in ALL_AMERICANS:
     pid, rid = _honor_target(d, g, ev, mark, who)
     cur.execute("INSERT INTO national_honors(performance_id, relay_performance_id, honor, place, division, source) VALUES (?,?,'All-American',?,'Championship',?)", (pid, rid, place, url))
@@ -651,6 +654,7 @@ for honor, who, g, ev, d, mark, official, as_of, url in STATE_HONORS:
                 (pid, rid, honor, official, as_of, url))
 report['state honors (active records, DE #1)'] = cur.execute('SELECT COUNT(*) FROM state_honors').fetchone()[0]
 report['national champions'] = cur.execute("SELECT COUNT(*) FROM national_honors WHERE honor = 'National champion'").fetchone()[0]
+report['Penn Relays champions'] = cur.execute("SELECT COUNT(*) FROM national_honors WHERE honor = 'Penn Relays champion'").fetchone()[0]
 report['All-American finishes'] = cur.execute("SELECT COUNT(*) FROM national_honors WHERE honor = 'All-American'").fetchone()[0]
 report['relays still without runners'] = len(empty_relays())
 report['relays moved to the other team (runners or time fit the other team)'] = flipped

@@ -169,6 +169,8 @@ a{color:var(--gold2)}
 .hon{display:inline-block;margin-left:.4em;padding:1px 7px;border-radius:6px;font:800 .72rem/1.5 Barlow,sans-serif;letter-spacing:.04em;vertical-align:middle;text-decoration:none}
 .hon.c{background:var(--gold);color:#120f05}
 .hon.a{border:1px solid var(--gold);color:var(--gold2)}
+.hon.p{background:#9b1c2e;color:#fff}
+.tchip.pr{background:#9b1c2e;color:#fff;border:2px solid #d9a0a8}
 .hon.s{background:#f4efe3;color:#120f05}
 .hon.d{border:1px solid #f4efe3;color:#f4efe3}
 .tchip.sr{background:#f4efe3;color:#120f05}
@@ -226,14 +228,15 @@ function fmt(v, e){
   return v.toFixed(2);
 }
 const honBadge = a => { const h = honByA.get(a), sh = (shByA.get(a) || []).filter(x => x[6] !== 'F'); let out = '';
-  if(h) out += h.some(x => x[8] === 'C') ? '<span class="hon c" title="National champion">★ NAT\'L CHAMP</span>' : '<span class="hon a" title="All-American">ALL-AMERICAN</span>';
+  if(h){ if(h.some(x => x[8] === 'C')) out += '<span class="hon c" title="National champion">★ NAT\'L CHAMP</span>'; else if(h.some(x => x[8] === 'A')) out += '<span class="hon a" title="All-American">ALL-AMERICAN</span>';
+    if(h.some(x => x[8] === 'P')) out += '<span class="hon p" title="Penn Relays champion">PENN RELAYS CHAMP</span>'; }
   if(sh.length) out += sh.some(x => x[6] === 'R') ? '<span class="hon s" title="Holds a Delaware state record">STATE RECORD</span>' : '<span class="hon d" title="Delaware all-time #1">DE #1</span>';
   return out; };
 const SHL = {R:'Delaware state record', F:'Former Delaware state record', D:'Delaware all-time #1'};
 const shRow = (a, e, s, v, from) => (shByA.get(a) || []).find(x => x[2] === s && ((x[1] === e && x[4] === v) || (from && from === x[4] + ' ' + D.E[x[1]][0])));
 const markTag = h => h ? `<span class="hon ${h[6] === 'R' ? 's' : h[6] === 'D' ? 'd' : 'a'} relhon">${h[6] === 'R' ? 'STATE RECORD' : h[6] === 'D' ? 'DE ALL-TIME #1' : 'FORMER STATE RECORD'}</span>` : '';
 const nameBtn = (a, cls = 'nm') => typeof a === 'number' ? `<button class="${cls}" data-a="${a}">${esc(D.A[a][0])}${honBadge(a)}</button>` : `<span class="nm static">${esc(a)}</span>`;
-const relHon = i => { const h = honByR.get(i); if(!h) return ''; return h[8] === 'C' ? `<span class="hon c relhon">★ NATIONAL CHAMPIONS</span>` : `<span class="hon a relhon">ALL-AMERICAN · ${h[9]}${['','st','nd','rd'][h[9]] || 'th'} AT NATIONALS</span>`; };
+const relHon = i => { const h = honByR.get(i); if(!h) return ''; return h[8] === 'C' ? `<span class="hon c relhon">★ NATIONAL CHAMPIONS</span>` : h[8] === 'P' ? `<span class="hon p relhon">PENN RELAYS CHAMPIONS</span>` : `<span class="hon a relhon">ALL-AMERICAN · ${h[9]}${['','st','nd','rd'][h[9]] || 'th'} AT NATIONALS</span>`; };
 const legName = a => typeof a === 'number' ? D.A[a][0] : a;
 const SRCNOTE = {P:'Runners from published meet results', T:'Runners from the state title record', L:'Likely line-up (same four ran this relay that month)'};
 const srcNote = r => r[9] ? `<span class="meta" style="display:block">${SRCNOTE[r[9]]}</span>` : '';
@@ -327,7 +330,7 @@ function drawHome(relayView){
   $('view').innerHTML = `<div class="home"><div class="homemain">
       <div class="vh"><h1>${gname(st.g)} ${SEA[st.s].toLowerCase()} <em>${relayView ? 'relays' : 'top 5'}</em></h1><p>${relayView ? 'The five fastest relays in each event, best time each year. Tap a relay for the full list, runners and record history.' : "Tap an event for its full all-time list and record history. Tap a name for that athlete's summary."}</p></div>
       ${cats.map((c, i) => `${relayView ? '' : `<div class="cat" id="cat${i}">${esc(c)}</div>`}<div class="t5s">${evs.filter(e => catOf(e) === c).map(card).join('')}</div>`).join('')}
-      <div class="foot">${D.meta.performances.toLocaleString()} performances and ${D.meta.relays.toLocaleString()} relays, ${D.meta.first.slice(0,4)}–${D.meta.last.slice(0,4)}. 1500m and 1600m races count toward the mile (×1.0729 and ×1.0058), and 3000m and 3200m races toward 2 miles. Hand times (h) rank as electronic: +0.24s up to 300m, +0.14s from 400m. * = stored only as a converted mark. ★ NAT'L CHAMP = national champion and ALL-AMERICAN = top-6 finish in the Championship section at New Balance or Nike Nationals. STATE RECORD = current Delaware state record (DIAA list); DE #1 = fastest in Delaware history per published sources. <a href="https://claude.ai/artifact/AFc4cgJPWFPd8P6uYM2d2a">State titles dashboard →</a></div>
+      <div class="foot">${D.meta.performances.toLocaleString()} performances and ${D.meta.relays.toLocaleString()} relays, ${D.meta.first.slice(0,4)}–${D.meta.last.slice(0,4)}. 1500m and 1600m races count toward the mile (×1.0729 and ×1.0058), and 3000m and 3200m races toward 2 miles. Hand times (h) rank as electronic: +0.24s up to 300m, +0.14s from 400m. * = stored only as a converted mark. ★ NAT'L CHAMP = national champion and PENN RELAYS CHAMP = won a Championship of America race at the Penn Relays. ALL-AMERICAN = top-6 finish in the Championship section at New Balance or Nike Nationals. STATE RECORD = current Delaware state record (DIAA list); DE #1 = fastest in Delaware history per published sources. <a href="https://claude.ai/artifact/AFc4cgJPWFPd8P6uYM2d2a">State titles dashboard →</a></div>
     </div>
     <aside class="rail" aria-label="Views">
       <h2>Team</h2><div class="pair">${seg('gSeg', 0, 'Girls', st.g === 0)}${seg('gSeg', 1, 'Boys', st.g === 1)}</div>
@@ -443,12 +446,14 @@ function drawAthlete(){
   $('view').innerHTML = `<div class="ah"><h1>${esc(A[0])}</h1><p>${gname(g)}${A[1] ? ' · Class of ' + A[1] : ''}${A[6] ? ` · competed ${A[6]}${A[7] && A[7] !== A[6] ? '–' + A[7] : ''}` : ''}${A[4] ? ` · ${A[4].toLocaleString()} marks at ${A[5]} meets` : ''}</p></div>
     <div class="stats">
       <div class="stat"><b>${titles.length}</b><span>state title${titles.length === 1 ? '' : 's'}${relTitles ? ` (${relTitles} relay)` : ''}</span></div>
-      ${hon.length ? (() => { const c = hon.filter(h => h[8] === 'C').length, aa = hon.length - c; return `<div class="stat"><b>${c ? '★ ' + c : aa}</b><span>${c ? `national title${c === 1 ? '' : 's'}${aa ? ` + ${aa} All-American` : ''}` : `All-American finish${aa === 1 ? '' : 'es'}`}</span></div>`; })() : ''}
+      ${hon.length ? (() => { const c = hon.filter(h => h[8] === 'C').length, pr = hon.filter(h => h[8] === 'P').length, aa = hon.length - c - pr;
+        return (c || aa ? `<div class="stat"><b>${c ? '★ ' + c : aa}</b><span>${c ? `national title${c === 1 ? '' : 's'}${aa ? ` + ${aa} All-American` : ''}` : `All-American finish${aa === 1 ? '' : 'es'}`}</span></div>` : '')
+          + (pr ? `<div class="stat"><b>${pr}</b><span>Penn Relays title${pr === 1 ? '' : 's'}</span></div>` : ''); })() : ''}
       <div class="stat"><b>${records}</b><span>school record${records === 1 ? '' : 's'} held</span></div>
       <div class="stat"><b>${top10}</b><span>all-time top-10 mark${top10 === 1 ? '' : 's'}</span></div>
       <div class="stat"><b>${new Set(pbs.map(p => p.e)).size + new Set([...relBest.values()].map(r => r[1])).size}</b><span>events</span></div>
     </div>
-    ${hon.length ? `<div class="sec"><h2>National honors</h2><div class="titles">${hon.map(h => `<span class="tchip ${h[8] === 'C' ? 'nc' : 'aa'}">${h[8] === 'C' ? '★ National champion' : 'All-American · ' + h[9] + (['','st','nd','rd'][h[9]] || 'th')} · ${h[3]} ${esc(h[5])} · ${esc(D.E[h[1]][0])} ${esc(h[4])}${h[6] !== 'Championship' ? ' · ' + esc(h[6]) : ''}</span>`).join('')}</div></div>` : ''}
+    ${hon.length ? `<div class="sec"><h2>National honors</h2><div class="titles">${hon.map(h => `<span class="tchip ${h[8] === 'C' ? 'nc' : h[8] === 'P' ? 'pr' : 'aa'}">${h[8] === 'C' ? '★ National champion' : h[8] === 'P' ? 'Penn Relays champion' : 'All-American · ' + h[9] + (['','st','nd','rd'][h[9]] || 'th')} · ${h[3]} ${esc(h[5])} · ${esc(D.E[h[1]][0])} ${esc(h[4])}${h[6] !== 'Championship' ? ' · ' + esc(h[6]) : ''}</span>`).join('')}</div></div>` : ''}
     ${sh.length ? `<div class="sec"><h2>Delaware records</h2><div class="titles">${sh.map(h => `<span class="tchip ${h[6] === 'R' ? 'sr' : h[6] === 'F' ? 'sf' : 'sd'}">${SHL[h[6]]} · ${SEA[h[2]]} ${esc(D.E[h[1]][0])} ${esc(h[5] || h[4])} (${h[3]})${h[6] === 'F' && h[8] ? ' · ' + esc(h[8]) : h[6] === 'D' && h[8] ? ' · ' + esc(h[8]) : ''}</span>`).join('')}</div></div>` : ''}
     ${titles.length ? `<div class="sec"><h2>State titles</h2><div class="titles">${titles.slice().sort((x,y) => x[3] - y[3]).map(t => `<span class="tchip ${t[4] === 'R' ? 'r' : ''}">${t[3]} · ${t[2] === 'XC' ? 'Cross country' : esc(t[2])} · ${esc(t[1])}</span>`).join('')}</div></div>` : ''}
     ${pbs.length ? `<div class="sec"><h2>Personal bests</h2><p class="note" style="margin:-4px 0 8px">Tap a row for that event's all-time list.</p><div class="scroll"><table><thead><tr><th>Event</th><th>Best</th><th>All-time</th><th>Year</th></tr></thead><tbody>

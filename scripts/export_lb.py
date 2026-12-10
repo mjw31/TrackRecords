@@ -78,7 +78,7 @@ for nid, honor, place, division, event, season, meet, yr, disp, aid, name, grad,
         SELECT n.national_honor_id, n.honor, n.place, n.division, n.event, n.season, n.meet, n.year, n.mark_display, a.athlete_id, a.athlete, a.grad_year, a.gender, n.relay_performance_id
         FROM v_national_honors n LEFT JOIN v_athletes a ON a.athlete_id = n.athlete_id ORDER BY n.meet_date"""):
     who = [aidx(aid, name, grad, g)] if rid is None else [x for x in legs.get(rid, []) if isinstance(x, int)]
-    NT.append([who, ei[event], S[season], yr, disp, meet, division, rel_row.get(rid, -1), 'C' if honor == 'National champion' else 'A', place])
+    NT.append([who, ei[event], S[season], yr, disp, meet, division, rel_row.get(rid, -1), 'C' if honor == 'National champion' else 'P' if honor == 'Penn Relays champion' else 'A', place])
 # state honors: [athlete indexes, event, season, year, mark, official mark, 'R'|'F'|'D', relay row index or -1, as of]
 SH = []
 for honor, event, season, yr, disp, official, aid, name, grad, g, rid, as_of in q("""

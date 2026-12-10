@@ -109,7 +109,7 @@ CREATE TABLE national_honors (
     national_honor_id    INTEGER PRIMARY KEY,
     performance_id       INTEGER REFERENCES performances(performance_id),
     relay_performance_id INTEGER REFERENCES relay_performances(relay_performance_id),
-    honor                TEXT NOT NULL CHECK (honor IN ('National champion', 'All-American')),
+    honor                TEXT NOT NULL CHECK (honor IN ('National champion', 'All-American', 'Penn Relays champion')),
     place                INTEGER CHECK (place BETWEEN 1 AND 6),
     division             TEXT NOT NULL,
     source               TEXT,
@@ -36227,12 +36227,14 @@ INSERT INTO national_honors VALUES (1, NULL, 1257, 'National champion', 1, 'Cham
 INSERT INTO national_honors VALUES (2, NULL, 1360, 'National champion', 1, 'Championship', 'https://www.milesplit.com/meets/110532/results/204514/raw');
 INSERT INTO national_honors VALUES (3, NULL, 2316, 'National champion', 1, 'Championship', 'https://trackandfieldnews.com/?p=124466');
 INSERT INTO national_honors VALUES (4, NULL, 2420, 'National champion', 1, 'Championship', 'https://www.milesplit.com/meets/648565-nike-outdoor-nationals-2025/teams/5942');
-INSERT INTO national_honors VALUES (5, 8384, NULL, 'All-American', 2, 'Championship', 'https://sites.google.com/site/n5cta2/indoor-track-2012');
-INSERT INTO national_honors VALUES (6, 8383, NULL, 'All-American', 6, 'Championship', 'https://sites.google.com/site/n5cta2/indoor-track-2012');
-INSERT INTO national_honors VALUES (7, NULL, 1361, 'All-American', 5, 'Championship', 'https://www.milesplit.com/meets/110532/results/204514/raw');
-INSERT INTO national_honors VALUES (8, NULL, 2315, 'All-American', 4, 'Championship', 'https://sports.yahoo.com/padua-exits-indoor-season-national-084451855.html');
-INSERT INTO national_honors VALUES (9, NULL, 2385, 'All-American', 4, 'Championship', 'https://www.milesplit.com/articles/356641/live-updates-2025-new-balance-nationals-indoor?page=4');
-INSERT INTO national_honors VALUES (10, NULL, 2419, 'All-American', 6, 'Championship', 'https://www.milesplit.com/meets/648565-nike-outdoor-nationals-2025/teams/5942');
+INSERT INTO national_honors VALUES (5, NULL, 934, 'Penn Relays champion', 1, 'Championship of America', 'https://pennrelaysonline.com/results/team.aspx?s=6480');
+INSERT INTO national_honors VALUES (6, NULL, 1329, 'Penn Relays champion', 1, 'Championship of America', 'https://pennrelaysonline.com/results/team.aspx?s=6480');
+INSERT INTO national_honors VALUES (7, 8384, NULL, 'All-American', 2, 'Championship', 'https://sites.google.com/site/n5cta2/indoor-track-2012');
+INSERT INTO national_honors VALUES (8, 8383, NULL, 'All-American', 6, 'Championship', 'https://sites.google.com/site/n5cta2/indoor-track-2012');
+INSERT INTO national_honors VALUES (9, NULL, 1361, 'All-American', 5, 'Championship', 'https://www.milesplit.com/meets/110532/results/204514/raw');
+INSERT INTO national_honors VALUES (10, NULL, 2315, 'All-American', 4, 'Championship', 'https://sports.yahoo.com/padua-exits-indoor-season-national-084451855.html');
+INSERT INTO national_honors VALUES (11, NULL, 2385, 'All-American', 4, 'Championship', 'https://www.milesplit.com/articles/356641/live-updates-2025-new-balance-nationals-indoor?page=4');
+INSERT INTO national_honors VALUES (12, NULL, 2419, 'All-American', 6, 'Championship', 'https://www.milesplit.com/meets/648565-nike-outdoor-nationals-2025/teams/5942');
 -- state_honors
 INSERT INTO state_honors VALUES (1, 9818, NULL, 'State record', '2:08.58', 'DIAA list 2023', 'https://education.delaware.gov/diaa/wp-content/uploads/sites/2/2023/05/DIAA-Results-5.20.2023.pdf');
 INSERT INTO state_honors VALUES (2, 7975, NULL, 'State record', '4:41.19', 'DIAA list 2023', 'https://education.delaware.gov/diaa/wp-content/uploads/sites/2/2023/05/DIAA-Results-5.20.2023.pdf');

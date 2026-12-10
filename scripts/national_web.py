@@ -82,3 +82,13 @@ ALL_AMERICANS = [
     (6, "2025-06-19", "Nike Outdoor Nationals", "Boys", "4x800m Relay", 466.18, "relay",
      "https://www.milesplit.com/meets/648565-nike-outdoor-nationals-2025/teams/5942"),
 ]
+
+# Penn Relays champions: Championship of America wins ONLY (the coach's rule). The Penn Relays' own history page for
+# Tatnall lists two ("Total Relay Championships: 2"). Not counted: individual championships (Haley Pierce's 2011 girls
+# 3000m Championship win is not a Championship of America race) and section wins such as the Northern Delaware 4x400.
+#   (date, team, event, mark seconds, division, who, source)
+PENN = "https://pennrelaysonline.com/results/team.aspx?s=6480"
+PENN_RELAYS_TITLES = [
+    ("2009-04-23", "Girls", "Distance Medley Relay", 709.37, "Championship of America", "relay", PENN),
+    ("2012-04-26", "Girls", "Distance Medley Relay", 688.86, "Championship of America", "relay", PENN),
+]
