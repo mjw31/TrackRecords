@@ -1,0 +1,475 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tatnall State Champions</title>
+<meta name="claude:search" content="An interactive, track-themed infographic of every individual state championship won by Tatnall School runners, jumpers and throwers from 2000 to 2026. Filter by individual or relay titles, boys or girls, and cross country, indoor or outdoor season, compare the girls and boys totals, race the top champions down an eight-lane straightaway, explore titles by year and by event, open any athlete's heat sheet, and run SQL queries against the combined titles and track results database. Styled like a meet program in black and gold.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Barlow:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday-proud: a team record, loud like a meet, exact like a results sheet
+   IDEA a meet program in the school's black and gold: lanes, bibs, heat sheets, a scoreboard
+   PICTURE an eight-lane straightaway where each champion's runner sits as far down the lane as their title count
+   COLOUR black ground, charcoal lanes with ivory lane lines, gold for outdoor, pale gold for indoor, bronze for XC, gold tape
+   TYPE Barlow Condensed (lane numbers, bibs) + Barlow
+   LAYOUT red hero band with title, bibs and season chips over the full-width lanes; then year, event, athlete and SQL bands; phone stacks */
+:root{color-scheme:dark;--bg:#0b0b0a;--ink:#f4efe3;--mute:#a9a08b;--line:#2e2b25;--panel:#161512;--track:#0b0b0a;--track2:#161512;--trackd:#000;--gold:#d4af37;--gold2:#f0cf6a;--xc:#8a6d16;--in:#e9dcb4;--out:#d4af37;--tape:#f0cf6a}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:16px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Barlow,system-ui,sans-serif;overflow-x:clip}
+h1,h2,.cond{font-family:"Barlow Condensed",Barlow,sans-serif;letter-spacing:-.01em}
+h2{font-size:clamp(28px,4vw,40px);line-height:1.05;margin:0 0 6px;text-wrap:balance}
+.band{padding:clamp(28px,4vw,56px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.lede{color:var(--mute);margin:0 0 18px;max-width:62ch}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid var(--tape);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.hero{background:var(--track);color:var(--ink);position:relative;padding-bottom:0;border-bottom:3px solid var(--gold)}
+.hero h1{color:var(--ink)}
+.xlink{display:inline-block;margin-top:14px;color:var(--gold2);font-weight:600}
+.hero h1{font-size:clamp(36px,6vw,64px);line-height:1;margin:0;font-weight:800;text-wrap:balance;max-width:16ch}
+.hero .sub{margin:10px 0 0;font-size:17px;color:var(--mute);max-width:60ch}
+.top{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:24px 40px;align-items:end}
+.bibs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.bib{background:var(--panel);color:var(--ink);border:1px solid var(--line);border-top:3px solid #8a6d16;border-radius:6px;padding:10px 14px 8px;position:relative}
+.bib::before,.bib::after{content:"";position:absolute;top:7px;width:7px;height:7px;border-radius:50%;background:#c9c2bc}
+.bib::before{left:8px}.bib::after{right:8px}
+.bib b{display:block;font:800 clamp(34px,4.6vw,48px)/1 "Barlow Condensed",sans-serif;color:var(--gold2)}
+.bib span{font-size:14px;line-height:1.25;display:block;margin-top:3px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:22px 0 0}
+.chip{border:2px solid var(--gold);background:transparent;color:var(--gold2);border-radius:999px;padding:8px 16px;min-height:44px;font-weight:700}
+.chip[aria-pressed=true]{background:var(--gold);color:#120f05}
+.chip i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:7px;vertical-align:0;border:1.5px solid #000}
+.filters{display:flex;flex-wrap:wrap;gap:10px 28px;align-items:center;margin:22px 0 0}
+.filters .chips{margin:0}
+.split{margin:18px 0 0;max-width:720px}
+.split .bar{display:flex;height:26px;border-radius:4px;overflow:hidden;border:2px solid var(--gold)}
+.split .bar i{display:flex;align-items:center;padding:0 8px;font:800 15px/1 'Barlow Condensed',sans-serif;font-style:normal;white-space:nowrap;overflow:hidden;transition:width .5s ease}
+.split .g{background:var(--gold);color:#120f05}
+.split .b{background:#26231d;color:var(--ink);justify-content:flex-end}
+.split p{margin:6px 0 0;font-size:14px;color:var(--mute)}
+@media(max-width:760px){.top{grid-template-columns:minmax(0,1fr)}}
+.schoolmark{display:flex;align-items:center;gap:12px;margin-bottom:10px}
+.schoolmark img{height:56px;width:auto}
+.schoolmark span{font:800 15px/1.2 'Barlow Condensed',sans-serif;letter-spacing:.08em;color:var(--gold)}
+</style>
+<header class="band hero">
+  <div class="wrap">
+    <div class="top">
+      <div>
+        <div class="schoolmark"><img src="logo.png" alt="Tatnall School" onerror="this.parentNode.remove()"><span>THE TATNALL SCHOOL · TRACK &amp; FIELD</span></div>
+        <h1 id="headline">300 state titles, 68 of them relays</h1>
+        <p class="sub">Every Delaware state championship won by a Tatnall athlete in cross country, indoor and outdoor track, 2000 to 2026. A relay counts as one title, and each runner on it is credited.</p>
+        <a class="xlink" href="https://claude.ai/artifact/EAUzsn3yvXX4U9Hr3aJnkD">All-time track lists and records →</a>
+      </div>
+      <div class="bibs" id="bibs"></div>
+    </div>
+    <div class="filters">
+      <div class="chips" role="group" aria-label="Individual or relay" id="tchips">
+        <button class="chip" data-t="All" aria-pressed="true">All titles</button>
+        <button class="chip" data-t="Individual" aria-pressed="false">Individual</button>
+        <button class="chip" data-t="Relay" aria-pressed="false">Relays</button>
+      </div>
+      <div class="chips" role="group" aria-label="Boys or girls" id="gchips">
+        <button class="chip" data-g="All" aria-pressed="true">Boys and girls</button>
+        <button class="chip" data-g="Girls" aria-pressed="false">Girls</button>
+        <button class="chip" data-g="Boys" aria-pressed="false">Boys</button>
+      </div>
+      <div class="chips" role="group" aria-label="Season filter" id="chips">
+        <button class="chip" data-s="All" aria-pressed="true">All seasons</button>
+        <button class="chip" data-s="XC" aria-pressed="false"><i style="background:var(--xc)"></i>Cross country</button>
+        <button class="chip" data-s="Indoor" aria-pressed="false"><i style="background:var(--in)"></i>Indoor</button>
+        <button class="chip" data-s="Outdoor" aria-pressed="false"><i style="background:var(--out)"></i>Outdoor</button>
+      </div>
+    </div>
+    <div class="split" id="split"></div>
+  </div>
+
+<style>
+.lanes{margin-top:28px;background:var(--track2);border-top:4px solid var(--gold);padding:0 0 4px;position:relative}
+.lanehead{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;padding:14px max(5vw,16px) 10px;max-width:1240px;margin:0 auto}
+.lanehead h2{color:var(--ink);font-size:clamp(24px,3vw,32px);margin:0}
+.ghost{background:transparent;border:2px solid var(--gold);color:var(--gold2);border-radius:6px;padding:8px 14px;min-height:44px;font-weight:700}
+.lanelist{max-width:none;margin:0}
+.lane{display:grid;grid-template-columns:3.2em minmax(7em,13em) minmax(0,1fr) 3.4em;align-items:center;border-top:1px solid rgba(244,239,227,.35);min-height:52px;width:100%;background:transparent;border-left:0;border-right:0;border-bottom:0;padding:0;text-align:left;color:var(--ink)}
+.lane:hover,.lane:focus-visible{background:rgba(0,0,0,.12)}
+.lane .no{font:800 26px/1 "Barlow Condensed",sans-serif;text-align:center;color:var(--gold)}
+.lane .who{line-height:1.15;padding-right:10px}
+.lane .who b{display:block;font-weight:700;font-size:16px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.lane .who small{font-size:13px;color:var(--mute)}
+.run{position:relative;height:52px;border-left:2px dashed rgba(244,239,227,.35);border-right:5px solid var(--gold);margin-right:10px}
+.run .seg{position:absolute;top:50%;height:12px;transform:translateY(-50%);left:0;display:flex;border-radius:0 6px 6px 0;overflow:hidden;transition:width .6s ease}
+.run .seg i{display:block;height:100%}
+.run .tok{position:absolute;top:50%;width:30px;height:30px;margin-left:-15px;transform:translateY(-50%);border-radius:50%;background:var(--tape);color:#17120f;font:800 13px/30px "Barlow Condensed",sans-serif;text-align:center;box-shadow:0 2px 0 var(--trackd);transition:left .6s ease}
+.lane .val{color:var(--gold2);font:800 26px/1 "Barlow Condensed",sans-serif;text-align:right;padding-right:max(5vw,16px);white-space:nowrap}
+.lane:first-child{border-top:0}
+.finish{font-size:13px;color:var(--mute);padding:6px max(5vw,16px) 12px;max-width:1240px;margin:0 auto}
+@media(max-width:600px){.lane{grid-template-columns:2.2em minmax(6.5em,8.5em) minmax(0,1fr) 2.6em}.lane .no,.lane .val{font-size:21px}.lane .who b{font-size:15px}}
+</style>
+  <div class="lanes" id="final">
+    <div class="lanehead">
+      <h2 id="finalTitle">The final: most state titles</h2>
+      <button class="ghost" id="allBtn" aria-expanded="false">Show all champions</button>
+    </div>
+    <div class="lanelist" id="lanes"></div>
+    <p class="finish">Each runner stops at their title count, relay legs included; the tape is the leader. The coloured trail splits titles by season. Tap a lane for that athlete's heat sheet.</p>
+  </div>
+</header>
+
+<style>
+.two{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:28px;align-items:start}
+.cols{display:flex;align-items:flex-end;gap:3px;height:260px;border-bottom:3px solid var(--ink);padding-top:22px}
+.col{flex:1 1 0;display:flex;flex-direction:column-reverse;height:100%;background:transparent;border:0;padding:0;position:relative}
+.col .stack{display:flex;flex-direction:column-reverse;width:100%}
+.col .stack i{display:block;width:100%}
+.col .n{position:absolute;left:50%;transform:translateX(-50%);font:700 13px/1 "Barlow Condensed",sans-serif;color:var(--mute)}
+.col:hover .stack,.col[aria-pressed=true] .stack{outline:2px solid var(--tape);outline-offset:1px}
+.yrs{display:flex;gap:3px;margin-top:6px}
+.yrs span{flex:1 1 0;font-size:13px;color:var(--mute);text-align:center;white-space:nowrap;overflow:visible}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:18px}
+.panel h3{font:700 24px/1.1 "Barlow Condensed",sans-serif;margin:0 0 10px}
+.res{list-style:none;margin:0;padding:0}
+.res li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;padding:7px 0;border-top:1px solid var(--line)}
+.res li:first-child{border-top:0}
+#yearPanel,#eventPanel{max-height:520px;overflow-y:auto;overscroll-behavior:contain}
+.res.rl li{grid-template-columns:auto minmax(0,1fr)}
+.res.rl li>span{white-space:nowrap}
+.res.rl li>em{white-space:normal;text-align:right}
+.res em{font-style:normal;color:var(--mute);font-size:14px;white-space:nowrap}
+.dot{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:8px}
+.key{display:flex;gap:16px;flex-wrap:wrap;font-size:14px;color:var(--mute);margin:10px 0 0}
+@media(max-width:820px){.two{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band" id="years">
+  <div class="wrap">
+    <h2 id="yearTitle">Titles by year</h2>
+    <p class="lede">Each column is one school year's haul, stacked by season. Pick a year to see who won.</p>
+    <div class="two">
+      <div>
+        <div class="cols" id="cols" role="group" aria-label="Titles by year"></div>
+        <div class="yrs" id="yrs"></div>
+        <div class="key"><span><i class="dot" style="background:var(--xc)"></i>Cross country</span><span><i class="dot" style="background:var(--in)"></i>Indoor</span><span><i class="dot" style="background:var(--out)"></i>Outdoor</span></div>
+      </div>
+      <div class="panel" id="yearPanel"></div>
+    </div>
+  </div>
+</section>
+
+<style>
+.ev{display:grid;grid-template-columns:7.5em minmax(0,1fr) 2.6em;gap:10px;align-items:center;width:100%;background:transparent;border:0;border-top:1px solid var(--line);padding:6px 0;text-align:left;min-height:44px}
+.ev:hover .bar,.ev[aria-pressed=true] .bar{filter:brightness(1.12);outline:2px solid var(--tape);outline-offset:1px}
+.ev .nm{font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ev .bar{height:18px;border-radius:0 4px 4px 0;min-width:3px;transition:width .5s ease}
+.ev .c{font:800 22px/1 "Barlow Condensed",sans-serif;text-align:right}
+.band.alt{background:var(--panel)}
+.band.alt .panel{background:var(--bg)}
+</style>
+<section class="band alt" id="events">
+  <div class="wrap">
+    <h2 id="eventTitle">Where the titles come from</h2>
+    <p class="lede" id="eventLede"></p>
+    <div class="two">
+      <div id="evs"></div>
+      <div class="panel" id="eventPanel"></div>
+    </div>
+    <div class="key" id="catKey"></div>
+  </div>
+</section>
+
+<style>
+.pick{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:16px}
+select{font:16px Barlow,sans-serif;color:var(--ink);background:var(--bg);border:2px solid var(--line);border-radius:6px;padding:9px 12px;min-height:44px;max-width:100%}
+.sheet{border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.sheethead{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px 24px;align-items:end;padding:16px 18px;background:var(--gold);color:#120f05}
+.sheethead h3{font:800 clamp(28px,4vw,40px)/1 "Barlow Condensed",sans-serif;margin:0}
+.sheethead p{margin:4px 0 0;opacity:.8}
+.tally{display:flex;gap:18px}
+.tally div{text-align:center}
+.tally b{display:block;font:800 30px/1 "Barlow Condensed",sans-serif}
+.tally span{font-size:13px;opacity:.8}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%}
+th,td{padding:9px 12px;border-top:1px solid var(--line);text-align:left;vertical-align:top}
+thead th{font:700 15px "Barlow Condensed",sans-serif;background:var(--panel);border-top:0}
+td.y{font:800 20px/1.2 "Barlow Condensed",sans-serif;white-space:nowrap;width:4em}
+.tag{display:inline-block;color:#120f05;border-radius:4px;padding:2px 8px;margin:2px 4px 2px 0;font-size:14px;font-weight:600;white-space:nowrap}
+.blank{color:var(--line)}
+@media(max-width:600px){th,td{padding:7px 6px}.tag{font-size:13px;padding:2px 6px}}
+</style>
+<section class="band" id="athlete">
+  <div class="wrap">
+    <h2>Heat sheet: every title, athlete by athlete</h2>
+    <div class="pick">
+      <label for="who" class="cond" style="font-weight:700;font-size:20px">Athlete</label>
+      <select id="who"></select>
+    </div>
+    <div class="sheet" id="sheet"></div>
+  </div>
+</section>
+
+<style>
+.sqlgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr);gap:24px;align-items:start}
+.presets{display:flex;flex-direction:column;gap:8px}
+.preset{text-align:left;background:var(--bg);border:1px solid var(--line);border-left:5px solid var(--gold);border-radius:6px;padding:10px 12px;min-height:44px;font-weight:600}
+.preset:hover{border-color:var(--gold)}
+textarea{width:100%;min-height:140px;font:15px/1.45 ui-monospace,Menlo,Consolas,monospace;color:var(--ink);background:var(--bg);border:2px solid var(--line);border-radius:8px;padding:12px;resize:vertical}
+.runrow{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin:10px 0}
+.go{background:var(--gold);color:#120f05;border:0;border-radius:6px;padding:10px 22px;min-height:44px;font-weight:700}
+.status{font-size:14px;color:var(--mute)}
+.schema{font-size:14px;color:var(--mute);margin:14px 0 0}
+.schema code{color:var(--ink);font-size:13px}
+#out td,#out th{font-size:14px;white-space:nowrap}
+@media(max-width:820px){.sqlgrid{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band alt" id="sql">
+  <div class="wrap">
+    <h2>Query the database</h2>
+    <p class="lede">The one combined database (state titles plus every track result and relay), rebuilt in this page from its SQL script. Pick a question or write your own SQL; it runs on a private copy, so nothing can break.</p>
+    <div class="sqlgrid">
+      <div>
+        <div class="presets" id="presets"></div>
+        <p class="schema">Tables: <code>athletes</code> (champions and relay runners), <code>relay_titles</code>, <code>relay_legs</code>, <code>championships</code>, <code>events</code>, <code>event_categories</code>, <code>seasons</code>, <code>event_seasons</code>. Views: <code>v_all_titles</code> (every title), <code>v_championships</code> (individual), <code>v_relay_titles</code> (relays with runners), <code>v_relay_legs</code> and <code>v_athlete_totals</code>.</p>
+      </div>
+      <div>
+        <label for="q" class="cond" style="font-weight:700;font-size:20px">SQL</label>
+        <textarea id="q" spellcheck="false"></textarea>
+        <div class="runrow"><button class="go" id="run">Run query</button><span class="status" id="status" aria-live="polite">The database loads when you run your first query.</span></div>
+        <div class="scroll" id="out"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer class="band" style="padding-block:24px;font-size:14px;color:var(--mute)">
+  <div class="wrap">Source: Tatnall state championship record (individual and relay titles), with graduation years from DIAA and MileSplit results. Relay runners listed by surname only are shown that way. XC titles are listed under the year of the fall season.</div>
+</footer>
+
+<script>
+{
+const D = /*DATA*/null;
+const SEAS = {XC:{c:'var(--xc)',n:'Cross country'},Indoor:{c:'var(--in)',n:'Indoor'},Outdoor:{c:'var(--out)',n:'Outdoor'}};
+const CAT = {'Cross Country':'#8a6d16','Distance':'#d4af37','Sprints':'#f0cf6a','Hurdles':'#b8962e','Jumps':'#e9dcb4','Throws':'#9c917a','Relays':'#c7a24a'};
+const esc = v => String(v).replace(/[&<>"']/g, ch => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
+const nameOf = a => D.A[a][0];
+/* every title, individual or relay; `who` lists the athletes credited (a relay's runners, possibly none recorded) */
+const ALL = [
+  ...D.T.map(([a,e,s,y]) => ({kind:'I', who:[a], g:D.A[a][2], ev:D.E[e][0], cat:D.E[e][1], s:D.S[s], y})),
+  ...D.R.map(([e,s,g,y,legs,mark,note]) => ({kind:'R', who:legs, g, ev:D.E[e][0], cat:D.E[e][1], s:D.S[s], y, mark, note}))
+];
+const st = {season:'All', g:'All', type:'All', all:false, year:null, event:null, who:null};
+const $ = id => document.getElementById(id);
+const byType = () => ALL.filter(t => (st.type === 'All' || (st.type === 'Relay') === (t.kind === 'R')) && (st.season === 'All' || t.s === st.season));
+const rows = () => byType().filter(t => st.g === 'All' || t.g === st.g);
+const initials = n => n.split(' ').map(w => w[0]).join('').replace(/\./g,'');
+const plural = (n,w) => n + ' ' + w + (n === 1 ? '' : 's');
+const order = ['XC','Indoor','Outdoor'];
+const byYearSeason = (a,b) => a.y - b.y || order.indexOf(a.s) - order.indexOf(b.s) || a.ev.localeCompare(b.ev);
+const team = t => t.who.length ? t.who.map(nameOf).join(', ') : 'Runners not recorded';
+const label = t => t.kind === 'R' ? team(t) : nameOf(t.who[0]);
+const classOf = a => D.A[a][1] ? 'Class of ' + D.A[a][1] : 'Class not recorded';
+const yy = y => "'" + String(y).slice(2);
+
+function totals(list){
+  const m = new Map();
+  for(const t of list) for(const a of t.who){
+    if(!m.has(a)) m.set(a,{a, name:nameOf(a), grad:D.A[a][1], g:D.A[a][2], n:0, rel:0, XC:0, Indoor:0, Outdoor:0});
+    const o = m.get(a); o.n++; o[t.s]++; if(t.kind === 'R') o.rel++;
+  }
+  return [...m.values()].sort((x,y) => y.n - x.n || (x.grad||9999) - (y.grad||9999) || x.name.localeCompare(y.name));
+}
+
+function drawHero(){
+  const r = rows(), tt = totals(r), rel = r.filter(t => t.kind === 'R').length;
+  const gw = st.g === 'All' ? '' : st.g.toLowerCase() + "' ";
+  const sw = st.season === 'All' ? '' : SEAS[st.season].n.toLowerCase() + ' ';
+  const tw = st.type === 'Individual' ? 'individual ' : st.type === 'Relay' ? 'relay ' : '';
+  $('headline').textContent = `${r.length} ${gw}${sw}${tw}state titles` + (st.type === 'All' && rel ? `, ${rel} of them relays` : st.type === 'Individual' ? ` by ${plural(tt.length,'champion')}` : '');
+  const sr = byType(), gN = sr.filter(t => t.g === 'Girls').length, bN = sr.length - gN;
+  const gp = sr.length ? gN / sr.length * 100 : 50;
+  const scope = [st.type === 'All' ? 'All titles' : st.type === 'Relay' ? 'Relays' : 'Individual titles', st.season === 'All' ? 'all seasons' : SEAS[st.season].n.toLowerCase()].join(', ');
+  $('split').innerHTML = `<div class="bar" role="img" aria-label="Girls ${gN} titles, boys ${bN} titles"><i class="g" style="width:${gp}%">Girls ${gN}</i><i class="b" style="width:${100-gp}%">Boys ${bN}</i></div><p>${scope}: girls ${gN}, boys ${bN}.</p>`;
+  const yc = {}; r.forEach(t => yc[t.y] = (yc[t.y]||0) + 1);
+  const best = Object.entries(yc).sort((a,b) => b[1]-a[1] || a[0]-b[0])[0] || ['–', 0];
+  const top = tt[0] || {n:0, name:'nobody'};
+  const ties = tt.filter(t => t.n === top.n).length;
+  $('bibs').innerHTML = [
+    [r.length, st.type === 'All' ? `state titles: ${r.length - rel} individual, ${rel} relay` : 'state titles'],
+    [tt.length, st.type === 'Individual' ? 'different champions' : 'named athletes with a title'],
+    [top.n, `most by one athlete: ${esc(top.name)}${ties > 1 ? ' +' + (ties-1) + ' tied' : ''}`],
+    [best[1], `in ${best[0]}, the biggest single year`]
+  ].map(([b,s]) => `<div class="bib"><b>${b}</b><span>${s}</span></div>`).join('');
+}
+
+function drawLanes(){
+  const tt = totals(rows()), list = st.all ? tt : tt.slice(0,8), max = tt.length ? tt[0].n : 1;
+  $('finalTitle').textContent = st.all ? `All ${tt.length} title winners` : 'The final: most state titles';
+  $('allBtn').textContent = st.all ? 'Show top 8' : `Show all ${tt.length}`;
+  $('allBtn').setAttribute('aria-expanded', st.all);
+  $('allBtn').hidden = tt.length <= 8;
+  if(!tt.length){ $('lanes').innerHTML = '<p class="finish" style="font-size:16px;color:var(--ink)">No titles for this combination.</p>'; return; }
+  $('lanes').innerHTML = list.map((o,i) => {
+    const pct = o.n / max * 100;
+    const seg = order.filter(s => o[s]).map(s => `<i style="width:${o[s]/o.n*100}%;background:${SEAS[s].c}"></i>`).join('');
+    const split = order.filter(s => o[s]).map(s => `${o[s]} ${SEAS[s].n.toLowerCase()}`).join(', ');
+    const relTxt = o.rel ? ` · ${o.rel} relay` : '';
+    return `<button class="lane" data-a="${o.a}" aria-label="${esc(o.name)}, ${o.g.toLowerCase()}, ${esc(classOf(o.a).toLowerCase())}, ${plural(o.n,'title')}${o.rel ? ' including ' + o.rel + ' relay' : ''}: ${split}">
+      <span class="no">${i+1}</span>
+      <span class="who"><b>${esc(o.name)}</b><small>${o.grad ? "Class of " + o.grad : 'Relay runner'} · ${o.g}${relTxt}</small></span>
+      <span class="run"><span class="seg" style="width:${pct}%">${seg}</span><span class="tok" style="left:${pct}%">${esc(initials(o.name))}</span></span>
+      <span class="val">${o.n}</span></button>`;
+  }).join('');
+}
+
+function drawYears(){
+  const r = rows(), years = []; for(let y = 2000; y <= 2026; y++) years.push(y);
+  const by = y => r.filter(t => t.y === y);
+  const max = Math.max(1, ...years.map(y => by(y).length));
+  const narrow = $('cols').clientWidth < 520;
+  $('cols').innerHTML = years.map(y => {
+    const list = by(y), n = list.length, h = n / max * 100;
+    const seg = order.map(s => { const k = list.filter(t => t.s === s).length; return k ? `<i style="height:${k/n*100}%;background:${SEAS[s].c}"></i>` : ''; }).join('');
+    return `<button class="col" data-y="${y}" aria-pressed="${st.year===y}" aria-label="${y}: ${plural(n,'title')}"><span class="stack" style="height:${h}%">${seg}</span>${n && !narrow ? `<span class="n" style="bottom:calc(${h}% + 4px)">${n}</span>` : ''}</button>`;
+  }).join('');
+  $('yrs').innerHTML = years.map(y => `<span>${(y % (narrow ? 5 : 2) === 0) ? yy(y) : ''}</span>`).join('');
+  const busiest = years.reduce((b,y) => by(y).length > by(b).length ? y : b, years[0]);
+  $('yearTitle').textContent = r.length ? `${busiest} was the biggest year, with ${by(busiest).length} titles` : 'Titles by year';
+  if(st.year === null) st.year = busiest;
+  const sel = by(st.year).sort((a,b) => byYearSeason(a,b) || (a.kind < b.kind ? -1 : 1));
+  $('yearPanel').innerHTML = `<h3>${st.year}: ${plural(sel.length,'title')}</h3>` + (sel.length ? `<ul class="res">${sel.map(t => `<li><span><i class="dot" style="background:${SEAS[t.s].c}"></i>${t.kind === 'R' ? '<b>' + esc(t.ev) + ':</b> ' : ''}${esc(label(t))}</span><em>${t.s === 'XC' ? 'Cross country' : (t.kind === 'R' ? '' : esc(t.ev) + ' · ') + SEAS[t.s].n}</em></li>`).join('')}</ul>` : '<p class="lede">No titles that year for this selection.</p>');
+}
+
+function drawEvents(){
+  const r = rows(), m = {};
+  r.forEach(t => { (m[t.ev] = m[t.ev] || {ev:t.ev, cat:t.cat, n:0}).n++; });
+  const list = Object.values(m).sort((a,b) => b.n - a.n || a.ev.localeCompare(b.ev));
+  const max = list.length ? list[0].n : 1;
+  const dist = r.filter(t => t.cat === 'Distance').length, rel = r.filter(t => t.kind === 'R').length;
+  $('eventTitle').textContent = list.length ? `${list[0].ev} leads with ${list[0].n} titles` : 'Where the titles come from';
+  const bits = [];
+  if(r.length && dist) bits.push(`Individual distance events (800m to 3200m) account for ${dist} of ${r.length} titles, ${Math.round(dist/r.length*100)}%.`);
+  if(r.length && rel) bits.push(`Relays add ${rel}, led by the 4x800m.`);
+  $('eventLede').textContent = r.length ? bits.join(' ') + ' Pick an event to see who won it.' : '';
+  if(!list.find(e => e.ev === st.event)) st.event = list.length ? list[0].ev : null;
+  $('evs').innerHTML = list.map(e => `<button class="ev" data-e="${esc(e.ev)}" aria-pressed="${st.event===e.ev}"><span class="nm">${esc(e.ev)}</span><span><span class="bar" style="display:block;width:${e.n/max*100}%;background:${CAT[e.cat]}"></span></span><span class="c">${e.n}</span></button>`).join('');
+  const cats = [...new Set(list.map(e => e.cat))];
+  $('catKey').innerHTML = cats.map(c => `<span><i class="dot" style="background:${CAT[c]}"></i>${esc(c)}</span>`).join('');
+  const sel = r.filter(t => t.ev === st.event).sort(byYearSeason);
+  if(!st.event){ $('eventPanel').innerHTML = ''; return; }
+  if(sel[0] && sel[0].kind === 'R'){
+    $('eventPanel').innerHTML = `<h3>${esc(st.event)}: ${plural(sel.length,'title')}</h3><ul class="res rl">${sel.map(t => `<li><span>${t.g} ${yy(t.y)} ${SEAS[t.s].n.toLowerCase()}${t.note ? ' <em>· ' + esc(t.note) + '</em>' : ''}</span><em>${esc(team(t))}${t.mark ? ' (' + esc(t.mark) + ')' : ''}</em></li>`).join('')}</ul>`;
+    return;
+  }
+  const champs = totals(sel);
+  $('eventPanel').innerHTML = `<h3>${esc(st.event)}: ${plural(sel.length,'title')}, ${plural(champs.length,'champion')}</h3><ul class="res">${champs.map(o => `<li><span>${esc(o.name)} <em>${o.grad ? yy(o.grad) : ''}</em></span><em>${sel.filter(t => t.who[0] === o.a).map(t => (st.season==='All' && t.s!=='XC' ? t.s[0] + ' ' : '') + yy(t.y)).join(', ')}</em></li>`).join('')}</ul>${st.season==='All' ? '<p class="status" style="margin:10px 0 0">I = indoor, O = outdoor</p>' : ''}`;
+}
+
+function drawSheet(){
+  const a = st.who, o = D.A[a], mine = ALL.filter(t => t.who.includes(a)).sort(byYearSeason);
+  const c = s => mine.filter(t => t.s === s).length, rel = mine.filter(t => t.kind === 'R').length;
+  const years = [...new Set(mine.map(t => t.y))];
+  $('sheet').innerHTML = `<div class="sheethead"><div><h3>${esc(o[0])}</h3><p>${o[2]} · ${esc(classOf(a))} · ${plural(mine.length,'state title')}${rel ? ` (${rel} relay)` : ''}</p>${o[3] ? `<p><a class="xlink" href="https://claude.ai/artifact/EAUzsn3yvXX4U9Hr3aJnkD#a${o[3]}" target="_top">Full athlete summary: bests, all-time ranks, relays →</a></p>` : ''}</div>
+    <div class="tally">${order.map(s => `<div><b>${c(s)}</b><span>${SEAS[s].n}</span></div>`).join('')}</div></div>
+    <div class="scroll"><table><thead><tr><th>Year</th>${order.map(s => `<th>${SEAS[s].n}</th>`).join('')}</tr></thead><tbody>
+    ${years.map(y => `<tr><td class="y">${y}</td>${order.map(s => { const k = mine.filter(t => t.y === y && t.s === s); return `<td>${k.length ? k.map(t => `<span class="tag" style="background:${CAT[t.cat]}" title="${t.kind === 'R' ? esc(team(t)) : ''}">${esc(t.ev)}</span>`).join('') : '<span class="blank">–</span>'}</td>`; }).join('')}</tr>`).join('')}
+    </tbody></table></div>`;
+}
+
+function drawAll(){ drawHero(); drawLanes(); drawYears(); drawEvents(); }
+
+const credited = new Set(ALL.flatMap(t => t.who));
+const last = n => n.split(' ').slice(-1)[0], first = n => n.split(' ').slice(0,-1).join(' ');
+const opts = [...credited].sort((x,y) => last(nameOf(x)).localeCompare(last(nameOf(y))) || nameOf(x).localeCompare(nameOf(y)));
+$('who').innerHTML = opts.map(i => { const n = nameOf(i), f = first(n); return `<option value="${i}">${esc(last(n))}${f ? ', ' + esc(f) : ''} (${D.A[i][1] ? yy(D.A[i][1]) + ', ' : ''}${D.A[i][2]})</option>`; }).join('');
+st.who = totals(ALL)[0].a; $('who').value = String(st.who);
+$('who').addEventListener('change', e => { st.who = +e.target.value; drawSheet(); });
+
+function chipGroup(id, key, attr){
+  $(id).addEventListener('click', e => {
+    const b = e.target.closest('.chip'); if(!b) return;
+    st[key] = b.dataset[attr]; st.year = null;
+    for(const c of $(id).children) c.setAttribute('aria-pressed', c === b);
+    drawAll();
+  });
+}
+chipGroup('chips', 'season', 's'); chipGroup('gchips', 'g', 'g'); chipGroup('tchips', 'type', 't');
+$('allBtn').addEventListener('click', () => { st.all = !st.all; drawLanes(); });
+$('lanes').addEventListener('click', e => {
+  const l = e.target.closest('.lane'); if(!l) return;
+  st.who = +l.dataset.a; $('who').value = String(st.who); drawSheet();
+  $('athlete').scrollIntoView({behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth'});
+});
+$('cols').addEventListener('click', e => { const c = e.target.closest('.col'); if(!c) return; st.year = +c.dataset.y; drawYears(); });
+$('evs').addEventListener('click', e => { const b = e.target.closest('.ev'); if(!b) return; st.event = b.dataset.e; drawEvents(); });
+
+let lastW = 0;
+const yearsRO = new ResizeObserver(() => { const w = $('cols').clientWidth; if(Math.abs(w - lastW) > 40){ lastW = w; drawYears(); } });
+yearsRO.observe($('cols'));
+
+drawAll(); drawSheet();
+
+/* SQL console: sql.js (asm.js build, no WebAssembly fetch) rebuilds the DB from titles.sql.txt */
+const PRE = [
+  ['Most titles, individual + relay', "SELECT athlete, gender, grad_year, individual_titles, relay_titles, total_titles\nFROM v_athlete_totals\nORDER BY total_titles DESC, grad_year\nLIMIT 15;"],
+  ['Every relay title with its runners', "SELECT year_won, season, gender, event, runners, mark, note\nFROM v_relay_titles\nORDER BY year_won, season, event;"],
+  ['Who ran the most relay legs', "SELECT athlete, gender, COUNT(*) AS relay_titles\nFROM v_relay_legs\nGROUP BY athlete, gender\nORDER BY relay_titles DESC\nLIMIT 15;"],
+  ['Titles and champions by graduating class', "SELECT a.grad_year AS class,\n       COUNT(*) AS titles,\n       COUNT(DISTINCT a.athlete_id) AS champions\nFROM championships c\nJOIN athletes a ON a.athlete_id = c.athlete_id\nGROUP BY a.grad_year\nORDER BY titles DESC;"],
+  ['Indoor + outdoor double in the same event and year', "SELECT athlete, event, year_won\nFROM v_championships\nWHERE season IN ('Indoor','Outdoor')\nGROUP BY athlete, event, year_won\nHAVING COUNT(DISTINCT season) = 2\nORDER BY year_won, athlete;"],
+  ['Girls vs boys, individual and relay', "SELECT gender, title_type, COUNT(*) AS titles\nFROM v_all_titles\nGROUP BY gender, title_type\nORDER BY gender, title_type;"],
+  ['Champions by event category', "SELECT event_category, COUNT(*) AS titles,\n       COUNT(DISTINCT athlete) AS champions\nFROM v_championships\nGROUP BY event_category\nORDER BY titles DESC;"],
+  ['Every title in one year (edit the year)', "SELECT title_type, athlete_or_team, event, season\nFROM v_all_titles\nWHERE year_won = 2011\nORDER BY season, title_type, event;"],
+  ['State champions on an all-time top-10 list', "SELECT a.athlete, a.event, a.season, a.rank, a.mark_display, a.year\nFROM v_alltime a\nWHERE a.rank <= 10\n  AND a.athlete_id IN (SELECT athlete_id FROM championships\n                      UNION SELECT athlete_id FROM relay_legs)\nORDER BY a.athlete, a.event, a.season;"],
+  ['Boys outdoor 800m all-time top 10', "SELECT athlete, grad_year, mark_display, year, meet\nFROM v_alltime\nWHERE gender = 'Boys' AND season = 'Outdoor' AND event = '800m'\nORDER BY rank_mark\nLIMIT 10;"],
+  ['Relay legs run, by athlete', "SELECT a.athlete, a.gender, COUNT(*) AS relay_legs\nFROM relay_performance_legs l\nJOIN v_athletes a ON a.athlete_id = l.athlete_id\nGROUP BY a.athlete_id\nORDER BY relay_legs DESC\nLIMIT 15;"],
+  ['Show the schema', "SELECT type, name, sql\nFROM sqlite_master\nWHERE type IN ('table','view')\nORDER BY type DESC, name;"]
+];
+$('presets').innerHTML = PRE.map((p,i) => `<button class="preset" data-i="${i}">${esc(p[0])}</button>`).join('');
+$('q').value = PRE[0][1];
+let dbP = null;
+function loadScript(src){ return new Promise((ok, no) => { const s = document.createElement('script'); s.src = src; s.onload = ok; s.onerror = () => no(new Error('Could not load the SQL engine.')); document.head.appendChild(s); }); }
+async function readDb(){
+  const res = await fetch('titles.sql.txt'); if(!res.ok) throw new Error('Could not load the database file.');
+  const total = +res.headers.get('Content-Length') || 0, reader = res.body.getReader(), parts = []; let got = 0;
+  for(;;){ const {done, value} = await reader.read(); if(done) break; parts.push(value); got += value.length; $('status').textContent = `Loading database… ${Math.round(got/1024)} KB${total ? ' of ' + Math.round(total/1024) + ' KB' : ''}`; }
+  const buf = new Uint8Array(got); let off = 0; for(const p of parts){ buf.set(p, off); off += p.length; } return new TextDecoder().decode(buf);
+}
+function getDb(){
+  if(!dbP) dbP = (async () => {
+    $('status').textContent = 'Loading the SQL engine (about 1 MB, first time only)…';
+    await loadScript('https://cdnjs.cloudflare.com/ajax/libs/sql.js/1.10.3/sql-asm.js');
+    const SQL = await window.initSqlJs();
+    const script = await readDb();
+    const db = new SQL.Database(); db.exec(script); db.exec('PRAGMA foreign_keys = ON;');
+    return db;
+  })().catch(err => { dbP = null; throw err; });
+  return dbP;
+}
+async function run(){
+  const sql = $('q').value.trim(); if(!sql) return;
+  $('run').disabled = true;
+  try{
+    const db = await getDb();
+    const t0 = performance.now(), res = db.exec(sql), ms = Math.round(performance.now() - t0);
+    if(!res.length){ $('out').innerHTML = ''; $('status').textContent = `Done in ${ms} ms. No rows returned.`; return; }
+    const r = res[res.length - 1], shown = r.values.slice(0, 300);
+    $('out').innerHTML = `<table><thead><tr>${r.columns.map(c => `<th>${esc(c)}</th>`).join('')}</tr></thead><tbody>${shown.map(v => `<tr>${v.map(x => `<td>${x === null ? '<span class="blank">null</span>' : esc(x)}</td>`).join('')}</tr>`).join('')}</tbody></table>`;
+    $('status').textContent = `${plural(r.values.length,'row')} in ${ms} ms${r.values.length > 300 ? ', first 300 shown' : ''}.`;
+  }catch(err){
+    $('out').innerHTML = ''; $('status').textContent = 'Error: ' + (err && err.message ? err.message : String(err));
+  }finally{ $('run').disabled = false; }
+}
+$('run').addEventListener('click', run);
+$('q').addEventListener('keydown', e => { if((e.ctrlKey || e.metaKey) && e.key === 'Enter'){ e.preventDefault(); run(); } });
+$('presets').addEventListener('click', e => { const b = e.target.closest('.preset'); if(!b) return; $('q').value = PRE[+b.dataset.i][1]; run(); });
+}
+</script>
+</body>
+</html>

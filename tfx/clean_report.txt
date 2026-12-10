@@ -1,0 +1,29 @@
+  4080  hand times recovered from comments
+  2134  relays with runners found
+     5  field marks unreadable (dropped)
+    73  no gender (dropped)
+    18  real 1500m races recovered from converted 1600m marks
+   573  real Mile races recovered from converted 1600m marks
+   209  real 3000m races recovered from converted 3200m marks
+   174  converted marks with no recoverable original (kept, flagged)
+     7  relay times outside plausible range (excluded)
+    10  times outside plausible range (excluded)
+    64  real 2 Mile races recovered from converted 3200m marks
+    22  individual rows without a usable event (dropped)
+    16  relay rows without type or time (dropped)
+    14  stored time disagreed with written mark (written mark used)
+     3  times unreadable (dropped)
+     1  relay hand times recovered
+     3  header rows
+     5  spring outdoor "300m" results moved to 300m hurdles
+   373  results at indoor meets missing the indoor flag (set to indoor)
+ 20860  individual performances kept
+  2538  relay performances kept
+    20  names shared by different athletes (split by class)
+   292  grade typos corrected (1 year off)
+     1  coach-confirmed merges (rows)
+    71  nickname / spelling-variant rows merged
+   903  athletes
+nickname merges: [('Alison', 'Allison', 'Calvarese'), ('Arianna', 'Ariana', 'Hernandez'), ('Aubry', 'Aubrey', 'Kingston'), ('Caligh', 'Caleigh', 'Hoban'), ('Cam', 'Cameron', 'Wright'), ('Don', 'Donald', 'Walden'), ('Gio', 'Giovanni', 'Campanelli'), ('Jaden', 'Jayden', 'Minor'), ('Josh', 'Joshua', 'Ferrell'), ('Kalilah', 'Kahlilah', 'Napper'), ('Kendal', 'Kendall', 'Crowley'), ('Kortney', 'Kourtney', 'Desmuke'), ('Liz', 'Lizz', 'LeRoy'), ('Lizza', 'Liza', 'Fragomele'), ('MacKenzie', 'Mackenzie', 'Smith'), ('Meg', 'Megan', 'Hanrahan'), ('Seb', 'Sebastian', 'Pizarro'), ('Ted', 'Teddy', 'Luben'), ('Theresa', 'Teresa', 'Pan'), ('Will', 'William', 'Peyton'), ("Za'an", "Za'An", 'Burrell')]
+events: [('800m', 3113), ('200m', 2857), ('1600m', 2679), ('400m', 2610), ('100m', 1742), ('3200m', 1399), ('Shot Put', 1042), ('Long Jump', 862), ('55m', 860), ('Discus', 749), ('Mile', 575), ('High Jump', 413), ('300m Hurdles', 411), ('100m Hurdles', 311), ('Triple Jump', 274), ('3000m', 241), ('55m Hurdles', 160), ('300m', 123), ('Pole Vault', 96), ('110m Hurdles', 80), ('1000m', 74), ('2 Mile', 65), ('5000m', 33), ('600m', 25), ('1500m', 22), ('500m', 18), ('60m', 17), ('60m Hurdles', 6), ('400m Hurdles', 2), ('Javelin', 1)]
+relay events: [('4x400m Relay', 740), ('4x200m Relay', 569), ('4x800m Relay', 553), ('4x100m Relay', 310), ('Distance Medley Relay', 165), ('Sprint Medley Relay', 111), ('4x1600m Relay', 37), ('Swedish Medley Relay', 32), ('4xMile Relay', 15), ('Shuttle Hurdle Relay', 6)]

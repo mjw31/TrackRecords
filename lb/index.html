@@ -1,0 +1,516 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tatnall All-Time Track Lists</title>
+<meta name="claude:search" content="A touch-screen record wall for Tatnall School track and field in black and gold. Tap a school record to see the event's all-time list by grade and how the record progressed, tap any athlete's name for their summary of state titles, records, personal bests and relays, or find an athlete from an A to Z picker. Built like an interactive field-house record board or kiosk.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Barlow:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE ceremonial and exact: a record wall people walk up to and tap
+   IDEA the black field-house record board with gold lettering, turned into a touch kiosk
+   PICTURE the board of gold record plates fills the first screen; every plate and name is a big tap target
+   COLOUR black ground, charcoal plates, metallic gold for marks and active controls, ivory text
+   TYPE Barlow Condensed (board lettering, numerals) + Barlow
+   LAYOUT sticky top bar with team/season switches and Find athlete; screens below: records board, event (list + progression), athlete summary, A-Z finder */
+:root{color-scheme:dark;--bg:#0b0b0a;--plate:#161512;--plate2:#211f1a;--line:#2e2b25;--ink:#f4efe3;--mute:#ada48f;--gold:#d4af37;--gold2:#f0cf6a;--golddk:#8a6d16}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+html{touch-action:manipulation;font-size:clamp(17px,.5vw + 11px,24px)}
+body{margin:0;background:var(--bg);color:var(--ink);font:1rem/1.45 Barlow,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,.cond{font-family:"Barlow Condensed",Barlow,sans-serif;letter-spacing:-.01em;margin:0}
+button{font:inherit;color:inherit;cursor:pointer;-webkit-user-select:none;user-select:none}
+button:focus-visible,a:focus-visible{outline:3px solid var(--gold2);outline-offset:2px}
+a{color:var(--gold2)}
+.wrap{margin:0 auto;padding:0 max(2.4vw,14px)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.bar{position:sticky;top:0;z-index:5;background:rgba(11,11,10,.97);border-bottom:3px solid var(--gold)}
+.barin{display:flex;flex-wrap:wrap;align-items:center;gap:12px 20px;padding-block:12px}
+.brand{display:flex;align-items:baseline;gap:.5em;background:none;border:0;padding:6px 0;text-align:left;min-height:56px}
+.brand{align-items:center!important}
+.brand .logo{height:56px;width:auto;margin-right:.2em}
+.brand b{font:800 2rem/1 "Barlow Condensed",sans-serif;color:var(--gold)}
+.brand span{font:700 1.35rem/1 "Barlow Condensed",sans-serif;color:var(--ink)}
+.grow{flex:1}
+.seg{display:inline-flex;border:2px solid var(--gold);border-radius:12px;overflow:hidden}
+.seg button{background:transparent;border:0;padding:0 1.1em;min-height:58px;font-weight:700;font-size:1.05rem;color:var(--gold2)}
+.seg button[aria-pressed=true]{background:var(--gold);color:#120f05}
+.act{background:var(--plate);border:2px solid var(--line);border-radius:12px;padding:0 1.1em;min-height:58px;font-weight:700;font-size:1.05rem}
+.act:active{border-color:var(--gold)}
+.nav{display:flex;gap:10px;align-items:center;padding:14px 0 0}
+.nav[hidden]{display:none}
+.back{background:var(--gold);color:#120f05;border:0;border-radius:12px;padding:0 1.2em;min-height:58px;font-weight:800;font-size:1.1rem}
+.crumb{color:var(--mute);font-size:.95rem}
+#load{color:var(--mute);padding:24px 0}
+@media(max-width:700px){.brand span{display:none}.seg button,.act{padding:0 .8em}.bar{position:static}}
+</style>
+<header class="bar">
+  <div class="wrap barin">
+    <button class="brand" id="homeBtn" aria-label="Back to the records board"><img class="logo" src="logo.png" alt="" onerror="this.remove()"><b>TATNALL</b><span>Track &amp; Field records</span></button>
+    <div class="grow"></div>
+    <div class="seg" role="group" aria-label="Girls or boys" id="gSeg"><button data-v="0" aria-pressed="true">Girls</button><button data-v="1" aria-pressed="false">Boys</button></div>
+    <div class="seg" role="group" aria-label="Season" id="sSeg"><button data-v="1" aria-pressed="true">Outdoor</button><button data-v="0" aria-pressed="false">Indoor</button></div>
+    <button class="act" id="findBtn">Find an athlete</button>
+  </div>
+</header>
+
+<main class="wrap" id="main">
+  <div class="nav" id="nav" hidden><button class="back" id="backBtn">← Back</button><span class="crumb" id="crumb"></span></div>
+  <p id="load" aria-live="polite">Loading the record book…</p>
+  <div id="view"></div>
+</main>
+
+<style>
+.vh{padding:22px 0 8px}
+.vh h1{font-size:clamp(2rem,3.2vw,3.4rem);line-height:1.02;text-wrap:balance}
+.vh h1 em{font-style:normal;color:var(--gold)}
+.vh p{margin:6px 0 0;color:var(--mute)}
+.cat{margin:22px 0 10px;font:800 1.3rem/1 "Barlow Condensed",sans-serif;color:var(--gold)}
+.plates{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,15.5em),1fr));gap:12px}
+.plate{background:var(--plate);border:1px solid var(--line);border-top:4px solid var(--golddk);border-radius:10px;display:flex;flex-direction:column;overflow:hidden}
+.plate:active{border-color:var(--gold)}
+.pe{background:none;border:0;text-align:left;padding:14px 16px 6px;min-height:96px}
+.pe .ev{display:block;font:700 1.15rem/1.1 "Barlow Condensed",sans-serif;color:var(--mute)}
+.pe .mk{display:block;font:800 clamp(2.2rem,2.6vw,3rem)/1.02 "Barlow Condensed",sans-serif;color:var(--gold2);font-variant-numeric:tabular-nums}
+.pe .from{display:block;font-size:.8rem;color:var(--mute)}
+.pn{background:none;border:0;border-top:1px solid var(--line);text-align:left;padding:10px 16px 12px;min-height:60px;margin-top:auto}
+.pn b{display:block;font-weight:700;font-size:1.05rem;line-height:1.2}
+.pn span{font-size:.85rem;color:var(--mute)}
+.pn.static{cursor:default}
+.foot{color:var(--mute);font-size:.85rem;padding:28px 0 34px;border-top:1px solid var(--line);margin-top:34px}
+</style>
+
+<style>
+.evstrip{display:flex;gap:8px;overflow-x:auto;padding:6px 0 12px;scroll-snap-type:x proximity;scrollbar-width:thin}
+.evstrip button{flex:none;scroll-snap-align:start;background:var(--plate);border:2px solid var(--line);border-radius:999px;padding:0 1.1em;min-height:54px;font-weight:700;white-space:nowrap}
+.evstrip button[aria-pressed=true]{background:var(--gold);border-color:var(--gold);color:#120f05}
+.cols{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:22px;align-items:start}
+.card{background:var(--plate);border:1px solid var(--line);border-radius:14px;padding:18px}
+.card h2{font-size:1.7rem;line-height:1.05}
+.card h2 em{font-style:normal;color:var(--gold2)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 10px}
+.chips button{background:transparent;border:2px solid var(--line);border-radius:999px;padding:0 1em;min-height:52px;font-weight:700}
+.chips button[aria-pressed=true]{background:var(--gold);border-color:var(--gold);color:#120f05}
+.rows{list-style:none;margin:6px 0 0;padding:0}
+.row{display:grid;grid-template-columns:2.6em minmax(0,1fr) auto;gap:6px 14px;align-items:center;border-top:1px solid var(--line);padding:6px 0;min-height:72px}
+.row:first-child{border-top:0}
+.row.top{background:linear-gradient(90deg,rgba(212,175,55,.13),transparent 70%);border-radius:8px}
+.rk{font:800 1.8rem/1 "Barlow Condensed",sans-serif;color:var(--gold);text-align:center}
+.who{display:flex;flex-direction:column;align-items:flex-start;gap:2px}
+.nm{background:none;border:0;padding:6px 0;text-align:left;font-weight:700;font-size:1.12rem;line-height:1.2;min-height:48px;color:var(--ink);text-decoration:underline;text-decoration-color:var(--golddk);text-underline-offset:4px}
+.nm.static{text-decoration:none;cursor:default}
+.meta{font-size:.82rem;color:var(--mute)}
+.mk2{text-align:right}
+.mk2 b{display:block;font:800 1.75rem/1 "Barlow Condensed",sans-serif;color:var(--gold2);white-space:nowrap;font-variant-numeric:tabular-nums}
+.mk2 span{display:block;font-size:.8rem;color:var(--mute);white-space:nowrap}
+.runners{display:flex;flex-wrap:wrap;gap:4px 12px}
+.runners .nm{min-height:44px;font-size:1rem}
+.more{width:100%;margin-top:10px;background:transparent;border:2px solid var(--gold);color:var(--gold2);border-radius:12px;min-height:58px;font-weight:800;font-size:1.05rem}
+.note{font-size:.82rem;color:var(--mute);margin:12px 0 0}
+.empty{color:var(--mute);padding:20px 0}
+@media(max-width:1000px){.cols{grid-template-columns:minmax(0,1fr)}}
+</style>
+
+<style>
+.fig{position:relative;height:clamp(260px,34vh,420px);margin-top:12px}
+.fig svg{position:absolute;inset:0;width:100%;height:100%;touch-action:manipulation}
+.fig text{fill:var(--mute);font:13px Barlow,sans-serif}
+.pick{margin-top:12px;background:var(--plate2);border:1px solid var(--golddk);border-radius:10px;padding:12px 14px;min-height:76px}
+.pick b{font:800 1.6rem/1 "Barlow Condensed",sans-serif;color:var(--gold2);margin-right:.4em}
+.steps{list-style:none;margin:12px 0 0;padding:0}
+.steps li{display:grid;grid-template-columns:6.2em minmax(0,1fr) auto;gap:10px;align-items:center;border-top:1px solid var(--line);min-height:60px}
+.steps li b{font:800 1.35rem "Barlow Condensed",sans-serif;color:var(--gold2);white-space:nowrap}
+.steps li em{font-style:normal;color:var(--mute)}
+</style>
+
+<style>
+.ah{padding:22px 0 6px}
+.ah h1{font-size:clamp(2.6rem,4.6vw,4.8rem);line-height:1}
+.ah p{margin:8px 0 0;color:var(--mute);font-size:1.05rem}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,10em),1fr));gap:12px;margin:18px 0 6px}
+.stat{background:var(--plate);border:1px solid var(--line);border-top:4px solid var(--gold);border-radius:10px;padding:12px 16px}
+.stat b{display:block;font:800 2.6rem/1 "Barlow Condensed",sans-serif;color:var(--gold2)}
+.stat span{font-size:.9rem;color:var(--mute)}
+.sec{margin-top:26px}
+.sec h2{font-size:1.8rem;margin-bottom:10px}
+.titles{display:flex;flex-wrap:wrap;gap:8px}
+.tchip{background:var(--gold);color:#120f05;border-radius:8px;padding:8px 12px;font-weight:700;font-size:.95rem}
+.tchip.r{background:var(--plate2);color:var(--gold2);border:1px solid var(--golddk)}
+.tchip.nc{background:linear-gradient(135deg,#f6dc7a,#d4af37);color:#120f05;border:2px solid #fff3c4}
+.tchip.aa{background:#2a2410;color:var(--gold2);border:1px solid var(--gold)}
+.hon{display:inline-block;margin-left:.4em;padding:1px 7px;border-radius:6px;font:800 .72rem/1.5 Barlow,sans-serif;letter-spacing:.04em;vertical-align:middle;text-decoration:none}
+.hon.c{background:var(--gold);color:#120f05}
+.hon.a{border:1px solid var(--gold);color:var(--gold2)}
+.hon.s{background:#f4efe3;color:#120f05}
+.hon.d{border:1px solid #f4efe3;color:#f4efe3}
+.tchip.sr{background:#f4efe3;color:#120f05}
+.tchip.sf{background:#2a2a26;color:#f4efe3;border:1px solid #6b665a}
+.tchip.sd{background:#1d1d1a;color:#f4efe3;border:1px solid #f4efe3}
+.relhon{display:block;margin-top:2px}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}
+th,td{padding:10px 10px;border-top:1px solid var(--line);text-align:left;vertical-align:middle}
+thead th{font:700 1rem "Barlow Condensed",sans-serif;color:var(--mute);border-top:0}
+tr.tap{cursor:pointer}
+tr.tap:active td{background:var(--plate2)}
+td.m{font:800 1.4rem/1.1 "Barlow Condensed",sans-serif;color:var(--gold2);white-space:nowrap}
+td.m small{display:block;font:400 .78rem Barlow,sans-serif;color:var(--mute)}
+.badge{display:inline-block;min-width:2.4em;text-align:center;border-radius:999px;padding:4px 10px;font-weight:800;background:var(--plate2);border:1px solid var(--line)}
+.badge.g{background:var(--gold);border-color:var(--gold);color:#120f05}
+.letters{display:grid;grid-template-columns:repeat(auto-fill,minmax(4.2em,1fr));gap:10px;margin:16px 0}
+.letters button{min-height:72px;background:var(--plate);border:2px solid var(--line);border-radius:12px;font:800 2rem "Barlow Condensed",sans-serif;color:var(--gold2)}
+.letters button[aria-pressed=true]{background:var(--gold);color:#120f05;border-color:var(--gold)}
+.letters button:disabled{opacity:.25;cursor:default}
+.names{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,14em),1fr));gap:10px}
+.names button{background:var(--plate);border:1px solid var(--line);border-radius:10px;text-align:left;padding:10px 14px;min-height:70px}
+.names button b{display:block;font-size:1.1rem}
+.names button span{font-size:.85rem;color:var(--mute)}
+.modal{position:fixed;inset:0;z-index:9;background:rgba(0,0,0,.82);display:flex;align-items:center;justify-content:center;padding:20px}
+.modal[hidden]{display:none}
+.mbox{background:var(--plate);border:2px solid var(--gold);border-radius:16px;padding:20px;max-width:900px;width:100%;max-height:86vh;overflow:auto}
+.mbox h2{font-size:1.8rem;margin-bottom:12px}
+.years{display:grid;grid-template-columns:repeat(auto-fill,minmax(5.2em,1fr));gap:10px}
+.years button{min-height:64px;background:var(--bg);border:2px solid var(--line);border-radius:10px;font:800 1.4rem "Barlow Condensed",sans-serif}
+.years button[aria-pressed=true]{background:var(--gold);color:#120f05;border-color:var(--gold)}
+</style>
+<div class="modal" id="modal" hidden><div class="mbox" role="dialog" aria-modal="true" aria-labelledby="mTitle"><h2 id="mTitle">Graduating class</h2><div class="years" id="mYears"></div><button class="more" id="mClose">Close</button></div></div>
+
+<script>
+{
+const $ = id => document.getElementById(id);
+const esc = v => String(v ?? '').replace(/[&<>"']/g, ch => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
+const GR = {12:'Sr',11:'Jr',10:'So',9:'Fr',8:'8th',7:'7th',6:'6th',5:'5th'};
+const GRL = {hs:'High school',12:'Seniors',11:'Juniors',10:'Sophomores',9:'Freshmen',8:'8th grade',7:'7th grade'};
+const SEA = ['Indoor','Outdoor'];
+const MERGED = ['1500m','1600m','3000m','3200m'];      /* always folded into Mile / 2 Mile */
+const st = {g:0, s:1};
+let D = null, stack = [], cur = {v:'home'};
+const IDLE_MS = 120000;
+
+const isTime = e => D.E[e][2] === 'time';
+const isRelay = e => D.E[e][1] === 'Relays';
+const better = e => isTime(e) ? (a,b) => a - b : (a,b) => b - a;
+const hs = r => r[3] >= 9 && r[3] <= 12;
+const gname = g => g ? 'Boys' : 'Girls';
+function fmt(v, e){
+  if(!isTime(e)){ const ft = Math.floor(v/12); return `${ft}-${(v - ft*12).toFixed(2).padStart(5,'0')}`; }
+  if(v >= 60){ const m = Math.floor(v/60); return `${m}:${(v - m*60).toFixed(2).padStart(5,'0')}`; }
+  return v.toFixed(2);
+}
+const honBadge = a => { const h = honByA.get(a), sh = (shByA.get(a) || []).filter(x => x[6] !== 'F'); let out = '';
+  if(h) out += h.some(x => x[8] === 'C') ? '<span class="hon c" title="National champion">★ NAT\'L CHAMP</span>' : '<span class="hon a" title="All-American">ALL-AMERICAN</span>';
+  if(sh.length) out += sh.some(x => x[6] === 'R') ? '<span class="hon s" title="Holds a Delaware state record">STATE RECORD</span>' : '<span class="hon d" title="Delaware all-time #1">DE #1</span>';
+  return out; };
+const SHL = {R:'Delaware state record', F:'Former Delaware state record', D:'Delaware all-time #1'};
+const shRow = (a, e, s, v, from) => (shByA.get(a) || []).find(x => x[2] === s && ((x[1] === e && x[4] === v) || (from && from === x[4] + ' ' + D.E[x[1]][0])));
+const markTag = h => h ? `<span class="hon ${h[6] === 'R' ? 's' : h[6] === 'D' ? 'd' : 'a'} relhon">${h[6] === 'R' ? 'STATE RECORD' : h[6] === 'D' ? 'DE ALL-TIME #1' : 'FORMER STATE RECORD'}</span>` : '';
+const nameBtn = (a, cls = 'nm') => typeof a === 'number' ? `<button class="${cls}" data-a="${a}">${esc(D.A[a][0])}${honBadge(a)}</button>` : `<span class="nm static">${esc(a)}</span>`;
+const relHon = i => { const h = honByR.get(i); if(!h) return ''; return h[8] === 'C' ? `<span class="hon c relhon">★ NATIONAL CHAMPIONS</span>` : `<span class="hon a relhon">ALL-AMERICAN · ${h[9]}${['','st','nd','rd'][h[9]] || 'th'} AT NATIONALS</span>`; };
+const legName = a => typeof a === 'number' ? D.A[a][0] : a;
+const SRCNOTE = {P:'Runners from published meet results', T:'Runners from the state title record', L:'Likely line-up (same four ran this relay that month)'};
+const srcNote = r => r[9] ? `<span class="meta" style="display:block">${SRCNOTE[r[9]]}</span>` : '';
+
+/* ---------- indexes ---------- */
+let honByA = new Map(), honByR = new Map(), relIdx = new Map(), shByA = new Map(), shByR = new Map();
+let byKey = new Map(), relByKey = new Map(), rankCache = new Map(), bByA = new Map(), rByA = new Map(), ttByA = new Map();
+const push = (m, k, v) => (m.get(k) || m.set(k, []).get(k)).push(v);
+function index(){
+  for(const r of D.B){
+    if(MERGED.includes(D.E[r[1]][0])) continue;
+    push(byKey, r[1] + '|' + r[2] + '|' + D.A[r[0]][2], r);
+    push(bByA, r[0], r);
+  }
+  for(const r of D.R){
+    push(relByKey, r[1] + '|' + r[2] + '|' + r[0], r);
+    for(const a of r[8]) if(typeof a === 'number') push(rByA, a, r);
+  }
+  for(const t of D.TT) push(ttByA, t[0], t);
+  D.R.forEach((r, i) => relIdx.set(r, i));
+  for(const h of D.NT || []){ for(const a of h[0]) push(honByA, a, h); if(h[7] >= 0) honByR.set(h[7], h); }
+  for(const h of D.SH || []){ if(h[7] >= 0) shByR.set(h[7], h); else for(const a of h[0]) push(shByA, a, h); }
+}
+/* best mark per athlete among rows passing keep(), sorted */
+function ranked(e, s, g, keep = hs){
+  const ck = keep === hs ? `${e}|${s}|${g}` : null;
+  if(ck && rankCache.has(ck)) return rankCache.get(ck);
+  const best = new Map(), c = better(e);
+  for(const r of byKey.get(`${e}|${s}|${g}`) || []){
+    if(!keep(r)) continue;
+    const b = best.get(r[0]);
+    if(!b || c(r[4], b[4]) < 0) best.set(r[0], r);
+  }
+  const out = [...best.values()].sort((a,b) => c(a[4], b[4]) || (a[6]||0) - (b[6]||0));
+  if(ck) rankCache.set(ck, out);
+  return out;
+}
+function relayRanked(e, s, g){
+  const best = new Map();
+  for(const r of relByKey.get(`${e}|${s}|${g}`) || []){
+    const k = r[5] || 'x' + best.size, b = best.get(k);
+    if(!b || r[3] < b[3]) best.set(k, r);
+  }
+  return [...best.values()].sort((a,b) => a[3] - b[3]);
+}
+function withRanks(rows, val){
+  let rank = 0, prev = null;
+  return rows.map((r,i) => { const v = val(r); if(v !== prev){ rank = i + 1; prev = v; } return [rank, r]; });
+}
+function eventsFor(s, g){
+  const out = [];
+  D.E.forEach((x, e) => {
+    if(MERGED.includes(x[0])) return;
+    if(isRelay(e) ? (relByKey.get(`${e}|${s}|${g}`) || []).length : ranked(e, s, g).length) out.push(e);
+  });
+  return out;
+}
+
+/* ---------- navigation ---------- */
+function go(v){ stack.push(cur); cur = v; render(); window.scrollTo(0, 0); }
+function back(){ cur = stack.pop() || {v:'home'}; render(); window.scrollTo(0, 0); }
+function home(){ stack = []; cur = {v:'home'}; render(); window.scrollTo(0, 0); }
+function render(){
+  const v = cur.v;
+  $('nav').hidden = v === 'home';
+  $('crumb').textContent = v === 'event' ? `${gname(st.g)} ${SEA[st.s].toLowerCase()} · ${D.E[cur.e][0]}` : v === 'athlete' ? 'Athlete summary' : v === 'find' ? 'Find an athlete' : '';
+  if(v === 'home') drawHome();
+  else if(v === 'event') drawEvent();
+  else if(v === 'athlete') drawAthlete();
+  else if(v === 'find') drawFind();
+  try{ history.replaceState(null, '', v === 'athlete' ? '#a' + D.A[cur.a][3] : location.pathname + location.search); }catch(e){}
+}
+
+/* ---------- records board ---------- */
+const catOf = e => D.E[e][1];
+function drawHome(){
+  const evs = eventsFor(st.s, st.g), cats = [];
+  for(const e of evs) if(!cats.includes(catOf(e))) cats.push(catOf(e));
+  const plate = e => {
+    if(isRelay(e)){
+      const r = relayRanked(e, st.s, st.g)[0];
+      const who = r[8].length ? r[8].map(a => esc(legName(a))).join(', ') : esc(r[7] || 'Runners not recorded');
+      return `<div class="plate"><button class="pe" data-e="${e}"><span class="ev">${esc(D.E[e][0])}</span><span class="mk">${esc(r[4])}</span></button><div class="pn static">${r[8].length ? `<div class="runners">${r[8].map(a => nameBtn(a)).join('')}</div>` : `<b>${who}</b>`}<span>${r[5] || ''}${D.M[r[6]] ? ' · ' + esc(D.M[r[6]]) : ''}</span>${srcNote(r)}</div></div>`;
+    }
+    const r = ranked(e, st.s, st.g)[0], a = D.A[r[0]];
+    return `<div class="plate"><button class="pe" data-e="${e}"><span class="ev">${esc(D.E[e][0])}</span><span class="mk">${esc(r[5])}${r[8] && !r[9] ? '*' : ''}</span>${r[9] ? `<span class="from">from ${esc(r[9])}</span>` : ''}${markTag(shRow(r[0], e, st.s, r[5], r[9]))}</button><button class="pn" data-a="${r[0]}"><b>${esc(a[0])}</b><span>${r[6] || 'Year not recorded'}${a[1] ? ' · Class of ' + a[1] : ''}</span></button></div>`;
+  };
+  $('view').innerHTML = `<div class="vh"><h1>${gname(st.g)} ${SEA[st.s].toLowerCase()} <em>school records</em></h1><p>Tap a record for its all-time list and history. Tap a name for that athlete's summary.</p></div>
+    ${cats.map(c => `<div class="cat">${esc(c)}</div><div class="plates">${evs.filter(e => catOf(e) === c).map(plate).join('')}</div>`).join('')}
+    <div class="foot">${D.meta.performances.toLocaleString()} performances and ${D.meta.relays.toLocaleString()} relays, ${D.meta.first.slice(0,4)}–${D.meta.last.slice(0,4)}. 1500m and 1600m races count toward the mile (×1.0729 and ×1.0058), and 3000m and 3200m races toward 2 miles. Hand times (h) rank as electronic: +0.24s up to 300m, +0.14s from 400m. * = stored only as a converted mark. ★ NAT'L CHAMP = national champion and ALL-AMERICAN = top-6 finish in the Championship section at New Balance or Nike Nationals. STATE RECORD = current Delaware state record (DIAA list); DE #1 = fastest in Delaware history per published sources. <a href="https://claude.ai/artifact/AFc4cgJPWFPd8P6uYM2d2a">State titles dashboard →</a></div>`;
+}
+
+/* ---------- event ---------- */
+function drawEvent(){
+  const e = cur.e, evs = eventsFor(st.s, st.g);
+  if(!evs.includes(e)){ $('view').innerHTML = `<div class="vh"><h1>${esc(D.E[e][0])}</h1><p>No ${gname(st.g).toLowerCase()} ${SEA[st.s].toLowerCase()} marks in this event.</p></div>`; return; }
+  cur.list = cur.list || 'hs'; cur.n = cur.n || 10; cur.cls = cur.cls || 0;
+  const strip = `<div class="evstrip" id="evstrip">${evs.map(x => `<button data-e="${x}" aria-pressed="${x===e}">${esc(D.E[x][0])}</button>`).join('')}</div>`;
+  $('view').innerHTML = `<div class="vh"><h1>${gname(st.g)} ${SEA[st.s].toLowerCase()} <em>${esc(D.E[e][0])}</em></h1></div>${strip}
+    <div class="cols"><section class="card" id="listCard"></section><section class="card" id="progCard"></section></div>`;
+  drawList(); drawProg();
+  const on = $('evstrip').querySelector('[aria-pressed=true]'); if(on) on.scrollIntoView({inline:'center', block:'nearest'});
+}
+function drawList(){
+  const e = cur.e, el = $('listCard');
+  if(isRelay(e)){
+    const all = relayRanked(e, st.s, st.g), rows = all.slice(0, cur.n);
+    el.innerHTML = `<h2>All-time list · <em>best each year</em></h2><ol class="rows">${withRanks(rows, r => r[3]).map(([k,r],i) => `
+      <li class="row ${i===0?'top':''}"><span class="rk">${k}</span><div class="who"><div class="runners">${r[8].length ? r[8].map(a => nameBtn(a)).join('') : `<span class="nm static">${esc(r[7] || 'Runners not recorded')}</span>`}</div><span class="meta">${esc(D.M[r[6]] || '')}</span>${srcNote(r)}${relHon(relIdx.get(r))}${markTag(shByR.get(relIdx.get(r)))}</div><div class="mk2"><b>${esc(r[4])}</b><span>${r[5] || ''}</span></div></li>`).join('')}</ol>
+      ${all.length > rows.length ? `<button class="more" data-more="1">Show 10 more (${all.length - rows.length} left)</button>` : ''}`;
+    return;
+  }
+  const g = cur.list, cls = cur.cls;
+  const keep = r => (g === 'hs' ? hs(r) : r[3] === +g) && (!cls || D.A[r[0]][1] === cls);
+  const all = ranked(e, st.s, st.g, keep), rows = all.slice(0, cur.n);
+  const gradesHere = ['hs', 12, 11, 10, 9, 8, 7].filter(x => x === 'hs' || (byKey.get(`${e}|${st.s}|${st.g}`) || []).some(r => r[3] === x));
+  el.innerHTML = `<h2>${g === 'hs' ? 'All-time' : GRL[g]} list${cls ? ` · <em>Class of ${cls}</em>` : ''}</h2>
+    <div class="chips" id="gradeChips">${gradesHere.map(x => `<button data-g="${x}" aria-pressed="${String(x)===String(g)}">${GRL[x]}</button>`).join('')}<button data-cls="1" aria-pressed="${!!cls}">${cls ? 'Class of ' + cls + ' ✕' : 'Pick a class'}</button></div>
+    ${rows.length ? `<ol class="rows">${withRanks(rows, r => r[4]).map(([k,r],i) => { const a = D.A[r[0]]; return `
+      <li class="row ${i===0?'top':''}"><span class="rk">${k}</span><div class="who">${nameBtn(r[0])}<span class="meta">${a[1] ? 'Class of ' + a[1] + ' · ' : ''}${GR[r[3]] || ''}${D.M[r[7]] ? ' · ' + esc(D.M[r[7]]) : ''}</span></div><div class="mk2"><b>${esc(r[5])}${r[8] && !r[9] ? '*' : ''}</b><span>${r[9] ? 'from ' + esc(r[9]) + ' · ' : ''}${r[6] || ''}</span>${markTag(shRow(r[0], e, st.s, r[5], r[9]))}</div></li>`; }).join('')}</ol>` : '<p class="empty">No marks for this list.</p>'}
+    ${all.length > rows.length ? `<button class="more" data-more="1">Show 10 more (${all.length - rows.length} left)</button>` : ''}`;
+}
+let progPts = [], progSel = null, chartPos = [];
+function progression(e){
+  if(isRelay(e)){
+    const byYear = relayRanked(e, st.s, st.g).filter(r => r[5]).sort((a,b) => a[5] - b[5]), out = []; let best = null;
+    for(const r of byYear) if(best === null || r[3] < best){ best = r[3]; out.push({x:r[5] + .5, v:r[3], disp:r[4], who:r[8], text:r[7] || 'Runners not recorded', when:String(r[5]), meet:D.M[r[6]]}); }
+    return out;
+  }
+  return D.P.filter(p => p[1] === e && p[2] === st.s && D.A[p[0]][2] === st.g).map(p => {
+    const d = p[6]; return {x: +d.slice(0,4) + (+d.slice(5,7) - 1)/12 + (+d.slice(8,10) - 1)/365, v:p[4], disp:p[5], who:[p[0]], when:d, meet:D.M[p[7]], gr:GR[p[3]], from:p[9]};
+  });
+}
+function whoHtml(p){ return p.who.length ? p.who.map(a => nameBtn(a)).join(', ') : `<span class="nm static">${esc(p.text)}</span>`; }
+function drawProg(){
+  const e = cur.e; progPts = progression(e); progSel = progPts.length - 1;
+  const n = progPts.length;
+  $('progCard').innerHTML = `<h2>Record <em>history</em></h2>
+    <p class="note" style="margin-top:6px">${n ? `Broken ${n - 1} ${n - 1 === 1 ? 'time' : 'times'} since the first dated mark in ${String(progPts[0].when).slice(0,4)}. Tap a point.` : 'No dated marks yet.'}</p>
+    <div class="fig" id="fig"><svg id="chart" role="img" aria-label="Record progression chart"></svg></div>
+    <div class="pick" id="pick"></div>
+    <ol class="steps">${progPts.slice().reverse().map(p => `<li><b>${esc(p.disp)}</b><span>${whoHtml(p)}${p.gr ? ` <em>(${p.gr})</em>` : ''}</span><em>${esc(String(p.when).slice(0,4))}</em></li>`).join('')}</ol>`;
+  drawChart(); drawPick();
+}
+function drawPick(){
+  const p = progPts[progSel], el = $('pick'); if(!el) return;
+  if(!p){ el.hidden = true; return; }
+  el.innerHTML = `<b>${esc(p.disp)}</b>${whoHtml(p)}<div class="meta">${p.from ? 'from ' + esc(p.from) + ' · ' : ''}${esc(p.when)}${p.meet ? ' · ' + esc(p.meet) : ''}${progSel === progPts.length - 1 ? ' · current record' : ''}</div>`;
+}
+function drawChart(){
+  const svg = $('chart'); if(!svg) return;
+  const W = svg.clientWidth, H = svg.clientHeight, e = cur.e;
+  if(!progPts.length || !W){ svg.innerHTML = ''; return; }
+  const longest = Math.max(...progPts.map(p => fmt(p.v, e).length)) + 1, mL = Math.round(longest * 7.6 + 14), mR = 22, mT = 22, mB = 30;
+  /* x axis: one even step per record break (oldest left, current right) so no segment is ever vertical, even when
+     a record fell twice in one season; a short flat tail shows the current record still standing */
+  const n = progPts.length, tail = n > 1 ? 0.35 : 1, plotW = W - mL - mR;
+  const vals = progPts.map(p => p.v), bestv = isTime(e) ? Math.min(...vals) : Math.max(...vals), worst = isTime(e) ? Math.max(...vals) : Math.min(...vals);
+  const pad = Math.abs(worst - bestv) * .1 || 1, vb = isTime(e) ? bestv - pad : bestv + pad, vw = isTime(e) ? worst + pad : worst - pad;
+  const X = i => mL + (n > 1 ? i / (n - 1 + tail) : 0.5) * plotW, Y = v => mT + (v - vb) / (vw - vb) * (H - mT - mB);
+  chartPos = progPts.map((p, i) => [X(i), Y(p.v)]);
+  let d = ''; progPts.forEach((p,i) => { d += (i ? 'L' : 'M') + X(i).toFixed(1) + ' ' + Y(p.v).toFixed(1); });
+  d += `L${(W - mR).toFixed(1)} ${Y(progPts[n - 1].v).toFixed(1)}`;
+  const narrow = W < 520, minGap = narrow ? 30 : 46, ticks = []; let lastX = -1e9, lastYr = null;
+  progPts.forEach((p, i) => { const yr = String(p.when).slice(0,4), x = X(i);
+    if(yr !== lastYr && x - lastX >= minGap){ ticks.push([x, yr]); lastX = x; } lastYr = yr; });
+  const yt = [0, .5, 1].map(f => vb + (vw - vb) * f);
+  svg.innerHTML = `${yt.map(v => `<line x1="${mL}" x2="${W - mR}" y1="${Y(v)}" y2="${Y(v)}" stroke="var(--line)"/><text x="${mL - 8}" y="${Y(v) + 4}" text-anchor="end">${esc(fmt(v, e))}</text>`).join('')}
+    ${ticks.map(([x, t]) => `<text x="${x}" y="${H - 8}" text-anchor="middle">${narrow ? "'" + t.slice(2) : t}</text>`).join('')}
+    <path d="${d}" fill="none" stroke="var(--gold)" stroke-width="3.5" stroke-linejoin="round"/>
+    ${progPts.map((p,i) => `<circle cx="${X(i)}" cy="${Y(p.v)}" r="${i === progSel ? 10 : 6}" fill="${i === progSel ? 'var(--gold2)' : '#0b0b0a'}" stroke="var(--gold2)" stroke-width="2.5"/>`).join('')}`;
+}
+
+/* ---------- athlete ---------- */
+function drawAthlete(){
+  const a = cur.a, A = D.A[a], g = A[2];
+  const mine = bByA.get(a) || [], titles = ttByA.get(a) || [], rel = rByA.get(a) || [];
+  const groups = new Map();
+  for(const r of mine) push(groups, r[1] + '|' + r[2], r);
+  const pbs = [];
+  for(const [k, rows] of groups){
+    const [e, s] = k.split('|').map(Number), c = better(e);
+    const bestAny = rows.slice().sort((x,y) => c(x[4], y[4]))[0];
+    const list = ranked(e, s, g), pos = list.findIndex(r => r[0] === a);
+    const byGrade = {}; for(const r of rows) if(!byGrade[r[3]] || c(r[4], byGrade[r[3]][4]) < 0) byGrade[r[3]] = r;
+    pbs.push({e, s, best: pos >= 0 ? list[pos] : bestAny, rank: pos >= 0 ? pos + 1 : null, of: list.length, byGrade});
+  }
+  pbs.sort((x,y) => x.e - y.e || y.s - x.s);
+  const records = pbs.filter(p => p.rank === 1).length, top10 = pbs.filter(p => p.rank && p.rank <= 10).length;
+  const relBest = new Map();
+  for(const r of rel){ const k = r[1] + '|' + r[2], b = relBest.get(k); if(!b || r[3] < b[3]) relBest.set(k, r); }
+  const grades = [7, 8, 9, 10, 11, 12].filter(x => x >= 9 || mine.some(r => r[3] === x));
+  const relTitles = titles.filter(t => t[4] === 'R').length;
+  const hon = honByA.get(a) || [];
+  const sh = (shByA.get(a) || []).concat((D.SH || []).filter(h => h[7] >= 0 && h[0].includes(a)));
+  $('view').innerHTML = `<div class="ah"><h1>${esc(A[0])}</h1><p>${gname(g)}${A[1] ? ' · Class of ' + A[1] : ''}${A[6] ? ` · competed ${A[6]}${A[7] && A[7] !== A[6] ? '–' + A[7] : ''}` : ''}${A[4] ? ` · ${A[4].toLocaleString()} marks at ${A[5]} meets` : ''}</p></div>
+    <div class="stats">
+      <div class="stat"><b>${titles.length}</b><span>state title${titles.length === 1 ? '' : 's'}${relTitles ? ` (${relTitles} relay)` : ''}</span></div>
+      ${hon.length ? (() => { const c = hon.filter(h => h[8] === 'C').length, aa = hon.length - c; return `<div class="stat"><b>${c ? '★ ' + c : aa}</b><span>${c ? `national title${c === 1 ? '' : 's'}${aa ? ` + ${aa} All-American` : ''}` : `All-American finish${aa === 1 ? '' : 'es'}`}</span></div>`; })() : ''}
+      <div class="stat"><b>${records}</b><span>school record${records === 1 ? '' : 's'} held</span></div>
+      <div class="stat"><b>${top10}</b><span>all-time top-10 mark${top10 === 1 ? '' : 's'}</span></div>
+      <div class="stat"><b>${new Set(pbs.map(p => p.e)).size + new Set([...relBest.values()].map(r => r[1])).size}</b><span>events</span></div>
+    </div>
+    ${hon.length ? `<div class="sec"><h2>National honors</h2><div class="titles">${hon.map(h => `<span class="tchip ${h[8] === 'C' ? 'nc' : 'aa'}">${h[8] === 'C' ? '★ National champion' : 'All-American · ' + h[9] + (['','st','nd','rd'][h[9]] || 'th')} · ${h[3]} ${esc(h[5])} · ${esc(D.E[h[1]][0])} ${esc(h[4])}${h[6] !== 'Championship' ? ' · ' + esc(h[6]) : ''}</span>`).join('')}</div></div>` : ''}
+    ${sh.length ? `<div class="sec"><h2>Delaware records</h2><div class="titles">${sh.map(h => `<span class="tchip ${h[6] === 'R' ? 'sr' : h[6] === 'F' ? 'sf' : 'sd'}">${SHL[h[6]]} · ${SEA[h[2]]} ${esc(D.E[h[1]][0])} ${esc(h[5] || h[4])} (${h[3]})${h[6] === 'F' && h[8] ? ' · ' + esc(h[8]) : h[6] === 'D' && h[8] ? ' · ' + esc(h[8]) : ''}</span>`).join('')}</div></div>` : ''}
+    ${titles.length ? `<div class="sec"><h2>State titles</h2><div class="titles">${titles.slice().sort((x,y) => x[3] - y[3]).map(t => `<span class="tchip ${t[4] === 'R' ? 'r' : ''}">${t[3]} · ${t[2] === 'XC' ? 'Cross country' : esc(t[2])} · ${esc(t[1])}</span>`).join('')}</div></div>` : ''}
+    ${pbs.length ? `<div class="sec"><h2>Personal bests</h2><p class="note" style="margin:-4px 0 8px">Tap a row for that event's all-time list.</p><div class="scroll"><table><thead><tr><th>Event</th><th>Best</th><th>All-time</th><th>Year</th></tr></thead><tbody>
+      ${pbs.map(p => `<tr class="tap" data-e="${p.e}" data-s="${p.s}"><td><b>${esc(D.E[p.e][0])}</b><div class="meta">${SEA[p.s]}</div></td><td class="m">${esc(p.best[5])}${p.best[8] && !p.best[9] ? '*' : ''}${p.best[9] ? `<small>from ${esc(p.best[9])}</small>` : ''}</td><td>${p.rank ? `<span class="badge ${p.rank <= 10 ? 'g' : ''}">#${p.rank}</span> <span class="meta">of ${p.of}</span>` : '<span class="meta">middle school</span>'}</td><td>${p.best[6] || '—'}</td></tr>`).join('')}
+    </tbody></table></div></div>
+    <div class="sec"><h2>Best by grade</h2><div class="scroll"><table><thead><tr><th>Event</th>${grades.map(x => `<th>${GR[x]}</th>`).join('')}</tr></thead><tbody>
+      ${pbs.map(p => `<tr><td><b>${esc(D.E[p.e][0])}</b><div class="meta">${SEA[p.s]}</div></td>${grades.map(x => `<td class="m">${p.byGrade[x] ? esc(p.byGrade[x][5]) : '<span class="meta">–</span>'}</td>`).join('')}</tr>`).join('')}
+    </tbody></table></div></div>` : ''}
+    ${relBest.size ? `<div class="sec"><h2>Relays</h2><div class="scroll"><table><thead><tr><th>Relay</th><th>Best</th><th>Teammates</th><th>Year</th></tr></thead><tbody>
+      ${[...relBest.values()].sort((x,y) => x[1] - y[1] || y[2] - x[2]).map(r => `<tr><td><b>${esc(D.E[r[1]][0])}</b><div class="meta">${SEA[r[2]]}</div></td><td class="m">${esc(r[4])}</td><td><div class="runners">${r[8].filter(x => x !== a).map(x => nameBtn(x)).join('')}</div></td><td>${r[5] || '—'}</td></tr>`).join('')}
+    </tbody></table></div></div>` : ''}
+    ${!pbs.length && !titles.length && !relBest.size ? '<p class="empty">No marks recorded for this athlete.</p>' : ''}
+    <div class="foot">All-time ranks use high school marks. The mile and 2 mile include converted 1500m/1600m and 3000m/3200m races.</div>`;
+}
+
+/* ---------- finder ---------- */
+function drawFind(){
+  const g = st.g, people = D.A.map((x,i) => i).filter(i => D.A[i][2] === g && (bByA.has(i) || ttByA.has(i) || rByA.has(i)));
+  const last = i => D.A[i][0].split(' ').slice(-1)[0];
+  const have = new Set(people.map(i => last(i)[0].toUpperCase()));
+  cur.letter = cur.letter && have.has(cur.letter) ? cur.letter : [...have].sort()[0];
+  const list = people.filter(i => last(i)[0].toUpperCase() === cur.letter).sort((x,y) => last(x).localeCompare(last(y)) || D.A[x][0].localeCompare(D.A[y][0]));
+  $('view').innerHTML = `<div class="vh"><h1>Find an athlete · <em>${gname(g)}</em></h1><p>Tap the first letter of the last name. Switch Girls / Boys at the top.</p></div>
+    <div class="letters" id="letters">${'ABCDEFGHIJKLMNOPQRSTUVWXYZ'.split('').map(L => `<button data-l="${L}" aria-pressed="${L === cur.letter}" ${have.has(L) ? '' : 'disabled'}>${L}</button>`).join('')}</div>
+    <div class="names">${list.map(i => `<button data-a="${i}"><b>${esc(D.A[i][0])}</b><span>${D.A[i][1] ? 'Class of ' + D.A[i][1] : 'Class not recorded'}${ttByA.has(i) ? ' · state champion' : ''}</span></button>`).join('')}</div>`;
+}
+
+/* ---------- events ---------- */
+document.addEventListener('click', ev => {
+  const t = ev.target.closest('button, tr.tap'); if(!t || t.closest('header')) return;
+  if(t.dataset.a !== undefined){ const a = +t.dataset.a; if(D.A[a][2] !== st.g) setSeg('gSeg', D.A[a][2]); go({v:'athlete', a}); return; }
+  if(t.matches('tr.tap')){ setSeg('sSeg', +t.dataset.s); go({v:'event', e:+t.dataset.e}); return; }
+  if(t.dataset.e !== undefined){
+    const e = +t.dataset.e;
+    if(cur.v === 'event'){ cur = {v:'event', e}; render(); } else go({v:'event', e});
+    return;
+  }
+  if(t.closest('#gradeChips')){
+    if(t.dataset.cls){ if(cur.cls){ cur.cls = 0; cur.n = 10; drawList(); } else openYears(); return; }
+    cur.list = t.dataset.g === 'hs' ? 'hs' : +t.dataset.g; cur.n = 10; drawList(); return;
+  }
+  if(t.dataset.more){ cur.n += 10; drawList(); return; }
+  if(t.dataset.l){ cur.letter = t.dataset.l; drawFind(); return; }
+  if(t.dataset.y){ cur.cls = +t.dataset.y; closeYears(); cur.n = 10; drawList(); return; }
+});
+/* tap anywhere on the chart: nearest record point */
+document.addEventListener('pointerdown', ev => {
+  const svg = ev.target.closest && ev.target.closest('#chart'); if(!svg || !chartPos.length) return;
+  const b = svg.getBoundingClientRect(), x = ev.clientX - b.left, y = ev.clientY - b.top;
+  let best = 0, bd = Infinity;
+  chartPos.forEach(([px, py], i) => { const dd = (px - x) ** 2 + ((py - y) * .5) ** 2; if(dd < bd){ bd = dd; best = i; } });
+  progSel = best; drawChart(); drawPick();
+});
+function openYears(){
+  const years = [...new Set((byKey.get(`${cur.e}|${st.s}|${st.g}`) || []).map(r => D.A[r[0]][1]).filter(Boolean))].sort((a,b) => b - a);
+  $('mYears').innerHTML = years.map(y => `<button data-y="${y}" aria-pressed="${cur.cls === y}">${y}</button>`).join('');
+  $('modal').hidden = false;
+}
+function closeYears(){ $('modal').hidden = true; }
+$('mClose').addEventListener('click', ev => { ev.stopPropagation(); closeYears(); });
+$('modal').addEventListener('click', ev => { if(ev.target === $('modal')) closeYears(); });
+function setSeg(id, v){ for(const b of $(id).children) b.setAttribute('aria-pressed', String(+b.dataset.v === v)); if(id === 'gSeg') st.g = v; else st.s = v; }
+for(const id of ['gSeg', 'sSeg']) $(id).addEventListener('click', ev => {
+  const b = ev.target.closest('button'); if(!b) return;
+  setSeg(id, +b.dataset.v);
+  if(cur.v === 'athlete') home(); else { if(cur.v === 'event'){ cur.n = 10; cur.cls = 0; } render(); }
+});
+$('homeBtn').addEventListener('click', home);
+$('backBtn').addEventListener('click', back);
+$('findBtn').addEventListener('click', () => go({v:'find'}));
+/* always full screen: browsers only allow it after a touch, so the first tap anywhere enters it (and re-enters after an exit) */
+const goFull = () => { if(document.fullscreenEnabled && !document.fullscreenElement){ document.documentElement.requestFullscreen({navigationUI:'hide'}).catch(() => {}); } };
+document.addEventListener('pointerdown', goFull, {passive:true});
+let idle = null;
+const wake = () => { clearTimeout(idle); idle = setTimeout(() => { closeYears(); if(cur.v !== 'home') home(); }, IDLE_MS); };
+['pointerdown', 'keydown', 'scroll'].forEach(t => document.addEventListener(t, wake, {passive:true}));
+new ResizeObserver(() => drawChart()).observe($('main'));
+
+/* ---------- load ---------- */
+(async () => {
+  try{
+    const res = await fetch('leaderboards.json');
+    if(!res.ok) throw new Error('HTTP ' + res.status);
+    D = await res.json();
+    index();
+    $('load').hidden = true;
+    const m = /^#a(\d+)$/.exec(location.hash), hit = m ? D.A.findIndex(x => x[3] === +m[1]) : -1;
+    if(hit >= 0){ setSeg('gSeg', D.A[hit][2]); stack = [{v:'home'}]; cur = {v:'athlete', a:hit}; }
+    render();
+    wake();
+  }catch(err){
+    $('load').textContent = 'Could not load the record book (' + err.message + '). Reload the page to try again.';
+  }
+})();
+}
+</script>
+</body>
+</html>

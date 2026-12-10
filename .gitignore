@@ -1,0 +1,6 @@
+__pycache__/
+out2/
+tfx/clean.pkl
+*.png
+!site/logo.png
+!lb/logo.png

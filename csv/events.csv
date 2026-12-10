@@ -1,0 +1,42 @@
+event_id,name,category_id,measure,hand_adjust
+1,Cross Country,1,time,0.14
+2,1600m,2,time,0.14
+3,3200m,2,time,0.14
+4,800m,2,time,0.14
+5,100m,3,time,0.24
+6,200m,3,time,0.24
+7,400m,3,time,0.14
+8,55m,3,time,0.24
+9,100m Hurdles,4,time,0.24
+10,300m Hurdles,4,time,0.24
+11,55m Hurdles,4,time,0.24
+12,High Jump,5,distance,0.0
+13,Long Jump,5,distance,0.0
+14,Pole Vault,5,distance,0.0
+15,Triple Jump,5,distance,0.0
+16,Discus,6,distance,0.0
+17,Shot Put,6,distance,0.0
+18,4x100m Relay,7,time,0.24
+19,4x200m Relay,7,time,0.24
+20,4x400m Relay,7,time,0.14
+21,4x800m Relay,7,time,0.14
+22,1000m,2,time,0.14
+23,110m Hurdles,4,time,0.24
+24,1500m,2,time,0.14
+25,2 Mile,2,time,0.14
+26,3000m,2,time,0.14
+27,300m,3,time,0.24
+28,400m Hurdles,4,time,0.14
+29,4x1600m Relay,7,time,0.14
+30,4xMile Relay,7,time,0.14
+31,5000m,2,time,0.14
+32,500m,3,time,0.14
+33,600m,3,time,0.14
+34,60m,3,time,0.24
+35,60m Hurdles,4,time,0.24
+36,Distance Medley Relay,7,time,0.14
+37,Javelin,6,distance,0.0
+38,Mile,2,time,0.14
+39,Shuttle Hurdle Relay,7,time,0.24
+40,Sprint Medley Relay,7,time,0.14
+41,Swedish Medley Relay,7,time,0.24
