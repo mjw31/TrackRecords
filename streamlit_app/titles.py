@@ -75,13 +75,21 @@ titles_all, credits_all, athletes = load()
 VIEWS = ["Top 5 by event", "Most titles", "By year", "By event", "Athlete heat sheet", "Relay titles"]
 if st.session_state.get("titles_view") not in VIEWS:
     st.session_state["titles_view"] = VIEWS[0]
+def _pick_view():
+    st.session_state["titles_view"] = st.session_state["titles_view_select"]
+
+
+# phones: a drop-down at the top (the right-hand buttons would land far below the content on a narrow screen)
+with st.container(key="view_mobile"):
+    st.selectbox("View", VIEWS, index=VIEWS.index(st.session_state["titles_view"]), key="titles_view_select", on_change=_pick_view)
 main, rail = st.columns([5, 1.25], gap="medium")
-with rail:
+with rail, st.container(key="view_rail"):
     st.markdown("**VIEWS**")
     for name in VIEWS:
         if st.button(name, key=f"view_{name}", width="stretch",
                      type="primary" if st.session_state["titles_view"] == name else "secondary"):
             st.session_state["titles_view"] = name
+            st.session_state.pop("titles_view_select", None)
             st.rerun()
 view = st.session_state["titles_view"]
 main.__enter__()          # everything below is drawn in the wide left column

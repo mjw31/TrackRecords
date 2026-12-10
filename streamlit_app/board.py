@@ -6,8 +6,8 @@ import streamlit as st
 import streamlit.components.v1 as components
 
 st.markdown("""<style>
-[data-testid="stMainBlockContainer"], .block-container { padding: 4rem 0 0 0 !important; }
-iframe { width: 100%; height: calc(100vh - 4.2rem) !important; display: block; }
+[data-testid="stMainBlockContainer"], .block-container { padding: .6rem 0 0 0 !important; }
+iframe { width: 100%; height: calc(100vh - 5.4rem) !important; display: block; }
 </style>""", unsafe_allow_html=True)
 
 
@@ -17,4 +17,7 @@ def board_html(mtime: float) -> str:
 
 
 path = Path(__file__).with_name("board.html")
-components.html(board_html(path.stat().st_mtime), height=900, scrolling=True)
+if hasattr(st, "iframe"):            # newer Streamlit; components.html is being retired
+    st.iframe(path, height=900)
+else:
+    components.html(board_html(path.stat().st_mtime), height=900, scrolling=True)
