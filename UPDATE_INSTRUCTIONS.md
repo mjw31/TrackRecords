@@ -5,7 +5,7 @@ This folder rebuilds the Tatnall track & field records database (state titles + 
 | Output | Where it is published |
 |---|---|
 | `lb/index.html`, `lb/leaderboards.json`, `lb/logo.png` | Leaderboard kiosk artifact, slug `6a99c034-6890-4481-ba1a-f67420bf2c56` (owner-only) |
-| `site/index.html`, `site/titles.sql.txt`, `site/logo.png` | State champions page artifact, slug `4aec44c6-2460-433a-98b6-807e46859cb3` (**public**) |
+| `site/index.html`, `site/logo.png` | State champions page artifact, slug `4aec44c6-2460-433a-98b6-807e46859cb3` (**public**) |
 | `streamlit_app/` (with the rebuilt `.db` and `board.html`, the kiosk embedded as the Record board page) | Streamlit app, if deployed from this repo (`streamlit_app/app.py`) — it redeploys on push |
 | `out/`, `csv/` | Database, SQL dump, CSVs — committed to the repo |
 
@@ -55,8 +55,8 @@ only append. `scripts/milesplit_import.py` merges them at build time and skips a
    - Leaderboard: `publish_files`, slug `6a99c034-6890-4481-ba1a-f67420bf2c56`, files `index.html` ← `lb/index.html`,
      `leaderboards.json` ← `lb/leaderboards.json`. Get `base_version` from `get_artifact` first.
    - Champions page: `publish_files`, slug `4aec44c6-2460-433a-98b6-807e46859cb3`, files `index.html` ← `site/index.html`,
-     `titles.sql.txt` ← `site/titles.sql.txt`, with `shared_live: "public"` and `artifact_title: "Tatnall State Champions"`.
-     The coach has approved the full results database being in this public page's SQL console (all results are public).
+     with `shared_live: "public"` and `artifact_title: "Tatnall State Champions"`. This public page holds state champions
+     only. Never publish the database, a SQL dump or a SQL console to it — the coach had those taken down.
 
 7. **Commit and push** to `main`: `git add -A && git commit -m "Tatnall records: MileSplit update <date>"`,
    then `git push`.

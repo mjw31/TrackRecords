@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Tatnall State Champions</title>
-<meta name="claude:search" content="An interactive, track-themed infographic of every individual state championship won by Tatnall School runners, jumpers and throwers from 2000 to 2026. Filter by individual or relay titles, boys or girls, and cross country, indoor or outdoor season, compare the girls and boys totals, race the top champions down an eight-lane straightaway, explore titles by year and by event, open any athlete's heat sheet, and run SQL queries against the combined titles and track results database. Styled like a meet program in black and gold.">
+<meta name="claude:search" content="An interactive, track-themed infographic of every individual state championship won by Tatnall School runners, jumpers and throwers from 2000 to 2026. Filter by individual or relay titles, boys or girls, and cross country, indoor or outdoor season, compare the girls and boys totals, race the top champions down an eight-lane straightaway, explore titles by year and by event, open any athlete's heat sheet. Styled like a meet program in black and gold.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Barlow:wght@400;600;700&display=swap" rel="stylesheet">
@@ -14,7 +14,7 @@
    PICTURE an eight-lane straightaway where each champion's runner sits as far down the lane as their title count
    COLOUR black ground, charcoal lanes with ivory lane lines, gold for outdoor, pale gold for indoor, bronze for XC, gold tape
    TYPE Barlow Condensed (lane numbers, bibs) + Barlow
-   LAYOUT red hero band with title, bibs and season chips over the full-width lanes; then year, event, athlete and SQL bands; phone stacks */
+   LAYOUT red hero band with title, bibs and season chips over the full-width lanes; then year, event and athlete bands; phone stacks */
 :root{color-scheme:dark;--bg:#0b0b0a;--ink:#f4efe3;--mute:#a9a08b;--line:#2e2b25;--panel:#161512;--track:#0b0b0a;--track2:#161512;--trackd:#000;--gold:#d4af37;--gold2:#f0cf6a;--xc:#8a6d16;--in:#e9dcb4;--out:#d4af37;--tape:#f0cf6a}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
@@ -216,39 +216,6 @@ td.y{font:800 20px/1.2 "Barlow Condensed",sans-serif;white-space:nowrap;width:4e
   </div>
 </section>
 
-<style>
-.sqlgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr);gap:24px;align-items:start}
-.presets{display:flex;flex-direction:column;gap:8px}
-.preset{text-align:left;background:var(--bg);border:1px solid var(--line);border-left:5px solid var(--gold);border-radius:6px;padding:10px 12px;min-height:44px;font-weight:600}
-.preset:hover{border-color:var(--gold)}
-textarea{width:100%;min-height:140px;font:15px/1.45 ui-monospace,Menlo,Consolas,monospace;color:var(--ink);background:var(--bg);border:2px solid var(--line);border-radius:8px;padding:12px;resize:vertical}
-.runrow{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin:10px 0}
-.go{background:var(--gold);color:#120f05;border:0;border-radius:6px;padding:10px 22px;min-height:44px;font-weight:700}
-.status{font-size:14px;color:var(--mute)}
-.schema{font-size:14px;color:var(--mute);margin:14px 0 0}
-.schema code{color:var(--ink);font-size:13px}
-#out td,#out th{font-size:14px;white-space:nowrap}
-@media(max-width:820px){.sqlgrid{grid-template-columns:minmax(0,1fr)}}
-</style>
-<section class="band alt" id="sql">
-  <div class="wrap">
-    <h2>Query the database</h2>
-    <p class="lede">The one combined database (state titles plus every track result and relay), rebuilt in this page from its SQL script. Pick a question or write your own SQL; it runs on a private copy, so nothing can break.</p>
-    <div class="sqlgrid">
-      <div>
-        <div class="presets" id="presets"></div>
-        <p class="schema">Tables: <code>athletes</code> (champions and relay runners), <code>relay_titles</code>, <code>relay_legs</code>, <code>championships</code>, <code>events</code>, <code>event_categories</code>, <code>seasons</code>, <code>event_seasons</code>. Views: <code>v_all_titles</code> (every title), <code>v_championships</code> (individual), <code>v_relay_titles</code> (relays with runners), <code>v_relay_legs</code> and <code>v_athlete_totals</code>.</p>
-      </div>
-      <div>
-        <label for="q" class="cond" style="font-weight:700;font-size:20px">SQL</label>
-        <textarea id="q" spellcheck="false"></textarea>
-        <div class="runrow"><button class="go" id="run">Run query</button><span class="status" id="status" aria-live="polite">The database loads when you run your first query.</span></div>
-        <div class="scroll" id="out"></div>
-      </div>
-    </div>
-  </div>
-</section>
-
 <footer class="band" style="padding-block:24px;font-size:14px;color:var(--mute)">
   <div class="wrap">Source: Tatnall state championship record (individual and relay titles), with graduation years from DIAA and MileSplit results. Relay runners listed by surname only are shown that way. XC titles are listed under the year of the fall season.</div>
 </footer>
@@ -415,60 +382,6 @@ const yearsRO = new ResizeObserver(() => { const w = $('cols').clientWidth; if(M
 yearsRO.observe($('cols'));
 
 drawAll(); drawSheet();
-
-/* SQL console: sql.js (asm.js build, no WebAssembly fetch) rebuilds the DB from titles.sql.txt */
-const PRE = [
-  ['Most titles, individual + relay', "SELECT athlete, gender, grad_year, individual_titles, relay_titles, total_titles\nFROM v_athlete_totals\nORDER BY total_titles DESC, grad_year\nLIMIT 15;"],
-  ['Every relay title with its runners', "SELECT year_won, season, gender, event, runners, mark, note\nFROM v_relay_titles\nORDER BY year_won, season, event;"],
-  ['Who ran the most relay legs', "SELECT athlete, gender, COUNT(*) AS relay_titles\nFROM v_relay_legs\nGROUP BY athlete, gender\nORDER BY relay_titles DESC\nLIMIT 15;"],
-  ['Titles and champions by graduating class', "SELECT a.grad_year AS class,\n       COUNT(*) AS titles,\n       COUNT(DISTINCT a.athlete_id) AS champions\nFROM championships c\nJOIN athletes a ON a.athlete_id = c.athlete_id\nGROUP BY a.grad_year\nORDER BY titles DESC;"],
-  ['Indoor + outdoor double in the same event and year', "SELECT athlete, event, year_won\nFROM v_championships\nWHERE season IN ('Indoor','Outdoor')\nGROUP BY athlete, event, year_won\nHAVING COUNT(DISTINCT season) = 2\nORDER BY year_won, athlete;"],
-  ['Girls vs boys, individual and relay', "SELECT gender, title_type, COUNT(*) AS titles\nFROM v_all_titles\nGROUP BY gender, title_type\nORDER BY gender, title_type;"],
-  ['Champions by event category', "SELECT event_category, COUNT(*) AS titles,\n       COUNT(DISTINCT athlete) AS champions\nFROM v_championships\nGROUP BY event_category\nORDER BY titles DESC;"],
-  ['Every title in one year (edit the year)', "SELECT title_type, athlete_or_team, event, season\nFROM v_all_titles\nWHERE year_won = 2011\nORDER BY season, title_type, event;"],
-  ['State champions on an all-time top-10 list', "SELECT a.athlete, a.event, a.season, a.rank, a.mark_display, a.year\nFROM v_alltime a\nWHERE a.rank <= 10\n  AND a.athlete_id IN (SELECT athlete_id FROM championships\n                      UNION SELECT athlete_id FROM relay_legs)\nORDER BY a.athlete, a.event, a.season;"],
-  ['Boys outdoor 800m all-time top 10', "SELECT athlete, grad_year, mark_display, year, meet\nFROM v_alltime\nWHERE gender = 'Boys' AND season = 'Outdoor' AND event = '800m'\nORDER BY rank_mark\nLIMIT 10;"],
-  ['Relay legs run, by athlete', "SELECT a.athlete, a.gender, COUNT(*) AS relay_legs\nFROM relay_performance_legs l\nJOIN v_athletes a ON a.athlete_id = l.athlete_id\nGROUP BY a.athlete_id\nORDER BY relay_legs DESC\nLIMIT 15;"],
-  ['Show the schema', "SELECT type, name, sql\nFROM sqlite_master\nWHERE type IN ('table','view')\nORDER BY type DESC, name;"]
-];
-$('presets').innerHTML = PRE.map((p,i) => `<button class="preset" data-i="${i}">${esc(p[0])}</button>`).join('');
-$('q').value = PRE[0][1];
-let dbP = null;
-function loadScript(src){ return new Promise((ok, no) => { const s = document.createElement('script'); s.src = src; s.onload = ok; s.onerror = () => no(new Error('Could not load the SQL engine.')); document.head.appendChild(s); }); }
-async function readDb(){
-  const res = await fetch('titles.sql.txt'); if(!res.ok) throw new Error('Could not load the database file.');
-  const total = +res.headers.get('Content-Length') || 0, reader = res.body.getReader(), parts = []; let got = 0;
-  for(;;){ const {done, value} = await reader.read(); if(done) break; parts.push(value); got += value.length; $('status').textContent = `Loading database… ${Math.round(got/1024)} KB${total ? ' of ' + Math.round(total/1024) + ' KB' : ''}`; }
-  const buf = new Uint8Array(got); let off = 0; for(const p of parts){ buf.set(p, off); off += p.length; } return new TextDecoder().decode(buf);
-}
-function getDb(){
-  if(!dbP) dbP = (async () => {
-    $('status').textContent = 'Loading the SQL engine (about 1 MB, first time only)…';
-    await loadScript('https://cdnjs.cloudflare.com/ajax/libs/sql.js/1.10.3/sql-asm.js');
-    const SQL = await window.initSqlJs();
-    const script = await readDb();
-    const db = new SQL.Database(); db.exec(script); db.exec('PRAGMA foreign_keys = ON;');
-    return db;
-  })().catch(err => { dbP = null; throw err; });
-  return dbP;
-}
-async function run(){
-  const sql = $('q').value.trim(); if(!sql) return;
-  $('run').disabled = true;
-  try{
-    const db = await getDb();
-    const t0 = performance.now(), res = db.exec(sql), ms = Math.round(performance.now() - t0);
-    if(!res.length){ $('out').innerHTML = ''; $('status').textContent = `Done in ${ms} ms. No rows returned.`; return; }
-    const r = res[res.length - 1], shown = r.values.slice(0, 300);
-    $('out').innerHTML = `<table><thead><tr>${r.columns.map(c => `<th>${esc(c)}</th>`).join('')}</tr></thead><tbody>${shown.map(v => `<tr>${v.map(x => `<td>${x === null ? '<span class="blank">null</span>' : esc(x)}</td>`).join('')}</tr>`).join('')}</tbody></table>`;
-    $('status').textContent = `${plural(r.values.length,'row')} in ${ms} ms${r.values.length > 300 ? ', first 300 shown' : ''}.`;
-  }catch(err){
-    $('out').innerHTML = ''; $('status').textContent = 'Error: ' + (err && err.message ? err.message : String(err));
-  }finally{ $('run').disabled = false; }
-}
-$('run').addEventListener('click', run);
-$('q').addEventListener('keydown', e => { if((e.ctrlKey || e.metaKey) && e.key === 'Enter'){ e.preventDefault(); run(); } });
-$('presets').addEventListener('click', e => { const b = e.target.closest('.preset'); if(!b) return; $('q').value = PRE[+b.dataset.i][1]; run(); });
 }
 </script>
 </body>

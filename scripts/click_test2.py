@@ -5,7 +5,7 @@ async def main():
         b = await p.chromium.launch(); pg = await b.new_page(viewport={'width':1280,'height':900})
         errs=[]; pg.on('pageerror', lambda e: errs.append(str(e)))
         await pg.route('**/*', lambda r: r.abort() if not r.request.url.startswith('file:') else r.continue_())
-        await pg.goto('file://./site/index.html')
+        import os; await pg.goto('file://' + os.path.abspath('site/index.html'))
         combos=[('All','All','All'),('Individual','All','All'),('Relay','All','All'),('Relay','Boys','Indoor'),('Relay','All','XC'),('All','Girls','Outdoor')]
         for t,g,s in combos:
             for sel,v in [('#tchips [data-t="%s"]'%t,0),('#gchips [data-g="%s"]'%g,0),('#chips [data-s="%s"]'%s,0)]:
