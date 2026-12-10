@@ -112,7 +112,7 @@ WHEN NEW.athlete_id IS NOT NULL AND (SELECT gender FROM athletes WHERE athlete_i
   <> (SELECT gender FROM relay_performances WHERE relay_performance_id = NEW.relay_performance_id)
 BEGIN SELECT RAISE(ABORT, 'runner gender must match the relay'); END;
 
--- How races at one distance are converted to another for combined lists (1500/1600m -> Mile, 3000/3200m -> 2 Mile)
+-- How races at one distance are converted to another for combined lists (1500m/Mile -> 1600m, 3000m/2 Mile -> 3200m)
 CREATE TABLE event_conversions (
     from_event_id INTEGER NOT NULL REFERENCES events(event_id),
     to_event_id   INTEGER NOT NULL REFERENCES events(event_id),
@@ -175,7 +175,7 @@ JOIN event_categories ec ON ec.category_id = e.category_id
 JOIN meets m             ON m.meet_id = p.meet_id
 JOIN seasons s           ON s.season_id = m.season_id;
 
--- Every mark that can appear on a list: each race as run, plus its Mile / 2 Mile conversion where one applies
+-- Every mark that can appear on a list: each race as run, plus its 1600m / 3200m conversion where one applies
 CREATE VIEW v_marks AS
 SELECT performance_id, athlete_id, athlete, gender, grad_year, grade, event, event_category, measure, season,
        meet, meet_date, year, mark, hand_timed, relay_split, converted, rank_mark, mark_display,
@@ -344,13 +344,14 @@ for rec in indiv + relays:
         cur.execute("INSERT INTO event_seasons VALUES (?,?)", pair); have.add(pair)
         report['event/season pairs added'] += 1
 
-# conversions to Mile / 2 Mile: pure distance ratios (1 mile = 1609.344 m)
-for frm, to in [('1500m', 'Mile'), ('1600m', 'Mile'), ('3000m', '2 Mile'), ('3200m', '2 Mile')]:
-    dist = {'1500m': 1500, '1600m': 1600, '3000m': 3000, '3200m': 3200}[frm]
-    factor = round((1609.344 if to == 'Mile' else 3218.688) / dist, 6)
+# conversions to 1600m / 3200m (the list events): pure distance ratios (1 mile = 1609.344 m)
+CONV_PAIRS = [('1500m', '1600m'), ('Mile', '1600m'), ('3000m', '3200m'), ('2 Mile', '3200m')]
+for frm, to in CONV_PAIRS:
+    dist = {'1500m': 1500, 'Mile': 1609.344, '3000m': 3000, '2 Mile': 3218.688}[frm]
+    factor = round((1600 if to == '1600m' else 3200) / dist, 6)
     cur.execute("INSERT INTO event_conversions VALUES (?,?,?)", (event_id[frm], event_id[to], factor))
-# a converted Mile / 2 Mile mark lives in the original race's season, so make sure those pairs exist
-for frm_ev, to_ev in [('1500m', 'Mile'), ('1600m', 'Mile'), ('3000m', '2 Mile'), ('3200m', '2 Mile')]:
+# a converted 1600m / 3200m mark lives in the original race's season, so make sure those pairs exist
+for frm_ev, to_ev in CONV_PAIRS:
     for (sid,) in cur.execute("SELECT season_id FROM event_seasons WHERE event_id = ?", (event_id[frm_ev],)).fetchall():
         if (event_id[to_ev], sid) not in have:
             cur.execute("INSERT INTO event_seasons VALUES (?,?)", (event_id[to_ev], sid)); have.add((event_id[to_ev], sid))

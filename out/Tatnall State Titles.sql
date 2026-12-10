@@ -2924,10 +2924,10 @@ INSERT INTO meets VALUES (1015, 'Twilight Relays', NULL, 3);
 INSERT INTO meets VALUES (1016, 'New Castle County Championship', NULL, 3);
 INSERT INTO meets VALUES (1017, 'Meet of Champions', NULL, 3);
 -- event_conversions
-INSERT INTO event_conversions VALUES (2, 38, 1.00584);
-INSERT INTO event_conversions VALUES (3, 25, 1.00584);
-INSERT INTO event_conversions VALUES (24, 38, 1.072896);
-INSERT INTO event_conversions VALUES (26, 25, 1.072896);
+INSERT INTO event_conversions VALUES (24, 2, 1.066667);
+INSERT INTO event_conversions VALUES (25, 3, 0.994194);
+INSERT INTO event_conversions VALUES (26, 3, 1.066667);
+INSERT INTO event_conversions VALUES (38, 2, 0.994194);
 -- performances
 INSERT INTO performances VALUES (1, 776, 2, 1, 12, 284.4, 0, 0, 1, 'State Champion - DII');
 INSERT INTO performances VALUES (2, 127, 17, 2, 12, 518.0, 0, 0, 0, 'State Champion - DII');

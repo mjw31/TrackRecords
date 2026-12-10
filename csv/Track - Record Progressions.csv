@@ -11,20 +11,18 @@ Boys,Indoor,1600m,2004-02-21,Steve Brown,12,4:31.45,,State Indoor Meet
 Boys,Indoor,1600m,2005-02-26,Jeff Strojny,12,4:29.40,,State Indoor Championships
 Boys,Indoor,1600m,2006-02-18,Brian Sklodowski,11,4:23.66,,State Indoor Championships
 Boys,Indoor,1600m,2007-01-20,Brian Sklodowski,12,4:19.44,,Yale Indoor Classic
+Boys,Indoor,1600m,2010-03-12,Tyler Tate,11,4:19.20,4:20.71 Mile,Nike Indoor National Championship
 Boys,Indoor,1600m,2011-01-08,Tyler Tate,12,4:19.12,,Hispanic Indoor Games - NYC Armory
-Boys,Indoor,1600m,2013-02-09,Jack Hagood,11,4:18.03,,State Indoor Championship
-Boys,Indoor,1600m,2025-01-17,Ben Pizarro,12,4:17.96,,VA Beach Indoor Showcase
-Boys,Indoor,2 Mile,2003-01-25,Will Vinton,9,11:29.19,11:25.19 3200m,Tower Hill Indoor #3
-Boys,Indoor,2 Mile,2003-01-30,Will Vinton,9,11:27.40,11:23.41 3200m,Glen Mills Indoor Inv.
-Boys,Indoor,2 Mile,2003-02-08,Will Vinton,9,11:13.45,11:09.54 3200m,Tower Hill Indoor #4
-Boys,Indoor,2 Mile,2004-01-10,Will Vinton,10,11:05.16,11:01.30 3200m,Tower Hill indoor #1
-Boys,Indoor,2 Mile,2004-01-18,Jeff Strojny,11,10:45.60,10:01.6h 3000m,U of D Indoor Invitational
-Boys,Indoor,2 Mile,2004-01-18,Kyle Kershner,12,9:52.60,9:12.2h 3000m,U of D Indoor Invitational
+Boys,Indoor,1600m,2011-01-22,Tyler Tate,12,4:16.39,4:17.89 Mile,New Balance indoor Games
+Boys,Indoor,1600m,2013-02-02,Jack Hagood,11,4:15.85,4:17.34 Mile,New Balance Indoor Gran Prix
+Boys,Indoor,1600m,2014-02-01,Jack Hagood,12,4:15.28,4:16.77 Mile,New Balance Indoor Grand Prix
+Boys,Indoor,1600m,2025-01-11,Ben Pizarro,12,4:14.74,4:16.23 Mile,Officials Hall of Fame Indoor Invitational
+Boys,Indoor,1600m,2025-01-31,Ben Pizarro,12,4:13.32,4:14.80 Mile,Penn Relays Indoor Showcase
+Boys,Indoor,1600m,2025-03-15,Ben Pizarro,12,4:11.07,4:12.54 Mile,New Balance Indoor Nationals
 Boys,Indoor,2 Mile,2004-03-14,Kyle Kershner,12,9:38.91,,Nike Indoor Nationals
 Boys,Indoor,2 Mile,2010-12-18,Tyler Tate,12,9:33.39,,Bishop Loughlin Indoor Games
-Boys,Indoor,2 Mile,2011-12-17,Sam Parsons,12,9:23.24,9:19.97 3200m,Bishop Loughlin Indoor Games
 Boys,Indoor,2 Mile,2013-12-21,Stephen Garrett,11,9:19.01,,Bishop Loughlin Indoor Games
-Boys,Indoor,2 Mile,2014-01-17,Stephen Garrett,11,9:12.76,8:35.20 3000m,Yale Indoor Classic
+Boys,Indoor,2 Mile,2022-03-11,Nic Pizarro,12,9:13.28,,New Balance Indoor Nationals
 Boys,Indoor,200m,2003-01-11,Geordie Hayward,11,27.49,,Tower Hill Indoor #1
 Boys,Indoor,200m,2003-01-18,Geordie Hayward,11,26.73,,Tower Hill Indoor #2
 Boys,Indoor,200m,2003-01-30,Geordie Hayward,11,26.25,,Glen Mills Indoor Inv.
@@ -48,10 +46,13 @@ Boys,Indoor,3200m,2003-01-25,Will Vinton,9,11:25.19,,Tower Hill Indoor #3
 Boys,Indoor,3200m,2003-01-30,Will Vinton,9,11:23.41,,Glen Mills Indoor Inv.
 Boys,Indoor,3200m,2003-02-08,Will Vinton,9,11:09.54,,Tower Hill Indoor #4
 Boys,Indoor,3200m,2004-01-10,Will Vinton,10,11:01.30,,Tower Hill indoor #1
-Boys,Indoor,3200m,2004-02-03,Kyle Kershner,12,9:50.15,,Glen Mills Indoor Invitational
-Boys,Indoor,3200m,2007-02-01,Brian Sklodowski,12,9:46.65,,Glen Mills Boys Indoor Meet
+Boys,Indoor,3200m,2004-01-18,Jeff Strojny,11,10:41.86,10:01.6h 3000m,U of D Indoor Invitational
+Boys,Indoor,3200m,2004-01-18,Kyle Kershner,12,9:49.16,9:12.2h 3000m,U of D Indoor Invitational
+Boys,Indoor,3200m,2004-03-14,Kyle Kershner,12,9:35.55,9:38.91 2 Mile,Nike Indoor Nationals
+Boys,Indoor,3200m,2010-12-18,Tyler Tate,12,9:30.06,9:33.39 2 Mile,Bishop Loughlin Indoor Games
 Boys,Indoor,3200m,2011-12-17,Sam Parsons,12,9:19.97,,Bishop Loughlin Indoor Games
-Boys,Indoor,3200m,2025-01-17,Ben Pizarro,12,9:13.77,,VA Beach Indoor Showcase
+Boys,Indoor,3200m,2013-12-21,Stephen Garrett,11,9:15.76,9:19.01 2 Mile,Bishop Loughlin Indoor Games
+Boys,Indoor,3200m,2014-01-17,Stephen Garrett,11,9:09.55,8:35.20 3000m,Yale Indoor Classic
 Boys,Indoor,400m,2003-01-18,Andrew Ferry,11,1:04.25,,Tower Hill Indoor #2
 Boys,Indoor,400m,2003-01-30,Andrew Ferry,11,1:01.18,,Glen Mills Indoor Inv.
 Boys,Indoor,400m,2003-01-30,Jeff Strojny,10,56.90,,Glen Mills Indoor Inv.
@@ -117,14 +118,10 @@ Boys,Indoor,Long Jump,2014-01-11,Terran Mardis,12,19-10.00,,Haverford Indoor Inv
 Boys,Indoor,Long Jump,2014-01-17,Terran Mardis,12,20-00.50,,Yale Indoor Classic
 Boys,Indoor,Long Jump,2019-12-07,Chase Brothers,12,20-01.25,,Ursinus Indoor Invitational
 Boys,Indoor,Long Jump,2019-12-21,Chase Brothers,12,21-01.75,,Ursinus Indoor Invitational
-Boys,Indoor,Mile,2003-01-11,Jeff Strojny,10,5:19.39,5:17.4h 1600m,Tower Hill Indoor #1
-Boys,Indoor,Mile,2003-01-19,Kyle Kershner,11,4:36.75,4:35.0h 1600m,University of Delaware Indoor
-Boys,Indoor,Mile,2004-02-21,Steve Brown,12,4:33.04,4:31.45 1600m,State Indoor Meet
-Boys,Indoor,Mile,2005-02-26,Jeff Strojny,12,4:30.97,4:29.40 1600m,State Indoor Championships
-Boys,Indoor,Mile,2006-02-18,Brian Sklodowski,11,4:25.20,4:23.66 1600m,State Indoor Championships
-Boys,Indoor,Mile,2007-01-20,Brian Sklodowski,12,4:20.96,4:19.44 1600m,Yale Indoor Classic
+Boys,Indoor,Mile,2004-01-18,Jeff Strojny,11,4:42.0h,,U of D Indoor Invitational
+Boys,Indoor,Mile,2006-01-14,Brian Sklodowski,11,4:40.15,,Montgomery Indoor Invitational
+Boys,Indoor,Mile,2010-01-16,Tyler Tate,11,4:27.31,,Yale Indoor Classic
 Boys,Indoor,Mile,2010-03-12,Tyler Tate,11,4:20.71,,Nike Indoor National Championship
-Boys,Indoor,Mile,2011-01-08,Tyler Tate,12,4:20.63,4:19.12 1600m,Hispanic Indoor Games - NYC Armory
 Boys,Indoor,Mile,2011-01-22,Tyler Tate,12,4:17.89,,New Balance indoor Games
 Boys,Indoor,Mile,2013-02-02,Jack Hagood,11,4:17.34,,New Balance Indoor Gran Prix
 Boys,Indoor,Mile,2014-02-01,Jack Hagood,12,4:16.77,,New Balance Indoor Grand Prix
@@ -153,9 +150,7 @@ Boys,Outdoor,110m Hurdles,1969-01-01,Dan Holloway,12,15.4h,,
 Boys,Outdoor,1500m,1973-01-01,Tom Melvin,11,4:12.2h,,
 Boys,Outdoor,1500m,2006-04-15,Mark Giblin,12,4:10.81,,Freddie Hendricks Track Festival
 Boys,Outdoor,1600m,1964-05-16,Joe Schell,12,4:44.40,,State Championship
-Boys,Outdoor,1600m,1985-01-01,Jamie Danner,11,4:41.4h,,Mount Pleasant
-Boys,Outdoor,1600m,1986-01-01,Jamie Danner,12,4:34.6h,,DISC Championship @ Westtown
-Boys,Outdoor,1600m,2003-04-08,Kyle Kershner,11,4:29.5h,,Caravel/Tower Hill/Wilm Christian
+Boys,Outdoor,1600m,1973-01-01,Tom Melvin,11,4:29.16,4:12.2h 1500m,
 Boys,Outdoor,1600m,2003-04-19,Kyle Kershner,11,4:26.9h,,Glasgow Invitational
 Boys,Outdoor,1600m,2003-05-20,Kyle Kershner,11,4:26.45,,STATE CHAMPIONSHIPS
 Boys,Outdoor,1600m,2004-04-10,Steve Brown,12,4:24.5h,,Keith Burgess Invitational
@@ -163,15 +158,9 @@ Boys,Outdoor,1600m,2004-05-15,Steve Brown,12,4:23.71,,County Championship
 Boys,Outdoor,1600m,2005-05-14,Brian Sklodowski,10,4:19.03,,New Castle County Championships
 Boys,Outdoor,1600m,2006-05-13,Brian Sklodowski,11,4:18.78,,New Castle County Championship
 Boys,Outdoor,1600m,2006-05-25,Brian Sklodowski,11,4:11.93,,Meet of Champions
-Boys,Outdoor,2 Mile,1984-01-01,Kevin Hall,11,10:52.32,10:08.00 3000m,
-Boys,Outdoor,2 Mile,1985-01-01,Chris Martin,11,10:20.44,10:16.7h 3200m,Mount Pleasant
-Boys,Outdoor,2 Mile,1986-01-01,Kevin Hall,11,10:12.19,10:08.5h 3200m,DISC Championships
-Boys,Outdoor,2 Mile,2003-04-08,Kyle Kershner,11,9:49.26,9:45.7h 3200m,Caravel/Tower Hill/Wilm Christian
-Boys,Outdoor,2 Mile,2003-04-16,Kyle Kershner,11,9:44.43,9:40.9h 3200m,AI Invitational
-Boys,Outdoor,2 Mile,2004-04-22,Kyle Kershner,12,9:29.99,8:51.26 3000m,Penn Relays
-Boys,Outdoor,2 Mile,2007-04-28,Brian Sklodowski,12,9:23.84,9:20.57 3200m,Unionville Invitational
-Boys,Outdoor,2 Mile,2007-05-23,Brian Sklodowski,12,9:20.05,9:16.80 3200m,Meet Of Champions
-Boys,Outdoor,2 Mile,2012-04-07,Sam Parsons,12,9:03.77,9:00.61 3200m,Arcadia Invitational
+Boys,Outdoor,2 Mile,2004-05-08,Kyle Kershner,12,9:56.06,,"Hartford Invitational, Hartford, CT"
+Boys,Outdoor,2 Mile,2004-05-08,Mike Ward,12,9:49.37,,"Hartford Invitational, Hartford, CT"
+Boys,Outdoor,2 Mile,2012-06-15,Sam Parsons,12,9:07.92,,New Balance Outdoor Nationals
 Boys,Outdoor,200m,1966-01-01,Webster Jones,12,22.7h,,
 Boys,Outdoor,200m,2010-04-06,Diamere Nabinett,11,22.6h,,"Westtown, Friends, Tower Hill"
 Boys,Outdoor,200m,2010-05-08,Princely Muro,12,22.61,,New Castle County Championships
@@ -186,14 +175,12 @@ Boys,Outdoor,300m Hurdles,1979-01-01,Steve Orescan,12,41.2h,,
 Boys,Outdoor,300m Hurdles,2009-05-02,Diamere Nabinett,10,41.29,,First State Invitational
 Boys,Outdoor,300m Hurdles,2010-05-01,Diamere Nabinett,11,39.47,,First State Invitational
 Boys,Outdoor,300m Hurdles,2010-05-19,Diamere Nabinett,11,39.13,,Meet of Champions
+Boys,Outdoor,3200m,1984-01-01,Kevin Hall,11,10:48.53,10:08.00 3000m,
 Boys,Outdoor,3200m,1985-01-01,Chris Martin,11,10:16.7h,,Mount Pleasant
 Boys,Outdoor,3200m,1986-01-01,Kevin Hall,11,10:08.5h,,DISC Championships
 Boys,Outdoor,3200m,2003-04-08,Kyle Kershner,11,9:45.7h,,Caravel/Tower Hill/Wilm Christian
 Boys,Outdoor,3200m,2003-04-16,Kyle Kershner,11,9:40.9h,,AI Invitational
-Boys,Outdoor,3200m,2005-04-30,Brian Sklodowski,10,9:40.78,,Unionville Invitational
-Boys,Outdoor,3200m,2005-05-21,Brian Sklodowski,10,9:40.00,,STATE Championships
-Boys,Outdoor,3200m,2005-05-25,Brian Sklodowski,10,9:30.89,,Meet of Champions
-Boys,Outdoor,3200m,2006-04-29,Brian Sklodowski,11,9:28.65,,Unionville Invitational
+Boys,Outdoor,3200m,2004-04-22,Kyle Kershner,12,9:26.68,8:51.26 3000m,Penn Relays
 Boys,Outdoor,3200m,2007-04-28,Brian Sklodowski,12,9:20.57,,Unionville Invitational
 Boys,Outdoor,3200m,2007-05-23,Brian Sklodowski,12,9:16.80,,Meet Of Champions
 Boys,Outdoor,3200m,2012-04-07,Sam Parsons,12,9:00.61,,Arcadia Invitational
@@ -240,15 +227,15 @@ Boys,Outdoor,Javelin,1968-01-01,Jim Krapf,12,164-02.00,,State Championship
 Boys,Outdoor,Long Jump,1975-01-01,Jeff Shipley,12,21-09.00,,
 Boys,Outdoor,Long Jump,2019-05-11,Chase Brothers,11,21-11.50,,New Castle County Championships
 Boys,Outdoor,Long Jump,2026-06-28,Gavin Blalock,10,22-02.25,,AAU Regional Qualifier
-Boys,Outdoor,Mile,1964-05-16,Joe Schell,12,4:46.06,4:44.40 1600m,State Championship
-Boys,Outdoor,Mile,1973-01-01,Tom Melvin,11,4:30.73,4:12.2h 1500m,
-Boys,Outdoor,Mile,2003-04-19,Kyle Kershner,11,4:28.60,4:26.9h 1600m,Glasgow Invitational
-Boys,Outdoor,Mile,2003-05-20,Kyle Kershner,11,4:28.01,4:26.45 1600m,STATE CHAMPIONSHIPS
-Boys,Outdoor,Mile,2004-04-10,Steve Brown,12,4:26.19,4:24.5h 1600m,Keith Burgess Invitational
-Boys,Outdoor,Mile,2004-05-15,Steve Brown,12,4:25.25,4:23.71 1600m,County Championship
-Boys,Outdoor,Mile,2005-05-14,Brian Sklodowski,10,4:20.54,4:19.03 1600m,New Castle County Championships
-Boys,Outdoor,Mile,2006-05-13,Brian Sklodowski,11,4:20.29,4:18.78 1600m,New Castle County Championship
-Boys,Outdoor,Mile,2006-05-25,Brian Sklodowski,11,4:13.40,4:11.93 1600m,Meet of Champions
+Boys,Outdoor,Mile,2004-05-08,Will Vinton,10,4:43.65,,"Hartford Invitational, Hartford, CT"
+Boys,Outdoor,Mile,2004-05-08,Steve Brown,12,4:28.90,,"Hartford Invitational, Hartford, CT"
+Boys,Outdoor,Mile,2006-06-17,Brian Sklodowski,11,4:23.87,,Nike Outdoor Nationals
+Boys,Outdoor,Mile,2011-04-29,Tyler Tate,12,4:22.65,,Penn Relays
+Boys,Outdoor,Mile,2012-06-09,Alex Giacco,11,4:21.29,,PA Distance Classic
+Boys,Outdoor,Mile,2013-04-25,Jack Hagood,11,4:18.36,,Penn Relays
+Boys,Outdoor,Mile,2013-05-31,Jack Hagood,11,4:17.38,,PA Distance Classic
+Boys,Outdoor,Mile,2021-06-03,Declan McDonnell,12,4:14.24,,"Hoka Festival of Miles - St. Louis, MO"
+Boys,Outdoor,Mile,2025-05-02,Ben Pizarro,12,4:14.05,,Track Night NYC
 Boys,Outdoor,Pole Vault,1981-01-01,Dale Robinson,12,13-02.00,,
 Boys,Outdoor,Shot Put,1965-01-01,Robert Armistead,12,43-02.00,,State Championship
 Boys,Outdoor,Shot Put,1976-01-01,Dave Racca,12,51-11.00,,
@@ -269,26 +256,21 @@ Girls,Indoor,1600m,2003-01-18,Cindy Frezzo,12,6:35.1h,,Tower Hill Indoor #2
 Girls,Indoor,1600m,2003-01-25,Cindy Frezzo,12,6:26.87,,Tower Hill Indoor #3
 Girls,Indoor,1600m,2003-02-08,Cindy Frezzo,12,6:10.61,,Tower Hill Indoor #4
 Girls,Indoor,1600m,2003-02-22,Cindy Frezzo,12,5:56.82,,STATE INDOOR CHAMPIONSHIPS
-Girls,Indoor,1600m,2004-02-07,Annie Castagno,9,5:55.25,,Tower Hill Indoor #3
-Girls,Indoor,1600m,2004-02-14,Lisa Klein,11,5:34.09,,Tower Hill Indoor #4
+Girls,Indoor,1600m,2004-01-18,Lisa Klein,11,5:26.53,5:28.3h Mile,U of D Indoor Invitational
 Girls,Indoor,1600m,2005-01-15,Katie Kershner,9,5:24.34,,Tower Hill #3 indoor
 Girls,Indoor,1600m,2005-02-05,Lisa Klein,12,5:18.98,,Kutztown #2 Indoor
 Girls,Indoor,1600m,2005-02-19,Lisa Klein,12,5:17.7h,,Tower Hill Indoor #6
 Girls,Indoor,1600m,2005-02-26,Katie Kershner,9,5:12.63,,State Indoor Championships
+Girls,Indoor,1600m,2006-01-14,Katie Kershner,10,5:11.16,5:12.98 Mile,"Montgomery Indoor Invitational, Landover MD"
 Girls,Indoor,1600m,2006-02-18,Katie Kershner,10,5:04.78,,State Indoor Championships
-Girls,Indoor,1600m,2010-03-20,Reagan Anderson,9,5:03.85,,Nike Indoor Nationals- Boston
+Girls,Indoor,1600m,2009-01-17,Juliet Bottorff,12,4:57.86,4:59.60 Mile,Yale Indoor Invitational
+Girls,Indoor,1600m,2010-01-16,Haley Pierce,10,4:56.76,4:58.49 Mile,Yale Indoor Classic
 Girls,Indoor,1600m,2011-01-08,Haley Pierce,11,4:52.57,,Hispanic Indoor Games - NYC Armory
-Girls,Indoor,1600m,2025-02-22,Katie Payne,12,4:51.98,,DIAA State Indoor Championship - OTT Center
-Girls,Indoor,2 Mile,2003-01-25,Cindy Frezzo,12,14:26.67,14:21.5h 3200m,Tower Hill Indoor #3
-Girls,Indoor,2 Mile,2003-02-08,Cindy Frezzo,12,13:54.98,13:50.13 3200m,Tower Hill Indoor #4
-Girls,Indoor,2 Mile,2004-01-18,Lisa Klein,11,11:56.90,11:52.6h 3200m,U of D Indoor Invitational
-Girls,Indoor,2 Mile,2004-02-21,Lisa Klein,11,11:47.08,11:42.97 3200m,State Indoor Meet
-Girls,Indoor,2 Mile,2005-02-12,Katie Kershner,9,11:42.52,11:38.44 3200m,Tower Hill Indoor #5
-Girls,Indoor,2 Mile,2005-02-26,Lisa Klein,12,11:11.59,11:07.69 3200m,State Indoor Championships
-Girls,Indoor,2 Mile,2008-01-18,Juliet Bottorff,11,10:51.61,10:07.34 3000m,Yale Indoor Classic
+Girls,Indoor,1600m,2011-01-28,Haley Pierce,11,4:51.57,4:53.27 Mile,Millrose Games Indoors
+Girls,Indoor,1600m,2012-02-04,Haley Pierce,12,4:46.91,4:48.59 Mile,New Balance Indoor Grand Prix
+Girls,Indoor,2 Mile,2008-03-20,Juliet Bottorff,11,11:23.07,,"Nike Indoor Nationals, Landover MD"
 Girls,Indoor,2 Mile,2010-12-18,Haley Pierce,11,10:28.63,,Bishop Loughlin Indoor Games
 Girls,Indoor,2 Mile,2011-02-27,Haley Pierce,11,10:20.34,,Brooks PR indoor Invitational
-Girls,Indoor,2 Mile,2012-02-26,Haley Pierce,12,10:14.55,10:10.98 3200m,Brooks PR indoor Invitational
 Girls,Indoor,2 Mile,2012-03-10,Haley Pierce,12,10:14.54,,New Balance Indoor Nationals - NYC Armory
 Girls,Indoor,200m,2003-01-18,Amanda Irons,10,33.44,,Tower Hill Indoor #2
 Girls,Indoor,200m,2003-01-25,Amanda Irons,10,31.44,,Tower Hill Indoor #3
@@ -334,9 +316,11 @@ Girls,Indoor,3200m,2004-01-18,Lisa Klein,11,11:52.6h,,U of D Indoor Invitational
 Girls,Indoor,3200m,2004-02-21,Lisa Klein,11,11:42.97,,State Indoor Meet
 Girls,Indoor,3200m,2005-02-12,Katie Kershner,9,11:38.44,,Tower Hill Indoor #5
 Girls,Indoor,3200m,2005-02-26,Lisa Klein,12,11:07.69,,State Indoor Championships
-Girls,Indoor,3200m,2010-01-23,Haley Pierce,10,11:05.4h,,Glen Mills Indoor Girls
-Girls,Indoor,3200m,2011-02-12,Haley Pierce,11,10:30.61,,State Indoor Championship
+Girls,Indoor,3200m,2008-01-18,Juliet Bottorff,11,10:47.83,10:07.34 3000m,Yale Indoor Classic
+Girls,Indoor,3200m,2010-12-18,Haley Pierce,11,10:24.98,10:28.63 2 Mile,Bishop Loughlin Indoor Games
+Girls,Indoor,3200m,2011-02-27,Haley Pierce,11,10:16.74,10:20.34 2 Mile,Brooks PR indoor Invitational
 Girls,Indoor,3200m,2012-02-26,Haley Pierce,12,10:10.98,,Brooks PR indoor Invitational
+Girls,Indoor,3200m,2012-03-10,Haley Pierce,12,10:10.97,10:14.54 2 Mile,New Balance Indoor Nationals - NYC Armory
 Girls,Indoor,400m,2003-01-11,Meghan Phillips,11,1:15.78,,Tower Hill Indoor #1
 Girls,Indoor,400m,2003-01-18,Meghan Phillips,11,1:12.29,,Tower Hill Indoor #2
 Girls,Indoor,400m,2003-02-08,Jenny Kane,12,1:12.11,,Tower Hill Indoor #4
@@ -439,21 +423,12 @@ Girls,Indoor,Long Jump,2022-12-17,Kiara Davis,9,18-00.75,,Coaches Hall of Fame I
 Girls,Indoor,Long Jump,2023-01-21,Alexis Tarlue,11,18-05.75,,ARMY Indoor Hall of Fame Invitational
 Girls,Indoor,Long Jump,2023-03-10,Kiara Davis,9,18-07.00,,New Balance Indoor Nationals
 Girls,Indoor,Long Jump,2024-01-12,Kiara Davis,10,18-07.50,,Virginia Beach Indoor Showcase
-Girls,Indoor,Mile,2003-01-11,Cindy Frezzo,12,6:38.19,6:35.88 1600m,Tower Hill Indoor #1
-Girls,Indoor,Mile,2003-01-18,Cindy Frezzo,12,6:37.55,6:35.1h 1600m,Tower Hill Indoor #2
-Girls,Indoor,Mile,2003-01-25,Cindy Frezzo,12,6:29.13,6:26.87 1600m,Tower Hill Indoor #3
-Girls,Indoor,Mile,2003-02-08,Cindy Frezzo,12,6:12.77,6:10.61 1600m,Tower Hill Indoor #4
-Girls,Indoor,Mile,2003-02-22,Cindy Frezzo,12,5:58.90,5:56.82 1600m,STATE INDOOR CHAMPIONSHIPS
 Girls,Indoor,Mile,2004-01-18,Lisa Klein,11,5:28.3h,,U of D Indoor Invitational
-Girls,Indoor,Mile,2005-01-15,Katie Kershner,9,5:26.23,5:24.34 1600m,Tower Hill #3 indoor
-Girls,Indoor,Mile,2005-02-05,Lisa Klein,12,5:20.84,5:18.98 1600m,Kutztown #2 Indoor
-Girls,Indoor,Mile,2005-02-19,Lisa Klein,12,5:19.70,5:17.7h 1600m,Tower Hill Indoor #6
-Girls,Indoor,Mile,2005-02-26,Katie Kershner,9,5:14.46,5:12.63 1600m,State Indoor Championships
 Girls,Indoor,Mile,2006-01-14,Katie Kershner,10,5:12.98,,"Montgomery Indoor Invitational, Landover MD"
-Girls,Indoor,Mile,2006-02-18,Katie Kershner,10,5:06.56,5:04.78 1600m,State Indoor Championships
+Girls,Indoor,Mile,2006-03-12,Juliet Bottorff,9,5:12.37,,Nike Indoor Nationals
+Girls,Indoor,Mile,2009-01-10,Juliet Bottorff,12,5:07.35,,Montgomery Indoor Invitational
 Girls,Indoor,Mile,2009-01-17,Juliet Bottorff,12,4:59.60,,Yale Indoor Invitational
 Girls,Indoor,Mile,2010-01-16,Haley Pierce,10,4:58.49,,Yale Indoor Classic
-Girls,Indoor,Mile,2011-01-08,Haley Pierce,11,4:54.28,4:52.57 1600m,Hispanic Indoor Games - NYC Armory
 Girls,Indoor,Mile,2011-01-28,Haley Pierce,11,4:53.27,,Millrose Games Indoors
 Girls,Indoor,Mile,2012-02-04,Haley Pierce,12,4:48.59,,New Balance Indoor Grand Prix
 Girls,Indoor,Pole Vault,2016-12-10,Sara Li,12,8-00.00,,Ursinus Indoor Classic
@@ -520,16 +495,10 @@ Girls,Outdoor,1600m,2008-05-21,Juliet Bottorff,11,4:52.70,,Meet of Champions
 Girls,Outdoor,1600m,2009-05-20,Juliet Bottorff,12,4:51.03,,Meet of Champions
 Girls,Outdoor,1600m,2011-04-09,Haley Pierce,11,4:48.84,,Caravel Invitational
 Girls,Outdoor,1600m,2011-05-14,Haley Pierce,11,4:41.19,,New Castle County Championships
-Girls,Outdoor,2 Mile,1990-01-01,Karen Williams,9,13:40.10,13:35.2h 3200m,
-Girls,Outdoor,2 Mile,1990-01-01,Karen Williams,9,12:50.21,12:45.6h 3200m,
-Girls,Outdoor,2 Mile,1993-05-22,Karen Williams,12,12:42.87,12:38.3h 3200m,State Championships
-Girls,Outdoor,2 Mile,2000-01-01,Cecily Cairns,12,12:09.82,12:05.58 3200m,
-Girls,Outdoor,2 Mile,2002-05-04,Meredith Lambert,12,10:54.06,10:50.26 3200m,Twilight Relays
-Girls,Outdoor,2 Mile,2007-05-23,Juliet Bottorff,10,10:53.88,10:50.08 3200m,Meet Of Champions
-Girls,Outdoor,2 Mile,2008-04-24,Juliet Bottorff,11,10:48.64,10:04.57 3000m,Penn Relays
-Girls,Outdoor,2 Mile,2009-05-01,Juliet Bottorff,12,10:30.77,10:27.11 3200m,Henderson Invitational
-Girls,Outdoor,2 Mile,2010-05-19,Haley Pierce,10,10:21.13,10:17.52 3200m,Meet of Champions
-Girls,Outdoor,2 Mile,2011-04-29,Haley Pierce,11,9:56.91,9:16.35 3000m,Penn Relays
+Girls,Outdoor,2 Mile,2004-05-08,Joanie Castagno,9,12:17.66,,"Hartford Invitational, Hartford, CT"
+Girls,Outdoor,2 Mile,2012-06-15,Kieran Hanrahan,9,11:21.43,,New Balance Outdoor Nationals
+Girls,Outdoor,2 Mile,2012-06-15,Rebecca Salter,11,11:06.90,,New Balance Outdoor Nationals
+Girls,Outdoor,2 Mile,2012-06-15,Haley Pierce,12,10:23.34,,New Balance Outdoor Nationals
 Girls,Outdoor,200m,1990-01-01,Katie Tucker,10,32.2h,,
 Girls,Outdoor,200m,1990-05-01,Katie Tucker,10,31.9h,,Westtown
 Girls,Outdoor,200m,1993-04-30,Ashley Deadwyler,11,28.1h,,Rising Sun
@@ -574,9 +543,10 @@ Girls,Outdoor,3200m,1993-05-22,Karen Williams,12,12:38.3h,,State Championships
 Girls,Outdoor,3200m,2000-01-01,Cecily Cairns,12,12:05.58,,
 Girls,Outdoor,3200m,2002-05-04,Meredith Lambert,12,10:50.26,,Twilight Relays
 Girls,Outdoor,3200m,2007-05-23,Juliet Bottorff,10,10:50.08,,Meet Of Champions
+Girls,Outdoor,3200m,2008-04-24,Juliet Bottorff,11,10:44.87,10:04.57 3000m,Penn Relays
 Girls,Outdoor,3200m,2009-05-01,Juliet Bottorff,12,10:27.11,,Henderson Invitational
 Girls,Outdoor,3200m,2010-05-19,Haley Pierce,10,10:17.52,,Meet of Champions
-Girls,Outdoor,3200m,2012-05-04,Haley Pierce,12,10:11.55,,Henderson Invitational
+Girls,Outdoor,3200m,2011-04-29,Haley Pierce,11,9:53.44,9:16.35 3000m,Penn Relays
 Girls,Outdoor,400m,1990-04-12,Ishnee Dupont,11,1:25.4h,,Tower Hill
 Girls,Outdoor,400m,1990-05-18,Becky Waugaman,12,1:17.8h,,Friends
 Girls,Outdoor,400m,1991-01-01,Maggie Carson,9,1:05.4h,,
@@ -642,20 +612,14 @@ Girls,Outdoor,Long Jump,2017-05-15,Kayla Woods,11,17-06.50,,New Castle County Ch
 Girls,Outdoor,Long Jump,2017-05-20,Kayla Woods,11,18-05.50,,DIAA State Championships
 Girls,Outdoor,Long Jump,2018-03-29,Kayla Woods,12,19-04.25,,AI Invitational
 Girls,Outdoor,Long Jump,2018-05-11,Kayla Woods,12,19-08.75,,New Castle County Championship
-Girls,Outdoor,Mile,1990-01-01,Karen Williams,9,6:08.14,6:06.00 1600m,
-Girls,Outdoor,Mile,1990-05-18,Karen Williams,9,6:02.95,6:00.7h 1600m,Friends
-Girls,Outdoor,Mile,1993-05-18,Karen Williams,12,5:52.08,5:49.9h 1600m,DISC Championships
-Girls,Outdoor,Mile,2000-05-13,Cecily Cairns,12,5:29.67,5:27.76 1600m,County Championships
-Girls,Outdoor,Mile,2002-04-30,Meredith Lambert,12,5:19.60,5:17.6h 1600m,Tower Hill/St. Mark’s
-Girls,Outdoor,Mile,2002-05-07,Meredith Lambert,12,5:14.77,5:12.8h 1600m,Tower Hill
-Girls,Outdoor,Mile,2002-05-11,Meredith Lambert,12,5:04.94,5:03.17 1600m,New Castle County Championships
-Girls,Outdoor,Mile,2002-05-20,Meredith Lambert,12,5:04.35,5:02.58 1600m,States
-Girls,Outdoor,Mile,2005-05-14,Katie Kershner,9,4:57.80,4:56.07 1600m,New Castle County Championships
-Girls,Outdoor,Mile,2006-05-13,Katie Kershner,10,4:57.42,4:55.69 1600m,New Castle County Championship
-Girls,Outdoor,Mile,2008-05-21,Juliet Bottorff,11,4:54.41,4:52.70 1600m,Meet of Champions
-Girls,Outdoor,Mile,2009-05-20,Juliet Bottorff,12,4:52.73,4:51.03 1600m,Meet of Champions
-Girls,Outdoor,Mile,2011-04-09,Haley Pierce,11,4:50.53,4:48.84 1600m,Caravel Invitational
-Girls,Outdoor,Mile,2011-05-14,Haley Pierce,11,4:42.83,4:41.19 1600m,New Castle County Championships
+Girls,Outdoor,Mile,2004-05-08,Annie Castagno,9,5:41.34,,"Hartford Invitational, Hartford, CT"
+Girls,Outdoor,Mile,2004-05-08,Lisa Klein,11,5:15.44,,"Hartford Invitational, Hartford, CT"
+Girls,Outdoor,Mile,2005-05-25,Katie Kershner,9,5:01.00,,Nike Outdoor National Championships
+Girls,Outdoor,Mile,2009-06-20,Juliet Bottorff,12,4:57.15,,Nike Outdoor National Championship
+Girls,Outdoor,Mile,2010-04-22,Haley Pierce,10,4:54.39,,Penn Relays
+Girls,Outdoor,Mile,2011-04-29,Reagan Anderson,10,4:52.13,,Penn Relays
+Girls,Outdoor,Mile,2013-04-25,Reagan Anderson,12,4:50.66,,Penn Relays
+Girls,Outdoor,Mile,2013-05-25,Reagan Anderson,12,4:44.59,,"Dream Mile, Ichan Stadium, NY"
 Girls,Outdoor,Pole Vault,2016-04-15,Sara Li,11,7-06.00,,Twilight Invitational
 Girls,Outdoor,Pole Vault,2025-05-10,Aziza Prince,11,9-00.00,,New Castle County Championship
 Girls,Outdoor,Pole Vault,2026-05-09,Aziza Prince,12,10-00.00,,New Castle County Championship
