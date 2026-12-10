@@ -72,7 +72,7 @@ if not DB_PATH.exists():
 titles_all, credits_all, athletes = load()
 
 # ---------------------------------------------------------------- filters
-VIEWS = ["Top 5 by event", "Most titles", "By year", "By event", "Athlete heat sheet", "Relay titles", "Data & export", "SQL"]
+VIEWS = ["Top 5 by event", "Most titles", "By year", "By event", "Athlete heat sheet", "Relay titles"]
 if st.session_state.get("titles_view") not in VIEWS:
     st.session_state["titles_view"] = VIEWS[0]
 main, rail = st.columns([5, 1.25], gap="medium")
@@ -271,50 +271,3 @@ if view == "Relay titles":
         st.dataframe(rel[["year_won", "season", "gender", "event", "who", "mark", "note"]].rename(columns={
             "year_won": "Year", "season": "Season", "gender": "Gender", "event": "Event", "who": "Runners",
             "mark": "Mark", "note": "Note"}), hide_index=True, width='stretch')
-
-# ---------------------------------------------------------------- data & export
-if view == "Data & export":
-    st.write("Everything below follows the filters at the top of the page.")
-    export = titles.sort_values(["year_won", "season", "title_type", "event"])[
-        ["title_type", "year_won", "season", "gender", "event", "category", "who", "mark", "note"]].rename(columns={
-        "title_type": "Title Type", "year_won": "Year Won", "season": "Season", "gender": "Gender", "event": "Event",
-        "category": "Event Category", "who": "Athlete or Relay Team", "mark": "Mark", "note": "Note"})
-    st.dataframe(export, hide_index=True, width='stretch')
-    d1, d2 = st.columns(2)
-    d1.download_button("Download these titles (CSV)", export.to_csv(index=False).encode("utf-8"),
-                       file_name="tatnall_state_titles_filtered.csv", mime="text/csv")
-    tot_export = totals[["athlete", "gender", "grad_year", *SEASONS, "relay", "total"]].rename(columns={
-        "athlete": "Athlete", "gender": "Gender", "grad_year": "Graduation Year", "relay": "Relay Titles", "total": "Total Titles"})
-    d2.download_button("Download athlete totals (CSV)", tot_export.to_csv(index=False).encode("utf-8"),
-                       file_name="tatnall_athlete_totals_filtered.csv", mime="text/csv")
-
-# ---------------------------------------------------------------- SQL
-PRESETS = {
-    "Most titles, individual + relay": "SELECT athlete, gender, grad_year, individual_titles, relay_titles, total_titles\n"
-                                       "FROM v_athlete_totals\nORDER BY total_titles DESC, grad_year\nLIMIT 15;",
-    "Every relay title with its runners": "SELECT year_won, season, gender, event, runners, mark, note\n"
-                                          "FROM v_relay_titles\nORDER BY year_won, season, event;",
-    "Girls vs boys, individual and relay": "SELECT gender, title_type, COUNT(*) AS titles\nFROM v_all_titles\n"
-                                           "GROUP BY gender, title_type;",
-    "Titles by graduating class": "SELECT grad_year AS class, SUM(total_titles) AS titles, COUNT(*) AS athletes\n"
-                                  "FROM v_athlete_totals\nWHERE grad_year IS NOT NULL AND total_titles > 0\n"
-                                  "GROUP BY grad_year\nORDER BY titles DESC;",
-    "Show the schema": "SELECT type, name, sql FROM sqlite_master\nWHERE type IN ('table','view','trigger')\nORDER BY type, name;",
-}
-if view == "SQL":
-    st.write("Runs against the database read-only, so nothing here can change it. The filters at the top do not apply.")
-    preset = st.selectbox("Start from", list(PRESETS))
-    sql = st.text_area("SQL", PRESETS[preset], height=160)
-    if st.button("Run query", type="primary"):
-        try:
-            with connect() as con:
-                result = pd.read_sql_query(sql, con)
-            st.caption(f"{len(result)} rows")
-            st.dataframe(result, hide_index=True, width='stretch')
-            st.download_button("Download result (CSV)", result.to_csv(index=False).encode("utf-8"),
-                               file_name="query_result.csv", mime="text/csv")
-        except Exception as err:  # show SQL errors to the user instead of crashing the app
-            st.error(f"Query failed: {err}")
-
-st.caption("Source: Tatnall state championship record (individual and relay titles); graduation years from DIAA and "
-           "MileSplit results. Relay runners listed by surname only are shown that way.")

@@ -10,7 +10,7 @@ for page in ("board.py", "titles.py"):
     print(page, "OK" if not bad else bad, "| titles:", [t.value for t in at.title][:1], "| tables:", len(at.dataframe))
     ok &= not bad
 at = AppTest.from_file("../streamlit_app/titles.py", default_timeout=120).run()
-for name in ["Most titles", "By year", "By event", "Athlete heat sheet", "Relay titles", "Data & export", "SQL", "Top 5 by event"]:
+for name in ["Most titles", "By year", "By event", "Athlete heat sheet", "Relay titles", "Top 5 by event"]:
     at.button(key=f"view_{name}").click().run()
     bad = [e.value for e in at.exception]
     print("titles view:", name, "OK" if not bad else bad, "| tables:", len(at.dataframe), "| markdown:", sum("t5grid" in m.value for m in at.markdown))
