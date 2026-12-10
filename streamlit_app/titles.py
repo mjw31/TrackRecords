@@ -1,5 +1,6 @@
 """State titles page of the Tatnall dashboard (run the app with: streamlit run app.py)."""
 from pathlib import Path
+import html
 import sqlite3
 
 import altair as alt
@@ -13,6 +14,20 @@ SEASON_COLORS = ["#8a6d16", "#e9dcb4", "#d4af37"]   # XC bronze, indoor pale gol
 CATEGORY_COLORS = {"Cross Country": "#8a6d16", "Distance": "#d4af37", "Sprints": "#f0cf6a", "Hurdles": "#b8962e",
                    "Jumps": "#e9dcb4", "Throws": "#9c917a", "Relays": "#c7a24a"}
 
+
+T5_CSS = """<style>
+.t5cat{margin:22px 0 10px;font-weight:800;font-size:1.3rem;color:#d4af37}
+.t5grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,19em),1fr));gap:14px}
+.t5{background:#17150f;border:1px solid #3a3424;border-top:4px solid #8a6d16;border-radius:10px;overflow:hidden}
+.t5h{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #3a3424;padding:0 14px;min-height:56px}
+.t5h span{font-weight:800;font-size:1.35rem;color:#f0cf6a}.t5h em{font-style:normal;color:#9c917a;font-size:.9rem}
+.t5 ol{list-style:none;margin:0;padding:0}
+.t5 li{display:grid;grid-template-columns:2em minmax(0,1fr) auto;align-items:center;gap:6px;margin:0;padding:6px 14px 6px 8px;border-bottom:1px solid #3a3424;min-height:54px}
+.t5 li:last-child{border-bottom:0}.t5 li.first{background:linear-gradient(90deg,rgba(212,175,55,.16),transparent 75%)}
+.t5 .k{text-align:center;font-weight:800;font-size:1.15rem;color:#9c917a}.t5 li.first .k,.t5 li.first .m{color:#f0cf6a}
+.t5 .w b{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.t5 .w span{display:block;color:#9c917a;font-size:.82rem}
+.t5 .m{font-weight:800;font-size:1.6rem;font-variant-numeric:tabular-nums}
+</style>"""
 
 
 def plural(n, word):
@@ -57,14 +72,27 @@ if not DB_PATH.exists():
 titles_all, credits_all, athletes = load()
 
 # ---------------------------------------------------------------- filters
-with st.sidebar:
-    st.header("Filters")
-    title_type = st.radio("Titles", ["All titles", "Individual", "Relays"], index=0)
-    genders = st.multiselect("Boys / girls", ["Girls", "Boys"], default=["Girls", "Boys"])
-    seasons = st.multiselect("Season", SEASONS, default=SEASONS, format_func=SEASON_NAMES.get)
-    y_min, y_max = int(titles_all["year_won"].min()), int(titles_all["year_won"].max())
-    years = st.slider("Years won", y_min, y_max, (y_min, y_max))
-    st.caption("A relay counts as one title; each runner on it is credited in the leaderboard and heat sheet.")
+VIEWS = ["Top 5 by event", "Most titles", "By year", "By event", "Athlete heat sheet", "Relay titles", "Data & export", "SQL"]
+if st.session_state.get("titles_view") not in VIEWS:
+    st.session_state["titles_view"] = VIEWS[0]
+main, rail = st.columns([5, 1.25], gap="medium")
+with rail:
+    st.markdown("**VIEWS**")
+    for name in VIEWS:
+        if st.button(name, key=f"view_{name}", width="stretch",
+                     type="primary" if st.session_state["titles_view"] == name else "secondary"):
+            st.session_state["titles_view"] = name
+            st.rerun()
+view = st.session_state["titles_view"]
+main.__enter__()          # everything below is drawn in the wide left column
+
+# Touch filters across the top of the page (no sidebar): tap to switch, tap again to clear.
+y_min, y_max = int(titles_all["year_won"].min()), int(titles_all["year_won"].max())
+f1, f2, f3 = st.columns([3, 2, 3])
+title_type = f1.segmented_control("Titles", ["All titles", "Individual", "Relays"], default="All titles") or "All titles"
+genders = f2.pills("Team", ["Girls", "Boys"], selection_mode="multi", default=["Girls", "Boys"]) or ["Girls", "Boys"]
+seasons = f3.pills("Season", SEASONS, selection_mode="multi", default=SEASONS, format_func=SEASON_NAMES.get) or SEASONS
+years = st.slider("Years won", y_min, y_max, (y_min, y_max))
 
 mask = (titles_all["gender"].isin(genders) & titles_all["season"].isin(seasons)
         & titles_all["year_won"].between(years[0], years[1]))
@@ -123,14 +151,38 @@ st.altair_chart(
                         legend=alt.Legend(orient="right", title=None)),
         tooltip=["gender", "titles"],
     ).properties(height=40, title=f"Girls {split.loc[0, 'titles']} · Boys {split.loc[1, 'titles']}"),
-    use_container_width=True,
+    width='stretch',
 )
 
-tab_board, tab_year, tab_event, tab_sheet, tab_relay, tab_data, tab_sql = st.tabs(
-    ["Leaderboard", "By year", "By event", "Heat sheet", "Relays", "Data & export", "SQL"])
+if view == "Top 5 by event":
+    # Home: a leaderboard card for every individual event, the five athletes with the most state titles in it.
+    ind = credited[credited["title_type"] == "Individual"]
+    cards = []
+    order = (ind.groupby(["category", "event"]).size().reset_index(name="n")
+             .sort_values(["category", "n"], ascending=[True, False]))
+    for cat, grp in order.groupby("category", sort=False):
+        cards.append(f'<div class="t5cat">{html.escape(cat)}</div><div class="t5grid">')
+        for ev in grp["event"]:
+            e = ind[ind["event"] == ev]
+            top5 = (e.groupby(["athlete_id", "athlete", "grad_year"], dropna=False)
+                    .agg(n=("title_id", "count"), first=("year_won", "min"), last=("year_won", "max")).reset_index()
+                    .sort_values(["n", "last", "athlete"], ascending=[False, False, True]).head(5))
+            rows, prev, rank = [], None, 0
+            for i, r in enumerate(top5.itertuples(), 1):
+                if r.n != prev:
+                    rank, prev = i, r.n
+                cls = f"'{int(r.grad_year) % 100:02d} · " if pd.notna(r.grad_year) else ""
+                yrs = str(int(r.first)) if r.first == r.last else f"{int(r.first)}–{int(r.last)}"
+                rows.append(f'<li class="{"first" if i == 1 else ""}"><span class="k">{rank}</span><span class="w"><b>{html.escape(r.athlete)}</b>'
+                            f'<span>{cls}{yrs}</span></span><span class="m">{int(r.n)}</span></li>')
+            cards.append(f'<section class="t5"><div class="t5h"><span>{html.escape(ev)}</span><em>{plural(len(e), "title")}</em></div>'
+                         f'<ol>{"".join(rows)}</ol></section>')
+        cards.append("</div>")
+    st.markdown(T5_CSS + "".join(cards), unsafe_allow_html=True)
+    st.caption("State titles won in each event; ties share a rank. Relay titles have their own view on the right.")
 
 # ---------------------------------------------------------------- leaderboard
-with tab_board:
+if view == "Most titles":
     n = st.slider("Athletes shown", 5, len(totals), min(15, len(totals))) if len(totals) > 5 else len(totals)
     board = totals.head(n)
     long = board.melt(id_vars=["athlete", "total", "relay"], value_vars=SEASONS, var_name="season", value_name="titles")
@@ -145,14 +197,14 @@ with tab_board:
     ).transform_calculate(season_order="indexof(['XC','Indoor','Outdoor'], datum.season)")
     labels = alt.Chart(board).mark_text(align="left", dx=4, fontWeight="bold").encode(
         y=alt.Y("athlete:N", sort=order), x="total:Q", text="total:Q")
-    st.altair_chart((bars + labels).properties(height=max(220, 26 * len(board))), use_container_width=True)
+    st.altair_chart((bars + labels).properties(height=max(220, 26 * len(board))), width='stretch')
     st.dataframe(
         board[["athlete", "gender", "grad_year", *SEASONS, "relay", "total"]].rename(columns={
             "athlete": "Athlete", "gender": "Gender", "grad_year": "Class", "XC": "XC", "relay": "Relay legs", "total": "Total"}),
-        hide_index=True, use_container_width=True)
+        hide_index=True, width='stretch')
 
 # ---------------------------------------------------------------- by year
-with tab_year:
+if view == "By year":
     yc = titles.groupby(["year_won", "season"]).size().reset_index(name="titles")
     st.subheader(f"{int(by_year.idxmax())} was the biggest year, with {plural(int(by_year.max()), 'title')}")
     st.altair_chart(alt.Chart(yc).mark_bar().encode(
@@ -160,16 +212,16 @@ with tab_year:
         y=alt.Y("titles:Q", title="Titles"),
         color=alt.Color("season:N", scale=alt.Scale(domain=SEASONS, range=SEASON_COLORS), title="Season"),
         tooltip=["year_won", "season", "titles"],
-    ).properties(height=320), use_container_width=True)
+    ).properties(height=320), width='stretch')
     year_options = sorted(titles["year_won"].unique().tolist())
     pick = st.selectbox("Champions in", year_options, index=year_options.index(int(by_year.idxmax())))
     yr = titles[titles["year_won"] == pick].sort_values(["season", "title_type", "event"])
     st.dataframe(yr[["season", "title_type", "event", "who", "gender"]].rename(columns={
         "season": "Season", "title_type": "Type", "event": "Event", "who": "Athlete or relay team", "gender": "Gender"}),
-        hide_index=True, use_container_width=True)
+        hide_index=True, width='stretch')
 
 # ---------------------------------------------------------------- by event
-with tab_event:
+if view == "By event":
     ec = titles.groupby(["event", "category"]).size().reset_index(name="titles").sort_values("titles", ascending=False)
     st.subheader(f"{ec.iloc[0]['event']} leads with {plural(int(ec.iloc[0]['titles']), 'title')}")
     st.altair_chart(alt.Chart(ec).mark_bar().encode(
@@ -178,15 +230,15 @@ with tab_event:
         color=alt.Color("category:N", scale=alt.Scale(domain=list(CATEGORY_COLORS), range=list(CATEGORY_COLORS.values())),
                         title="Event group"),
         tooltip=["event", "category", "titles"],
-    ).properties(height=max(220, 24 * len(ec))), use_container_width=True)
+    ).properties(height=max(220, 24 * len(ec))), width='stretch')
     ev = st.selectbox("Champions in", ec["event"].tolist())
     sel = titles[titles["event"] == ev].sort_values(["year_won", "season"])
     st.dataframe(sel[["year_won", "season", "gender", "who", "mark", "note"]].rename(columns={
         "year_won": "Year", "season": "Season", "gender": "Gender", "who": "Athlete or relay team", "mark": "Mark", "note": "Note"}),
-        hide_index=True, use_container_width=True)
+        hide_index=True, width='stretch')
 
 # ---------------------------------------------------------------- heat sheet
-with tab_sheet:
+if view == "Athlete heat sheet":
     people = credits_all.merge(athletes, on="athlete_id")[["athlete_id", "athlete", "grad_year", "gender"]].drop_duplicates()
     people = people.assign(last=people["athlete"].str.split().str[-1]).sort_values(["last", "athlete"])
     labels_by_id = {r.athlete_id: f"{r.athlete} ({'' if pd.isna(r.grad_year) else str(r.grad_year) + ', '}{r.gender})"
@@ -199,7 +251,7 @@ with tab_sheet:
     person = athletes.set_index("athlete_id").loc[who_id]
     grad = "Class not recorded" if pd.isna(person["grad_year"]) else f"Class of {person['grad_year']}"
     st.subheader(person["athlete"])
-    st.caption(f"{person['gender']} · {grad} · {plural(len(mine), 'state title')} (every title, ignoring the sidebar filters)")
+    st.caption(f"{person['gender']} · {grad} · {plural(len(mine), 'state title')} (every title, ignoring the filters at the top)")
     m1, m2, m3, m4 = st.columns(4)
     for col, s in zip((m1, m2, m3), SEASONS):
         col.metric(SEASON_NAMES[s], int((mine["season"] == s).sum()))
@@ -207,10 +259,10 @@ with tab_sheet:
     grid = (mine.groupby(["year_won", "season"])["event"].apply(lambda s: ", ".join(s))
                 .unstack("season").reindex(columns=SEASONS).fillna("–"))
     grid.columns = [SEASON_NAMES[c] for c in grid.columns]
-    st.dataframe(grid.rename_axis("Year").reset_index(), hide_index=True, use_container_width=True)
+    st.dataframe(grid.rename_axis("Year").reset_index(), hide_index=True, width='stretch')
 
 # ---------------------------------------------------------------- relays
-with tab_relay:
+if view == "Relay titles":
     rel = titles[titles["title_type"] == "Relay"].sort_values(["year_won", "season", "event"])
     if rel.empty:
         st.info("No relay titles match these filters.")
@@ -218,16 +270,16 @@ with tab_relay:
         st.subheader(plural(len(rel), "relay title"))
         st.dataframe(rel[["year_won", "season", "gender", "event", "who", "mark", "note"]].rename(columns={
             "year_won": "Year", "season": "Season", "gender": "Gender", "event": "Event", "who": "Runners",
-            "mark": "Mark", "note": "Note"}), hide_index=True, use_container_width=True)
+            "mark": "Mark", "note": "Note"}), hide_index=True, width='stretch')
 
 # ---------------------------------------------------------------- data & export
-with tab_data:
-    st.write("Everything below follows the filters in the sidebar.")
+if view == "Data & export":
+    st.write("Everything below follows the filters at the top of the page.")
     export = titles.sort_values(["year_won", "season", "title_type", "event"])[
         ["title_type", "year_won", "season", "gender", "event", "category", "who", "mark", "note"]].rename(columns={
         "title_type": "Title Type", "year_won": "Year Won", "season": "Season", "gender": "Gender", "event": "Event",
         "category": "Event Category", "who": "Athlete or Relay Team", "mark": "Mark", "note": "Note"})
-    st.dataframe(export, hide_index=True, use_container_width=True)
+    st.dataframe(export, hide_index=True, width='stretch')
     d1, d2 = st.columns(2)
     d1.download_button("Download these titles (CSV)", export.to_csv(index=False).encode("utf-8"),
                        file_name="tatnall_state_titles_filtered.csv", mime="text/csv")
@@ -249,8 +301,8 @@ PRESETS = {
                                   "GROUP BY grad_year\nORDER BY titles DESC;",
     "Show the schema": "SELECT type, name, sql FROM sqlite_master\nWHERE type IN ('table','view','trigger')\nORDER BY type, name;",
 }
-with tab_sql:
-    st.write("Runs against the database read-only, so nothing here can change it. The sidebar filters do not apply.")
+if view == "SQL":
+    st.write("Runs against the database read-only, so nothing here can change it. The filters at the top do not apply.")
     preset = st.selectbox("Start from", list(PRESETS))
     sql = st.text_area("SQL", PRESETS[preset], height=160)
     if st.button("Run query", type="primary"):
@@ -258,7 +310,7 @@ with tab_sql:
             with connect() as con:
                 result = pd.read_sql_query(sql, con)
             st.caption(f"{len(result)} rows")
-            st.dataframe(result, hide_index=True, use_container_width=True)
+            st.dataframe(result, hide_index=True, width='stretch')
             st.download_button("Download result (CSV)", result.to_csv(index=False).encode("utf-8"),
                                file_name="query_result.csv", mime="text/csv")
         except Exception as err:  # show SQL errors to the user instead of crashing the app

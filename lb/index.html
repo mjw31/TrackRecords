@@ -71,7 +71,29 @@ a{color:var(--gold2)}
 .vh h1{font-size:clamp(2rem,3.2vw,3.4rem);line-height:1.02;text-wrap:balance}
 .vh h1 em{font-style:normal;color:var(--gold)}
 .vh p{margin:6px 0 0;color:var(--mute)}
-.cat{margin:22px 0 10px;font:800 1.3rem/1 "Barlow Condensed",sans-serif;color:var(--gold)}
+.cat{scroll-margin-top:100px;margin:22px 0 10px;font:800 1.3rem/1 "Barlow Condensed",sans-serif;color:var(--gold)}
+.railview .bar .seg,.railview #findBtn{display:none}
+.home{display:grid;grid-template-columns:minmax(0,1fr) clamp(190px,17vw,260px);gap:22px;align-items:start}
+.rail{position:sticky;top:96px;display:flex;flex-direction:column;gap:10px;padding:18px 0 24px;max-height:calc(100vh - 100px);overflow:auto}
+.rail h2{font:800 1rem/1 "Barlow Condensed",sans-serif;color:var(--mute);text-transform:uppercase;letter-spacing:.08em;margin:10px 0 0}
+.rail button{background:var(--plate);border:2px solid var(--line);border-radius:12px;min-height:58px;font-weight:700;font-size:1.05rem;padding:0 .9em;text-align:left}
+.rail button:active{border-color:var(--gold)}
+.rail .pair{display:grid;grid-template-columns:1fr 1fr;gap:8px}.rail .pair button{text-align:center;padding:0 .3em}
+.rail button[aria-pressed=true],.rail button.gold{background:var(--gold);border-color:var(--gold);color:#120f05;font-weight:800}
+.t5s{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,19em),1fr));gap:14px}
+.t5{background:var(--plate);border:1px solid var(--line);border-top:4px solid var(--golddk);border-radius:10px;overflow:hidden}
+.t5h{display:flex;justify-content:space-between;align-items:center;width:100%;background:none;border:0;border-bottom:1px solid var(--line);padding:0 14px;min-height:56px;text-align:left}
+.t5h span{font:800 1.45rem/1 "Barlow Condensed",sans-serif;color:var(--gold2)}.t5h em{font-style:normal;color:var(--mute);font-size:.9rem}
+.t5 ol{list-style:none;margin:0;padding:0}
+.t5 li{display:grid;grid-template-columns:2em minmax(0,1fr) auto;align-items:center;gap:6px;padding:0 14px 0 8px;border-bottom:1px solid var(--line);min-height:54px}
+.t5 li:last-child{border-bottom:0}
+.t5 li.first{background:linear-gradient(90deg,rgba(212,175,55,.16),transparent 75%)}
+.t5 .k{text-align:center;font:800 1.2rem/1 "Barlow Condensed",sans-serif;color:var(--mute)}.t5 li.first .k{color:var(--gold2)}
+.t5w{background:none;border:0;text-align:left;padding:6px 0;min-height:54px;min-width:0}
+.t5w b{display:block;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.t5w span{display:block;color:var(--mute);font-size:.82rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.t5 .m{font:800 1.5rem/1 "Barlow Condensed",sans-serif;color:var(--ink,#f3ecd8);font-variant-numeric:tabular-nums}.t5 li.first .m{color:var(--gold2)}
+@media(max-width:820px){.home{grid-template-columns:minmax(0,1fr)}.rail{position:static;order:-1;max-height:none;flex-direction:row;flex-wrap:wrap;align-items:center;padding:14px 0 0}.rail h2{display:none}.rail .pair{display:flex}.rail button{min-height:50px}}
 .plates{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,15.5em),1fr));gap:12px}
 .plate{background:var(--plate);border:1px solid var(--line);border-top:4px solid var(--golddk);border-radius:10px;display:flex;flex-direction:column;overflow:hidden}
 .plate:active{border-color:var(--gold)}
@@ -277,8 +299,9 @@ function home(){ stack = []; cur = {v:'home'}; render(); window.scrollTo(0, 0); 
 function render(){
   const v = cur.v;
   $('nav').hidden = v === 'home';
-  $('crumb').textContent = v === 'event' ? `${gname(st.g)} ${SEA[st.s].toLowerCase()} · ${D.E[cur.e][0]}` : v === 'athlete' ? 'Athlete summary' : v === 'find' ? 'Find an athlete' : '';
-  if(v === 'home') drawHome();
+  document.body.classList.toggle('railview', v === 'home' || v === 'relays');
+  $('crumb').textContent = v === 'event' ? `${gname(st.g)} ${SEA[st.s].toLowerCase()} · ${D.E[cur.e][0]}` : v === 'athlete' ? 'Athlete summary' : v === 'find' ? 'Find an athlete' : v === 'relays' ? 'Relays' : '';
+  if(v === 'home') drawHome(); else if(v === 'relays') drawHome(true);
   else if(v === 'event') drawEvent();
   else if(v === 'athlete') drawAthlete();
   else if(v === 'find') drawFind();
@@ -287,21 +310,31 @@ function render(){
 
 /* ---------- records board ---------- */
 const catOf = e => D.E[e][1];
-function drawHome(){
-  const evs = eventsFor(st.s, st.g), cats = [];
+function drawHome(relayView){
+  const evs = eventsFor(st.s, st.g).filter(e => isRelay(e) === !!relayView), cats = [];
   for(const e of evs) if(!cats.includes(catOf(e))) cats.push(catOf(e));
-  const plate = e => {
+  /* one leaderboard card per event: the top 5, leader in gold; tap the heading for the full list, a name for the athlete */
+  const card = e => {
+    let rows;
     if(isRelay(e)){
-      const r = relayRanked(e, st.s, st.g)[0];
-      const who = r[8].length ? r[8].map(a => esc(legName(a))).join(', ') : esc(r[7] || 'Runners not recorded');
-      return `<div class="plate"><button class="pe" data-e="${e}"><span class="ev">${esc(D.E[e][0])}</span><span class="mk">${esc(r[4])}</span></button><div class="pn static">${r[8].length ? `<div class="runners">${r[8].map(a => nameBtn(a)).join('')}</div>` : `<b>${who}</b>`}<span>${r[5] || ''}${D.M[r[6]] ? ' · ' + esc(D.M[r[6]]) : ''}</span>${srcNote(r)}</div></div>`;
+      rows = withRanks(relayRanked(e, st.s, st.g).slice(0, 5), r => r[3]).map(([k, r], i) => `<li class="${i ? '' : 'first'}"><span class="k">${k}</span><button class="t5w" data-e="${e}"><b>${r[5] || '—'}</b><span>${r[8].length ? r[8].map(a => esc(legName(a))).join(', ') : esc(r[7] || 'Runners not recorded')}</span></button><span class="m">${esc(r[4])}</span></li>`);
+    } else {
+      rows = withRanks(ranked(e, st.s, st.g).slice(0, 5), r => r[4]).map(([k, r], i) => { const a = D.A[r[0]]; return `<li class="${i ? '' : 'first'}"><span class="k">${k}</span><button class="t5w" data-a="${r[0]}"><b>${esc(a[0])}</b><span>${a[1] ? "'" + String(a[1]).slice(2) + ' · ' : ''}${String(r[6] || '').slice(0, 4)}</span></button><span class="m">${esc(r[5])}${r[8] && !r[9] ? '*' : ''}</span></li>`; });
     }
-    const r = ranked(e, st.s, st.g)[0], a = D.A[r[0]];
-    return `<div class="plate"><button class="pe" data-e="${e}"><span class="ev">${esc(D.E[e][0])}</span><span class="mk">${esc(r[5])}${r[8] && !r[9] ? '*' : ''}</span>${r[9] ? `<span class="from">from ${esc(r[9])}</span>` : ''}${markTag(shRow(r[0], e, st.s, r[5], r[9]))}</button><button class="pn" data-a="${r[0]}"><b>${esc(a[0])}</b><span>${r[6] || 'Year not recorded'}${a[1] ? ' · Class of ' + a[1] : ''}</span></button></div>`;
+    return `<section class="t5"><button class="t5h" data-e="${e}"><span>${esc(D.E[e][0])}</span><em>Full list ›</em></button><ol>${rows.join('')}</ol></section>`;
   };
-  $('view').innerHTML = `<div class="vh"><h1>${gname(st.g)} ${SEA[st.s].toLowerCase()} <em>school records</em></h1><p>Tap a record for its all-time list and history. Tap a name for that athlete's summary.</p></div>
-    ${cats.map(c => `<div class="cat">${esc(c)}</div><div class="plates">${evs.filter(e => catOf(e) === c).map(plate).join('')}</div>`).join('')}
-    <div class="foot">${D.meta.performances.toLocaleString()} performances and ${D.meta.relays.toLocaleString()} relays, ${D.meta.first.slice(0,4)}–${D.meta.last.slice(0,4)}. 1500m and 1600m races count toward the mile (×1.0729 and ×1.0058), and 3000m and 3200m races toward 2 miles. Hand times (h) rank as electronic: +0.24s up to 300m, +0.14s from 400m. * = stored only as a converted mark. ★ NAT'L CHAMP = national champion and ALL-AMERICAN = top-6 finish in the Championship section at New Balance or Nike Nationals. STATE RECORD = current Delaware state record (DIAA list); DE #1 = fastest in Delaware history per published sources. <a href="https://claude.ai/artifact/AFc4cgJPWFPd8P6uYM2d2a">State titles dashboard →</a></div>`;
+  const seg = (id, v, label, on) => `<button data-seg="${id}" data-v="${v}" aria-pressed="${on}">${label}</button>`;
+  $('view').innerHTML = `<div class="home"><div class="homemain">
+      <div class="vh"><h1>${gname(st.g)} ${SEA[st.s].toLowerCase()} <em>${relayView ? 'relays' : 'top 5'}</em></h1><p>${relayView ? 'The five fastest relays in each event, best time each year. Tap a relay for the full list, runners and record history.' : "Tap an event for its full all-time list and record history. Tap a name for that athlete's summary."}</p></div>
+      ${cats.map((c, i) => `${relayView ? '' : `<div class="cat" id="cat${i}">${esc(c)}</div>`}<div class="t5s">${evs.filter(e => catOf(e) === c).map(card).join('')}</div>`).join('')}
+      <div class="foot">${D.meta.performances.toLocaleString()} performances and ${D.meta.relays.toLocaleString()} relays, ${D.meta.first.slice(0,4)}–${D.meta.last.slice(0,4)}. 1500m and 1600m races count toward the mile (×1.0729 and ×1.0058), and 3000m and 3200m races toward 2 miles. Hand times (h) rank as electronic: +0.24s up to 300m, +0.14s from 400m. * = stored only as a converted mark. ★ NAT'L CHAMP = national champion and ALL-AMERICAN = top-6 finish in the Championship section at New Balance or Nike Nationals. STATE RECORD = current Delaware state record (DIAA list); DE #1 = fastest in Delaware history per published sources. <a href="https://claude.ai/artifact/AFc4cgJPWFPd8P6uYM2d2a">State titles dashboard →</a></div>
+    </div>
+    <aside class="rail" aria-label="Views">
+      <h2>Team</h2><div class="pair">${seg('gSeg', 0, 'Girls', st.g === 0)}${seg('gSeg', 1, 'Boys', st.g === 1)}</div>
+      <h2>Season</h2><div class="pair">${seg('sSeg', 1, 'Outdoor', st.s === 1)}${seg('sSeg', 0, 'Indoor', st.s === 0)}</div>
+      <h2>Views</h2><button data-view="home" aria-pressed="${!relayView}">Individual events</button><button data-view="relays" aria-pressed="${!!relayView}">Relays</button><button data-find="1">Find an athlete</button>
+      ${relayView ? '' : `<h2>Jump to</h2>${cats.map((c, i) => `<button data-jump="cat${i}">${esc(c)}</button>`).join('')}`}
+    </aside></div>`;
 }
 
 /* ---------- event ---------- */
@@ -446,6 +479,10 @@ function drawFind(){
 /* ---------- events ---------- */
 document.addEventListener('click', ev => {
   const t = ev.target.closest('button, tr.tap'); if(!t || t.closest('header')) return;
+  if(t.dataset.seg){ $(t.dataset.seg).querySelector(`[data-v="${t.dataset.v}"]`).click(); return; }
+  if(t.dataset.jump){ const el = $(t.dataset.jump); if(el) el.scrollIntoView({behavior:'smooth', block:'start'}); return; }
+  if(t.dataset.find){ go({v:'find'}); return; }
+  if(t.dataset.view){ if(t.dataset.view === 'home') home(); else if(cur.v !== 'relays') go({v:'relays'}); return; }
   if(t.dataset.a !== undefined){ const a = +t.dataset.a; if(D.A[a][2] !== st.g) setSeg('gSeg', D.A[a][2]); go({v:'athlete', a}); return; }
   if(t.matches('tr.tap')){ setSeg('sSeg', +t.dataset.s); go({v:'event', e:+t.dataset.e}); return; }
   if(t.dataset.e !== undefined){

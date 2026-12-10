@@ -90,8 +90,9 @@ def with_rank(df, measure):
 
 
 def mark_label(row):
-    star = "*" if row["converted"] and not row["converted_from"] else ""
-    src = f" (from {row['converted_from']})" if row["converted_from"] else ""
+    has_src = isinstance(row["converted_from"], str) and row["converted_from"].strip() != ""
+    star = "*" if row["converted"] and not has_src else ""
+    src = f" (from {row['converted_from']})" if has_src else ""
     return f"{row['mark_display']}{star}{src}"
 
 
@@ -103,13 +104,9 @@ bests, prog_all, relays, legs, titles, people, honors, state_hon, meta = load()
 bests = bests[~bests["event"].isin(MERGED)]
 
 # ---------------------------------------------------------------- filters
-with st.sidebar:
-    st.header("All-time lists")
-    gender = st.radio("Team", ["Girls", "Boys"], horizontal=True)
-    season = st.radio("Season", ["Outdoor", "Indoor"], horizontal=True)
-    st.caption("The mile and 2 mile lists convert every 1500m/1600m to a full mile and every 3000m/3200m to two miles "
-               "(×1.0058 from 1600m/3200m, ×1.0729 from 1500m/3000m). Hand times rank as electronic: +0.24s up to "
-               "300m, +0.14s from 400m.")
+g1, g2 = st.columns(2)
+gender = g1.segmented_control("Team", ["Girls", "Boys"], default="Girls") or "Girls"
+season = g2.segmented_control("Season", ["Outdoor", "Indoor"], default="Outdoor") or "Outdoor"
 
 pool = bests[(bests["gender"] == gender) & (bests["season"] == season)]
 rel_pool = relays[(relays["gender"] == gender) & (relays["season"] == season)]
@@ -118,7 +115,9 @@ events = [e for e in EVENT_ORDER if e in events_here]
 
 st.title(f"{gender} {season.lower()} all-time lists")
 st.caption(f"{meta['performances']:,} performances by {meta['athletes']:,} athletes at {meta['meets']:,} meets, "
-           f"{str(meta['first'])[:4]}–{str(meta['last'])[:4]}, plus {meta['relays']:,} relays.")
+           f"{str(meta['first'])[:4]}–{str(meta['last'])[:4]}, plus {meta['relays']:,} relays. "
+           "The mile and 2 mile lists convert every 1500m/1600m to a full mile and every 3000m/3200m to two miles. "
+           "Hand times rank as electronic: +0.24s up to 300m, +0.14s from 400m.")
 
 if not events:
     st.info("No marks for this selection.")
@@ -147,7 +146,7 @@ for ev in events:
     records.append({"Event": ev, "Record": mark_label(top), "Held by": top["athlete"],
                     "Year": top["year"], "Meet": top["meet"]})
 st.subheader("School records")
-st.dataframe(pd.DataFrame(records), hide_index=True, use_container_width=True,
+st.dataframe(pd.DataFrame(records), hide_index=True, width='stretch',
              column_config={"Year": st.column_config.NumberColumn(format="%d")})
 
 # ---------------------------------------------------------------- one event
@@ -164,7 +163,7 @@ with tab_list:
         r = r.assign(**{"#": r["rank_mark"].rank(method="min").astype(int)})
         st.dataframe(r[["#", "mark_display", "runners", "year", "meet"]].rename(columns={
             "mark_display": "Mark", "runners": "Runners", "year": "Year", "meet": "Meet"}),
-            hide_index=True, use_container_width=True, column_config={"Year": st.column_config.NumberColumn(format="%d")})
+            hide_index=True, width='stretch', column_config={"Year": st.column_config.NumberColumn(format="%d")})
     else:
         c1, c2, c3 = st.columns(3)
         which = c1.selectbox("List", list(GRADES))
@@ -188,7 +187,7 @@ with tab_list:
             out = x.assign(Mark=x.apply(mark_label, axis=1), Grade=x["grade"].map(GRADE_SHORT))
             st.dataframe(out[["#", "athlete", "grad_year", "Mark", "Grade", "year", "meet"]].rename(columns={
                 "athlete": "Athlete", "grad_year": "Class", "year": "Year", "meet": "Meet"}),
-                hide_index=True, use_container_width=True,
+                hide_index=True, width='stretch',
                 column_config={"Class": st.column_config.NumberColumn(format="%d"),
                                "Year": st.column_config.NumberColumn(format="%d")})
             if total > len(x):
@@ -245,11 +244,11 @@ with tab_prog:
                      tooltip=[alt.Tooltip("mark_display:N", title="Mark"), alt.Tooltip("athlete:N", title="Athlete"),
                               alt.Tooltip("converted_from:N", title="Converted from"),
                               alt.Tooltip("meet_date:T", title="Date"), alt.Tooltip("meet:N", title="Meet")]))
-        st.altair_chart(chart.properties(height=340), use_container_width=True)
+        st.altair_chart(chart.properties(height=340), width='stretch')
         table = prog.iloc[::-1].assign(Date=prog.iloc[::-1]["meet_date"].dt.strftime("%Y-%m-%d"),
-                                       Mark=prog.iloc[::-1].apply(lambda r: r["mark_display"] + (f" (from {r['converted_from']})" if r.get("converted_from") else ""), axis=1))
+                                       Mark=prog.iloc[::-1].apply(lambda r: r["mark_display"] + (f" (from {r['converted_from']})" if isinstance(r.get("converted_from"), str) and r.get("converted_from").strip() else ""), axis=1))
         st.dataframe(table[["Mark", "athlete", "Date", "meet"]].rename(columns={"athlete": "Athlete", "meet": "Meet"}),
-                     hide_index=True, use_container_width=True)
+                     hide_index=True, width='stretch')
 
 with tab_athlete:
     active = set(bests["athlete_id"]) | set(titles["athlete_id"]) | set(legs["athlete_id"])
@@ -301,30 +300,30 @@ with tab_athlete:
         st.dataframe(my_hon.assign(Honor=my_hon["honor"].map({"National champion": "★ National champion", "All-American": "All-American"}))[
             ["Honor", "place", "year", "meet", "event", "mark_display", "division"]].rename(columns={
             "place": "Place", "year": "Year", "meet": "Meet", "event": "Event", "mark_display": "Mark", "division": "Division"}),
-            hide_index=True, use_container_width=True, column_config={"Year": st.column_config.NumberColumn(format="%d")})
+            hide_index=True, width='stretch', column_config={"Year": st.column_config.NumberColumn(format="%d")})
     my_sh = state_hon[state_hon["athlete_id"] == who].sort_values("year")
     if not my_sh.empty:
         st.markdown("**Delaware records** (state record from the DIAA lists; Delaware all-time #1 per published sources)")
         st.dataframe(my_sh[["honor", "season", "event", "mark", "year", "as_of"]].rename(columns={
             "honor": "Honor", "season": "Season", "event": "Event", "mark": "Mark", "year": "Year", "as_of": "Note"}),
-            hide_index=True, use_container_width=True, column_config={"Year": st.column_config.NumberColumn(format="%d")})
+            hide_index=True, width='stretch', column_config={"Year": st.column_config.NumberColumn(format="%d")})
     if not my_titles.empty:
         st.markdown("**State titles**")
         st.dataframe(my_titles[["year", "season", "event", "kind"]].rename(columns={
             "year": "Year", "season": "Season", "event": "Event", "kind": "Type"}),
-            hide_index=True, use_container_width=True, column_config={"Year": st.column_config.NumberColumn(format="%d")})
+            hide_index=True, width='stretch', column_config={"Year": st.column_config.NumberColumn(format="%d")})
     if not pbs.empty:
         st.markdown("**Personal bests and best by grade**")
         pbs["order"] = pbs["Event"].map({e: i for i, e in enumerate(EVENT_ORDER)})
         st.dataframe(pbs.sort_values(["order", "Season"]).drop(columns=["order", "rank"]), hide_index=True,
-                     use_container_width=True, column_config={"Year": st.column_config.NumberColumn(format="%d")})
+                     width='stretch', column_config={"Year": st.column_config.NumberColumn(format="%d")})
     if not my_relays.empty:
         st.markdown("**Relays (best per event and season)**")
         rb = my_relays.sort_values("rank_mark").drop_duplicates(["event", "season"])
         rb = rb.assign(order=rb["event"].map({e: i for i, e in enumerate(EVENT_ORDER)})).sort_values(["order", "season"])
         st.dataframe(rb[["event", "season", "mark_display", "runners", "year", "meet"]].rename(columns={
             "event": "Relay", "season": "Season", "mark_display": "Mark", "runners": "Team", "year": "Year", "meet": "Meet"}),
-            hide_index=True, use_container_width=True, column_config={"Year": st.column_config.NumberColumn(format="%d")})
+            hide_index=True, width='stretch', column_config={"Year": st.column_config.NumberColumn(format="%d")})
     if pbs.empty and my_titles.empty and my_relays.empty:
         st.info("No marks recorded.")
 

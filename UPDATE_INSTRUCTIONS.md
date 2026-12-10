@@ -6,7 +6,7 @@ This folder rebuilds the Tatnall track & field records database (state titles + 
 |---|---|
 | `lb/index.html`, `lb/leaderboards.json`, `lb/logo.png` | Leaderboard kiosk artifact, slug `6a99c034-6890-4481-ba1a-f67420bf2c56` (owner-only) |
 | `site/index.html`, `site/titles.sql.txt`, `site/logo.png` | State champions page artifact, slug `4aec44c6-2460-433a-98b6-807e46859cb3` (**public**) |
-| `streamlit_app/` (with the rebuilt `.db`) | Streamlit app, if deployed from this repo (`streamlit_app/app.py`) — it redeploys on push |
+| `streamlit_app/` (with the rebuilt `.db` and `board.html`, the kiosk embedded as the Record board page) | Streamlit app, if deployed from this repo (`streamlit_app/app.py`) — it redeploys on push |
 | `out/`, `csv/` | Database, SQL dump, CSVs — committed to the repo |
 
 New results come from MileSplit and are kept in `data/milesplit_results.json`. Never edit or remove earlier entries there;
@@ -46,7 +46,7 @@ only append. `scripts/milesplit_import.py` merges them at build time and skips a
    bash build.sh                       # rebuilds everything; prints counts and the MileSplit lines of the build report
    python3 scripts/kiosk_test.py       # needs playwright; must print errors [] and phone scrollW 400
    python3 scripts/click_test2.py
-   python3 stubtest/run_stub2.py && python3 stubtest/run_stub2.py leaderboards   # every case "ran to end"
+   python3 scripts/streamlit_test.py   # needs streamlit; every line must say OK
    ```
    If a test fails, fix only what the new data broke; if unsure, don't publish — report the failure instead.
    Check `tfx/build_report.txt`: "MileSplit results skipped (ambiguous athlete)" lines need a look — note them in the report.

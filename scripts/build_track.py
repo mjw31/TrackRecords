@@ -573,6 +573,7 @@ for wd, kw, wg, wev, wmark, wnames, url in WEB_LINEUPS:
                   or (not r[4] and wmark and abs(r[6] - wmark) < 0.05))]
     if not cands: report['published line-ups with no matching relay'] += 1; continue
     r = min(cands, key=lambda r: abs(r[6] - wmark) if wmark else 0)
+    if wmark and abs(r[6] - wmark) > 1.0: report['published line-ups with no matching relay'] += 1; continue
     fake = {'legs': wnames, 'date': _dt.date.fromisoformat(wd), 'event': wev, 'meet': r[8], 'indoor': r[5] == season_id['Indoor']}
     if r[4] is None: fake['date'] = None
     ids = link_legs(fake, wg, True) if r[4] else [next((a for a, f, l, gy, gg in people if gg == wg and ((f or '') + ' ' + l).lower() == n.lower()), None) for n in wnames]

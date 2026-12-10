@@ -12,6 +12,7 @@ python3 scripts/export_page_data.py
 python3 scripts/export_csv2.py
 cp "out/$DB.sql" site/titles.sql.txt
 cp "out/$DB.db" streamlit_app/
+python3 scripts/export_board.py
 rm -f "out/Tatnall Streamlit Dashboard.zip"
 (cd streamlit_app && zip -qr "../out/Tatnall Streamlit Dashboard.zip" . -x '__pycache__/*')
 python3 - <<'PY'

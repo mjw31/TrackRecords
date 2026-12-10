@@ -20,7 +20,7 @@ async def main():
         await pg.screenshot(path='./k_home.png')
         small = await pg.evaluate("""[...document.querySelectorAll('button')].filter(b=>b.offsetParent&&b.getBoundingClientRect().height<44).map(b=>b.textContent.trim()+':'+Math.round(b.getBoundingClientRect().height)).slice(0,10)""")
         print('small targets:', small)
-        await pg.click('.pe >> nth=0'); await pg.wait_for_timeout(200)
+        await pg.click('.t5h >> nth=0'); await pg.wait_for_timeout(200)
         print('event:', (await pg.inner_text('#listCard'))[:300].replace('\n',' | '))
         print('pick:', await pg.inner_text('#pick'))
         bx = await pg.locator('#chart').bounding_box(); await pg.mouse.click(bx['x']+70, bx['y']+bx['height']-40); print('pick0:', await pg.inner_text('#pick'))
