@@ -20,6 +20,11 @@ only append. `scripts/milesplit_import.py` merges them at build time and skips a
    Collect every meet dated in the current school year (Aug 1 onward) whose ID is not already a key in
    `data/milesplit_results.json` → `meets`. Also include any meet in `meets` whose `checked` date is within 10 days of the
    meet date (results are often posted late) — re-check those.
+   **Start with Tatnall's own team page:** WebFetch `https://de.milesplit.com/teams/5942-tatnall/results`. Its meet list is
+   drawn by a script and usually comes back as "Loading Schedule..." (MileSplit's data API is closed to automated readers —
+   do not try to get around that). If the list does come back, use it as the list of meets to check. Either way the page
+   shows recent articles such as "Entries Breakdown: <meet name>" — every meet named there is one Tatnall entered, so find
+   it on the state lists below and check it.
    **Out-of-state meets are not on the Delaware list** (a Dec 2026 Armory meet was missed this way). Every run, also
    WebFetch `https://<st>.milesplit.com/results?year=<YYYY>&month=<M>` for `ny`, `pa`, `nj` and `md` (current month, and
    the previous month during the first 10 days). On those lists, try `/teams/5942` for any meet not yet in `meets` that is
