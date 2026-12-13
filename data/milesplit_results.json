@@ -265,6 +265,13 @@
    "season": "xc",
    "url": "",
    "checked": "2026-12-13"
+  },
+  "791063": {
+   "name": "JAMBAR Coaches Hall of Fame Invitational",
+   "date": "2026-12-12",
+   "season": "indoor",
+   "url": "https://ny.milesplit.com/meets/791063-jambar-coaches-hall-of-fame-invitational-2027",
+   "checked": "2026-12-13"
   }
  },
  "results": [
@@ -520,6 +527,36 @@
    "event": "Shot Put",
    "mark": "32-0",
    "place": "18th",
+   "round": "Finals",
+   "division": ""
+  },
+  {
+   "meet_id": "791063",
+   "date": "2026-12-12",
+   "meet": "JAMBAR Coaches Hall of Fame Invitational",
+   "season": "indoor",
+   "gender": "Boys",
+   "first": "Kyle",
+   "last": "Brannon",
+   "grade": 10,
+   "event": "2 Mile Run",
+   "mark": "9:35.01",
+   "place": "2nd",
+   "round": "Finals",
+   "division": ""
+  },
+  {
+   "meet_id": "791063",
+   "date": "2026-12-12",
+   "meet": "JAMBAR Coaches Hall of Fame Invitational",
+   "season": "indoor",
+   "gender": "Boys",
+   "first": "Michael",
+   "last": "Simmons",
+   "grade": 10,
+   "event": "2 Mile Run",
+   "mark": "9:53.29",
+   "place": "9th",
    "round": "Finals",
    "division": ""
   }

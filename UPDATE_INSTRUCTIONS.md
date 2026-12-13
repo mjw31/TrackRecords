@@ -20,6 +20,13 @@ only append. `scripts/milesplit_import.py` merges them at build time and skips a
    Collect every meet dated in the current school year (Aug 1 onward) whose ID is not already a key in
    `data/milesplit_results.json` → `meets`. Also include any meet in `meets` whose `checked` date is within 10 days of the
    meet date (results are often posted late) — re-check those.
+   **Out-of-state meets are not on the Delaware list** (a Dec 2026 Armory meet was missed this way). Every run, also
+   WebFetch `https://<st>.milesplit.com/results?year=<YYYY>&month=<M>` for `ny`, `pa`, `nj` and `md` (current month, and
+   the previous month during the first 10 days). On those lists, try `/teams/5942` for any meet not yet in `meets` that is
+   at The Armory (New York), is a national meet, or whose name resembles a meet Tatnall has attended before — run
+   `sqlite3 "out/Tatnall State Titles.db" "SELECT DISTINCT name FROM meets WHERE meet_date >= '2022-01-01'"` to see those
+   names (e.g. Coaches Hall of Fame, Hispanic Games, Ursinus, Henderson, Unionville, Penn Relays, Ocean Breeze).
+   A team page that says "No performances found" just means Tatnall was not there: record the meet as checked.
    Tatnall also races outside Delaware (Penn Relays, nationals as **"Adrenaline TC"**, PA/MD invitationals): if a
    search for "Tatnall milesplit" or "Adrenaline TC milesplit" shows a recent meet on another state's MileSplit, include it.
 

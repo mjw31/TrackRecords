@@ -944,76 +944,77 @@ meet_id,name,meet_date,season_id
 943,Nike Outdoor Nationals,2026-06-21,3
 944,AAU Regional Qualifier,2026-06-28,3
 945,Tower Hill School Indoor Invitational #1,2026-12-11,2
-946,,,3
-947,Wilmington Christian,,3
-948,Friends,,3
-949,Hodgson/Middletown,,3
-950,Mt. St. Joseph Invite,,3
-951,Capitol Beltway Classic,,3
-952,Timed Trials,,3
-953,Timed Trial,,3
-954,Archmere,,3
-955,Westtown,,3
-956,Padua,,3
-957,westtown,,3
-958,,1965-01-01,3
-959,,1982-01-01,3
-960,,1992-05-16,3
-961,DISC Relays,1998-01-01,3
-962,Diamond State Relays,2003-04-05,3
-963,,2003-05-16,3
-964,STATE CHAMPIONSHIPS,2003-05-17,3
-965,Nike Indoor Nationals,2004-03-15,2
-966,Christiana Relays,2004-03-27,3
-967,Diamond State Relays,2004-04-03,3
-968,Adidas Outdoor Nationals,2004-06-19,3
-969,Diamond State Relays,2005-04-04,3
-970,Penn Relays,2005-04-28,3
-971,Diamond State Relays,2006-04-01,3
-972,Penn Relays,2006-04-27,3
-973,Penn Relays,2006-04-28,3
-974,Nike Indoor National Championship,2007-03-10,2
-975,Penn Relays,2007-04-26,3
-976,Penn Relays,2007-04-27,3
-977,Diamond State Relays,2008-04-05,3
-978,Penn Relays,2008-04-25,3
-979,Penn Relays,2008-04-26,3
-980,Penn Relays,2009-04-23,3
-981,Nike Outdoor National Championship,2009-06-19,3
-982,AI Relays,2010-03-26,3
-983,Penn Relays,2010-04-23,3
-984,Penn Relays,2010-04-24,3
-985,New Balance Indoor Nationals - NYC Armory,2011-03-13,2
-986,Penn Relays,2011-04-28,3
-987,New Balance Indoor Championship,2014-03-15,2
-988,DIAA State Championship,2014-05-17,3
-989,Penn Relays,2015-04-23,3
-990,Penn Relays,2016-04-28,3
-991,Penn Relays,2016-04-29,3
-992,Penn Relays,2017-04-27,3
-993,Penn Relays,2017-04-28,3
-994,Penn Relays,2019-04-27,3
-995,Millrose Games Indoors,2024-02-11,2
-996,New Balance Indoor Nationals,2024-03-08,2
-997,Nike Indoor Nationals,2024-03-09,2
-998,Penn Relays,2025-04-25,3
-999,Penn Relays,2025-04-26,3
-1000,Penn Relays,2026-04-23,3
-1001,Penn Relays,2026-04-25,3
-1002,DISC RELAYS,,3
-1003,Indoor,,2
-1004,Bears High School Indoor Invitational,,2
-1005,Officials Hall of Fame Indoor Invitational,,2
-1006,DIAA State Indoor Championship - OTT Center,,2
-1007,University of Delaware Invitational,,3
-1008,"""Fords Classic, Haverford, PA""",,3
-1009,Twilight Invitational,,3
-1010,Bob Friday Warrior Invitational,,3
-1011,Tower Hill Indoor Invitational 1,,2
-1012,Ursinus Bear Indoor Invitational,,2
-1013,DISC Tower Hill Indoor Championship,,2
-1014,DIAA Indoor State Championship,,2
-1015,Salesianum/St.Mark's,,3
-1016,Twilight Relays,,3
-1017,New Castle County Championship,,3
-1018,Meet of Champions,,3
+946,JAMBAR Coaches Hall of Fame Invitational,2026-12-12,2
+947,,,3
+948,Wilmington Christian,,3
+949,Friends,,3
+950,Hodgson/Middletown,,3
+951,Mt. St. Joseph Invite,,3
+952,Capitol Beltway Classic,,3
+953,Timed Trials,,3
+954,Timed Trial,,3
+955,Archmere,,3
+956,Westtown,,3
+957,Padua,,3
+958,westtown,,3
+959,,1965-01-01,3
+960,,1982-01-01,3
+961,,1992-05-16,3
+962,DISC Relays,1998-01-01,3
+963,Diamond State Relays,2003-04-05,3
+964,,2003-05-16,3
+965,STATE CHAMPIONSHIPS,2003-05-17,3
+966,Nike Indoor Nationals,2004-03-15,2
+967,Christiana Relays,2004-03-27,3
+968,Diamond State Relays,2004-04-03,3
+969,Adidas Outdoor Nationals,2004-06-19,3
+970,Diamond State Relays,2005-04-04,3
+971,Penn Relays,2005-04-28,3
+972,Diamond State Relays,2006-04-01,3
+973,Penn Relays,2006-04-27,3
+974,Penn Relays,2006-04-28,3
+975,Nike Indoor National Championship,2007-03-10,2
+976,Penn Relays,2007-04-26,3
+977,Penn Relays,2007-04-27,3
+978,Diamond State Relays,2008-04-05,3
+979,Penn Relays,2008-04-25,3
+980,Penn Relays,2008-04-26,3
+981,Penn Relays,2009-04-23,3
+982,Nike Outdoor National Championship,2009-06-19,3
+983,AI Relays,2010-03-26,3
+984,Penn Relays,2010-04-23,3
+985,Penn Relays,2010-04-24,3
+986,New Balance Indoor Nationals - NYC Armory,2011-03-13,2
+987,Penn Relays,2011-04-28,3
+988,New Balance Indoor Championship,2014-03-15,2
+989,DIAA State Championship,2014-05-17,3
+990,Penn Relays,2015-04-23,3
+991,Penn Relays,2016-04-28,3
+992,Penn Relays,2016-04-29,3
+993,Penn Relays,2017-04-27,3
+994,Penn Relays,2017-04-28,3
+995,Penn Relays,2019-04-27,3
+996,Millrose Games Indoors,2024-02-11,2
+997,New Balance Indoor Nationals,2024-03-08,2
+998,Nike Indoor Nationals,2024-03-09,2
+999,Penn Relays,2025-04-25,3
+1000,Penn Relays,2025-04-26,3
+1001,Penn Relays,2026-04-23,3
+1002,Penn Relays,2026-04-25,3
+1003,DISC RELAYS,,3
+1004,Indoor,,2
+1005,Bears High School Indoor Invitational,,2
+1006,Officials Hall of Fame Indoor Invitational,,2
+1007,DIAA State Indoor Championship - OTT Center,,2
+1008,University of Delaware Invitational,,3
+1009,"""Fords Classic, Haverford, PA""",,3
+1010,Twilight Invitational,,3
+1011,Bob Friday Warrior Invitational,,3
+1012,Tower Hill Indoor Invitational 1,,2
+1013,Ursinus Bear Indoor Invitational,,2
+1014,DISC Tower Hill Indoor Championship,,2
+1015,DIAA Indoor State Championship,,2
+1016,Salesianum/St.Mark's,,3
+1017,Twilight Relays,,3
+1018,New Castle County Championship,,3
+1019,Meet of Champions,,3
