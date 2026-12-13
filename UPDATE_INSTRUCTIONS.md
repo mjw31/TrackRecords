@@ -1,4 +1,4 @@
-# Weekly update: Tatnall records from MileSplit
+# Daily update: Tatnall records from MileSplit
 
 This folder rebuilds the Tatnall track & field records database (state titles + every track result) and its outputs:
 

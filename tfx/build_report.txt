@@ -1,9 +1,12 @@
     45  Penn Relays meet names standardised
     21  national-meet results added from published results
      5  national-meet relays added from published results
+     3  MileSplit athletes new to the database
+    17  MileSplit results added
+     1  MileSplit relays added
     20  events added
     28  event/season pairs added
-   841  new athletes added
+   844  new athletes added
     62  track athletes linked to existing records
     89  relay title legs given a full name (surname only on the sheet)
      0  relay title legs still surname only
@@ -17,11 +20,11 @@
      4  national champions
      3  Penn Relays champions
      6  All-American finishes
-   318  relays still without runners
+   319  relays still without runners
     12  relays moved to the other team (runners or time fit the other team)
   8537  relay legs recorded
   8465  relay legs linked to an athlete
-  1017  meets
+  1018  meets
 Ariana Hernandez (results) = Arianna Hernandez (titles)
 Nick Robinson: titles list class of 2016, results imply 2015
 Nicolas Pizarro (results) = Nic Pizarro (titles)

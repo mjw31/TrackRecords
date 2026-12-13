@@ -1,6 +1,6 @@
 relay_performance_id,event_id,meet_id,gender,mark,hand_timed,comments
-1,19,957,Boys,95.9,1,
-2,36,958,Boys,681.6,1,
+1,19,958,Boys,95.9,1,
+2,36,959,Boys,681.6,1,
 3,18,19,Boys,46.5,1,
 4,20,19,Boys,212.2,1,
 5,21,26,Boys,510.3,1,
@@ -40,7 +40,7 @@ relay_performance_id,event_id,meet_id,gender,mark,hand_timed,comments
 39,39,59,Girls,78.4,1,
 40,21,62,Girls,648.6,1,
 41,19,64,Girls,121.4,1,
-42,19,959,Girls,118.8,1,
+42,19,960,Girls,118.8,1,
 43,19,72,Boys,107.6,1,
 44,19,74,Boys,109.4,1,
 45,21,75,Girls,680.0,0,
@@ -119,7 +119,7 @@ relay_performance_id,event_id,meet_id,gender,mark,hand_timed,comments
 118,18,139,Boys,48.7,1,
 119,18,140,Girls,60.8,1,
 120,18,140,Boys,61.3,1,
-121,20,960,Girls,279.7,1,
+121,20,961,Girls,279.7,1,
 122,40,147,Boys,237.0,1,
 123,40,148,Boys,237.0,1,School Record
 124,20,148,Boys,249.8,1,
@@ -142,10 +142,10 @@ relay_performance_id,event_id,meet_id,gender,mark,hand_timed,comments
 141,20,165,Boys,259.5,1,
 142,20,165,Girls,329.6,1,
 143,41,166,Boys,132.24,0,DQ’d
-144,19,961,Boys,108.1,1,"Great first race!  
+144,19,962,Boys,108.1,1,"Great first race!  
 We’ll get that handoff down!!"
-145,21,961,Boys,539.6,1,Good opener by Giblin/good 2nd race by everyone else.
-146,20,961,Boys,252.1,0,ALL PR’s for these boys!  Good job!!
+145,21,962,Boys,539.6,1,Good opener by Giblin/good 2nd race by everyone else.
+146,20,962,Boys,252.1,0,ALL PR’s for these boys!  Good job!!
 147,20,187,Boys,240.9,1,Close race...good effort
 148,20,187,Boys,270.7,1,Great workout for these four
 149,36,188,Boys,677.5,1,SCHOOL RECORD!!!!  Remarkable effort by all 4 guys.  History in the making.
@@ -171,8 +171,8 @@ We’ll get that handoff down!!"
 169,21,199,Boys,556.97,0,Well done boys!
 170,18,202,Boys,70.5,1,
 171,19,202,Boys,141.2,1,
-172,19,962,Girls,118.8,1,
-173,21,963,Boys,503.0,0,STATE CHAMPS!! SCHOOL RECORD!!  Won by 16 seconds!
+172,19,963,Girls,118.8,1,
+173,21,964,Boys,503.0,0,STATE CHAMPS!! SCHOOL RECORD!!  Won by 16 seconds!
 174,19,209,Girls,131.61,0,SCHOOL RECORD! Good job by our four girls!
 175,21,210,Girls,630.72,0,SCHOOL RECORD!!  Way to go girls!
 176,21,210,Boys,497.5,1,Good opener/workout for the boys.
@@ -197,32 +197,32 @@ We’ll get that handoff down!!"
 195,19,216,Boys,107.41,0,Best time all year!  Way to go boys!  Split PR’s for everyone!
 196,20,216,Girls,271.43,0,SCHOOL RECORD!  Great second races by everyone!  Great anchor by Lisa.
 197,20,216,Boys,227.8,1,Best time all year!  Everyone on their second race!
-198,21,964,Boys,492.83,0,The boys won their heat at Nationals!  5th fastest 4x800 in Delaware Indoor history!  School record!!
-199,21,965,Boys,478.65,0,MEET RECORD; SCHOOL RECORD; SEMF!  Fastest time EVER by a DE high school in March.  15th overall ever!
-200,29,965,Boys,1238.67,0,"Well done boys!  7th overall!  Giblin, Jennison- PR.  Sklodowski first race for Tatnall!"
-201,36,965,Boys,650.67,0,Meet Record!  School Record!
-202,20,965,Boys,232.2,1,"Good workout for the boys!  Vinton,Giblin,Greatest - PR"
-203,40,965,Boys,252.8,1,Varacchi first ever race!  Great Quad effort!  Thanks Nick!
-204,21,965,Girls,619.8,0,School Record!  More there!
-205,36,965,Girls,819.0,0,School Record!
-206,40,965,Girls,307.7,1,First ever race for Taleah and Vanessa!  PR for Taylor!  Second race for Meg!
-207,36,966,Boys,634.84,0,SCHOOL RECORD by 15 seconds! Possible Penn qualifier.
-208,36,966,Boys,687.06,0,Won section 2!  Great time! All 4 boys PR’d in this one!
-209,20,966,Girls,263.85,0,SCHOOL RECORD!  Good effort at the end of the meet!  We can go faster.
-210,20,966,Girls,287.03,0,Great run for end of long day!  Michelle waited all day for this one!
-211,19,966,Girls,123.59,0,Only 1 tenth of a second off school record!
-212,19,966,Boys,106.9,1,Officially DQ’d for going out of zone but a good run by these four!  We’ll get those hand offs down!
-213,21,966,Girls,614.36,0,SCHOOL RECORD! 5th overall.
-214,21,966,Boys,562.99,0,
-215,21,966,Boys,496.37,0,Tremendous come from behind Victory in the Championship section!
-216,20,966,Boys,234.04,0,Good workout at end of day.
-217,20,966,Boys,247.17,0,Some great times for these guys!  All PR’s for this season!
-218,18,966,Boys,55.31,0,Pretty good passes by this bunch.
-219,18,966,Boys,52.6,1,Check this time out.  Well done.
-220,18,966,Girls,58.22,0,"Fastest Tatnall girls 4x100 relay in 10 years!
+198,21,965,Boys,492.83,0,The boys won their heat at Nationals!  5th fastest 4x800 in Delaware Indoor history!  School record!!
+199,21,966,Boys,478.65,0,MEET RECORD; SCHOOL RECORD; SEMF!  Fastest time EVER by a DE high school in March.  15th overall ever!
+200,29,966,Boys,1238.67,0,"Well done boys!  7th overall!  Giblin, Jennison- PR.  Sklodowski first race for Tatnall!"
+201,36,966,Boys,650.67,0,Meet Record!  School Record!
+202,20,966,Boys,232.2,1,"Good workout for the boys!  Vinton,Giblin,Greatest - PR"
+203,40,966,Boys,252.8,1,Varacchi first ever race!  Great Quad effort!  Thanks Nick!
+204,21,966,Girls,619.8,0,School Record!  More there!
+205,36,966,Girls,819.0,0,School Record!
+206,40,966,Girls,307.7,1,First ever race for Taleah and Vanessa!  PR for Taylor!  Second race for Meg!
+207,36,967,Boys,634.84,0,SCHOOL RECORD by 15 seconds! Possible Penn qualifier.
+208,36,967,Boys,687.06,0,Won section 2!  Great time! All 4 boys PR’d in this one!
+209,20,967,Girls,263.85,0,SCHOOL RECORD!  Good effort at the end of the meet!  We can go faster.
+210,20,967,Girls,287.03,0,Great run for end of long day!  Michelle waited all day for this one!
+211,19,967,Girls,123.59,0,Only 1 tenth of a second off school record!
+212,19,967,Boys,106.9,1,Officially DQ’d for going out of zone but a good run by these four!  We’ll get those hand offs down!
+213,21,967,Girls,614.36,0,SCHOOL RECORD! 5th overall.
+214,21,967,Boys,562.99,0,
+215,21,967,Boys,496.37,0,Tremendous come from behind Victory in the Championship section!
+216,20,967,Boys,234.04,0,Good workout at end of day.
+217,20,967,Boys,247.17,0,Some great times for these guys!  All PR’s for this season!
+218,18,967,Boys,55.31,0,Pretty good passes by this bunch.
+219,18,967,Boys,52.6,1,Check this time out.  Well done.
+220,18,967,Girls,58.22,0,"Fastest Tatnall girls 4x100 relay in 10 years!
 These girls looked great!"
-221,19,966,Boys,117.81,0,Trouble in the Silver Calf muscle....All is well.  Good anchor by Pamm.  Grewal and Silver first race ever!
-222,19,966,Boys,117.24,0,Good effort by these four.  Mihama and Leck first ever track race for Tatnall!
+221,19,967,Boys,117.81,0,Trouble in the Silver Calf muscle....All is well.  Good anchor by Pamm.  Grewal and Silver first race ever!
+222,19,967,Boys,117.24,0,Good effort by these four.  Mihama and Leck first ever track race for Tatnall!
 223,18,221,Boys,51.0,1,Best time by a Tatnall boys team since 1993!
 224,18,221,Girls,58.0,1,Faster than Diamond State Relays time!!  Also fastest time by a Tatnall girls team since 1993!
 225,18,221,Boys,59.3,1,
@@ -293,8 +293,8 @@ These girls looked great!"
 290,20,236,Girls,262.33,0,4th overall!
 291,21,237,Boys,490.94,0,
 292,21,237,Girls,590.5,0,
-293,30,967,Boys,1106.8,0,
-294,36,967,Boys,671.29,0,
+293,30,968,Boys,1106.8,0,
+294,36,968,Boys,671.29,0,
 295,19,238,Girls,129.74,0,
 296,19,238,Boys,113.98,0,
 297,20,238,Girls,295.17,0,
@@ -341,17 +341,17 @@ These girls looked great!"
 338,19,246,Girls,118.08,0,Second fastest time in indoor or outdoor TATNALL HISTORY!!  Missed school record by 1.3 seconds.  GREAT GREAT RACE!
 339,19,246,Boys,104.2,0,No Tatnall boys 4x2 has ever run faster than these 4.  Great job guys! (1:47 by last years 4).
 340,21,247,Boys,505.28,0,
-341,18,968,Boys,54.2,1,
-342,19,968,Boys,106.9,1,
-343,19,968,Girls,122.4,1,
-344,21,968,Girls,609.5,1,
-345,21,968,Boys,510.5,1,
-346,36,968,Boys,745.6,1,
-347,21,968,Boys,586.4,1,
-348,20,968,Boys,219.6,1,
-349,20,968,Boys,235.8,1,
-350,20,968,Girls,295.3,1,
-351,20,968,Girls,257.3,1,PENDING SCHOOL RECORD....waiting for official results to be posted online!
+341,18,969,Boys,54.2,1,
+342,19,969,Boys,106.9,1,
+343,19,969,Girls,122.4,1,
+344,21,969,Girls,609.5,1,
+345,21,969,Boys,510.5,1,
+346,36,969,Boys,745.6,1,
+347,21,969,Boys,586.4,1,
+348,20,969,Boys,219.6,1,
+349,20,969,Boys,235.8,1,
+350,20,969,Girls,295.3,1,
+351,20,969,Girls,257.3,1,PENDING SCHOOL RECORD....waiting for official results to be posted online!
 352,21,249,Boys,522.2,1,Tough relay decent splits for cruise control
 353,20,249,Boys,241.7,1,"Great job by this 4x4 team!!  PR’s for Malvoochi, Kelly (check out Will running 60 point), Fucci, and Birkmeyer.  First time under 60 for Birkmeyer!"
 354,19,251,Boys,107.4,1,good splits boys
@@ -377,8 +377,8 @@ These girls looked great!"
 374,19,254,Girls,118.08,0,
 375,18,255,Girls,55.8,1,
 376,18,255,Boys,51.4,1,
-377,21,969,Girls,581.95,0,SCHOOL RECORD!!!
-378,20,969,Girls,253.95,0,SCHOOL RECORD!!
+377,21,970,Girls,581.95,0,SCHOOL RECORD!!!
+378,20,970,Girls,253.95,0,SCHOOL RECORD!!
 379,20,256,Girls,263.7,1,
 380,20,256,Boys,219.94,0,
 381,21,256,Boys,563.23,0,good job boys!
@@ -463,15 +463,15 @@ These girls looked great!"
 460,36,280,Girls,738.99,0,
 461,21,280,Girls,585.86,0,
 462,21,280,Boys,497.83,0,
-463,36,970,Girls,743.53,0,DELAWARE STATE RECORD! Previous record set by Concord in 1985 (12:24.30)!! Great job girls!
-464,36,970,Girls,810.07,0,Outstanding race for our girls!  Won heat 2 of DMR!!  5th overall among all heats!  Incredible leg by Bottorff down by 150 meters going into anchor and won!
-465,36,970,Boys,659.91,0,Won Championship section!!!  Great legs by all boys!
-466,21,970,Boys,525.8,0,Good opener for these guys!
-467,21,970,Girls,578.14,0,SCHOOL RECORD!!  Championship section champs!!!
-468,21,970,Girls,657.58,0,VERY competitive!! Great job girls!
-469,19,970,Girls,119.22,0,Good opening time. Our school record is 1:55.16 - We can get there!!
-470,20,970,Boys,225.92,0,way to rally boys!
-471,20,970,Girls,296.38,0,Good job at the end of day in cold and wind!!
+463,36,971,Girls,743.53,0,DELAWARE STATE RECORD! Previous record set by Concord in 1985 (12:24.30)!! Great job girls!
+464,36,971,Girls,810.07,0,Outstanding race for our girls!  Won heat 2 of DMR!!  5th overall among all heats!  Incredible leg by Bottorff down by 150 meters going into anchor and won!
+465,36,971,Boys,659.91,0,Won Championship section!!!  Great legs by all boys!
+466,21,971,Boys,525.8,0,Good opener for these guys!
+467,21,971,Girls,578.14,0,SCHOOL RECORD!!  Championship section champs!!!
+468,21,971,Girls,657.58,0,VERY competitive!! Great job girls!
+469,19,971,Girls,119.22,0,Good opening time. Our school record is 1:55.16 - We can get there!!
+470,20,971,Boys,225.92,0,way to rally boys!
+471,20,971,Girls,296.38,0,Good job at the end of day in cold and wind!!
 472,29,282,Boys,1247.6,1,
 473,29,282,Girls,1445.7,1,
 474,41,282,Boys,143.0,1,
@@ -500,10 +500,10 @@ These girls looked great!"
 497,20,287,Girls,273.9,1,
 498,18,288,Boys,65.1,1,
 499,18,290,Girls,54.8,1,3rd Fastest time in history!!  Fastest time of season!
-500,36,971,Girls,728.44,0,STATE RECORD!  YOU GUYS NOW KNOW THAT YOU ARE AMONG THE BEST.  RUN THAT WAY FROM NOW ON.  (Saratoga Springs = 12:06!!)
-501,20,971,Girls,257.96,0,"WOW!!  Great job girls!  Split PR’s for Carlton, Oldham, and Selsor!"
-502,18,971,Girls,53.07,0,SCHOOL RECORD!!  Great passing and a great time!  We can go faster!
-503,21,972,Boys,486.38,0,Fastest time all year by a DE school! 5th fastest Tatnall time in History!
+500,36,972,Girls,728.44,0,STATE RECORD!  YOU GUYS NOW KNOW THAT YOU ARE AMONG THE BEST.  RUN THAT WAY FROM NOW ON.  (Saratoga Springs = 12:06!!)
+501,20,972,Girls,257.96,0,"WOW!!  Great job girls!  Split PR’s for Carlton, Oldham, and Selsor!"
+502,18,972,Girls,53.07,0,SCHOOL RECORD!!  Great passing and a great time!  We can go faster!
+503,21,973,Boys,486.38,0,Fastest time all year by a DE school! 5th fastest Tatnall time in History!
 504,21,292,Girls,641.37,0,Outstanding job by these 4 girls.  Clapp has huge PR as does Oldham!
 505,18,292,Girls,58.18,0,good run....passing is getting better!
 506,20,292,Girls,254.78,0,Fastest time of the season!
@@ -593,9 +593,9 @@ CRAZY SPLITS!! Congratulations girls!"
 588,19,315,Boys,104.87,0,Impressive time for these 4 boys!
 589,20,315,Boys,235.47,0,tough heat!  We needed more help on this one.  Walsh runs great opener!
 590,20,315,Girls,253.48,0,3rd overall!  The relay that sealed the deal!  You girls proved you can rise to the moment and deliver!  Show me a tougher situation than that!  GREAT job!!!!
-591,21,973,Girls,595.2,0,26th out of 35 teams.  Only DE team in history to ever have 2 girls 4x800 teams run sub 10 in same year.
-592,21,973,Girls,567.23,0,Great Job Girls.  We need to focus on lap 3 and not let down so much there.  ALL-AMERICAN - 6th overall!
-593,30,973,Girls,1277.53,0,5th overall.- ALL AMERICAN!  Forget about the lap screw up - official error - not yours.
+591,21,974,Girls,595.2,0,26th out of 35 teams.  Only DE team in history to ever have 2 girls 4x800 teams run sub 10 in same year.
+592,21,974,Girls,567.23,0,Great Job Girls.  We need to focus on lap 3 and not let down so much there.  ALL-AMERICAN - 6th overall!
+593,30,974,Girls,1277.53,0,5th overall.- ALL AMERICAN!  Forget about the lap screw up - official error - not yours.
 594,29,316,Boys,1203.4,1,Well done boys.  PR for Case...strong effort for Sklodo...successful returns for Walker and Manley!  Good start fellas.
 595,29,316,Girls,1342.1,1,4x1600 champs.  Tough week...good efforts.
 596,29,316,Girls,1359.4,1,Great finish for you girls. Excellent overall time.
@@ -650,9 +650,9 @@ CRAZY SPLITS!! Congratulations girls!"
 645,18,322,Girls,54.5,1,
 646,20,322,Girls,254.6,1,
 647,20,322,Boys,245.3,1,
-648,21,974,Girls,557.67,0,
-649,21,975,Girls,554.48,0,
-650,20,975,Girls,260.97,0,
+648,21,975,Girls,557.67,0,
+649,21,976,Girls,554.48,0,
+650,20,976,Girls,260.97,0,
 651,20,323,Boys,231.7,1,Good attack. Please go to line with baton!
 652,18,323,Boys,50.84,0,Great passing boys!  Best time of the year.
 653,20,323,Girls,269.0,0,great second race for these girls....Vinton PR
@@ -722,27 +722,27 @@ CRAZY SPLITS!! Congratulations girls!"
 717,21,344,Girls,592.4,0,
 718,21,345,Girls,605.95,0,
 719,36,345,Girls,763.84,0,
-720,36,976,Girls,753.4,0,Diamond State champs!  Congratulations.  Solid legs. Lifetime PR for Buenaga!
-721,36,976,Girls,805.16,0,Great job guys on winning your heat!  This is just the first meet.  Be patient with your performances this early.
-722,36,976,Boys,700.93,0,Dont be afraid to challenge.  Great job Mr. Tate - on pushing the pace on the opening leg.
-723,36,976,Boys,725.69,0,"4th in your heat.  You have all gotten your first race effort in....look forward to your next opportunity.  Everyone has to start somewhere,"
-724,19,976,Girls,111.08,0,SCHOOL RECORD!  More baton work will drop this instantly to 1:49.
-725,19,976,Girls,123.5,0,DQ on zone fault.  NO worry...we will nail these passes.
-726,19,976,Boys,108.03,0,Way to get out there and get it done boys.  First track race ever for Jon Champagne.  You looked like a pro!
-727,21,976,Girls,585.36,0,Great close by Juliet.  Girls- stay in the race from the gun.  Remember that you are never out of the race. Never!  More fight from each leg.
-728,21,976,Girls,623.99,0,Good efforts - won your heat by 16 seconds!
-729,21,976,Girls,696.81,0,"Great relay for these girls.  Lord returns to competition, Vinton PR’s, Reese’s first ever 800, Schiffman runs strong."
-730,21,976,Boys,557.7,0,Good second effort for these boys.  Be patient - all of you - with the clock. Expect improvement and be willing  to work during the week to get it.
-731,21,976,Boys,529.06,0,Coaches can see that this relay will take lots of time off in weeks to come.
-732,18,976,Girls,55.78,0,This relay gets the award for the best baton passing of the day for Tatnall - maybe the entire meet!  Well done girls...keep the school record of 53.07 in your mind.
-733,18,976,Boys,47.86,0,Nice race boys.  You too should look at breaking the school record of 46.5 set in 1984.  Possible?
-734,18,976,Boys,54.86,0,Well done boys.  First time for many of you.
-735,20,976,Girls,260.19,0,End of long day - Each race is another opportunity.  Find the fight within you - each race.
-736,20,976,Girls,278.62,0,Keep up the good work girls.
-737,20,976,Girls,299.69,0,Multiple races help in the end.  Work hard even when you are tired at the end of the meet.
-738,20,976,Boys,236.82,0,For the 100-200 sprinters in this group - running the 400 often will help you hold your top speed in the shorter races...look forward to it every meet.
-739,20,976,Boys,229.32,0,This relay can go places!
-740,20,976,Boys,252.9,0,Good job guys.  Times will drop.
+720,36,977,Girls,753.4,0,Diamond State champs!  Congratulations.  Solid legs. Lifetime PR for Buenaga!
+721,36,977,Girls,805.16,0,Great job guys on winning your heat!  This is just the first meet.  Be patient with your performances this early.
+722,36,977,Boys,700.93,0,Dont be afraid to challenge.  Great job Mr. Tate - on pushing the pace on the opening leg.
+723,36,977,Boys,725.69,0,"4th in your heat.  You have all gotten your first race effort in....look forward to your next opportunity.  Everyone has to start somewhere,"
+724,19,977,Girls,111.08,0,SCHOOL RECORD!  More baton work will drop this instantly to 1:49.
+725,19,977,Girls,123.5,0,DQ on zone fault.  NO worry...we will nail these passes.
+726,19,977,Boys,108.03,0,Way to get out there and get it done boys.  First track race ever for Jon Champagne.  You looked like a pro!
+727,21,977,Girls,585.36,0,Great close by Juliet.  Girls- stay in the race from the gun.  Remember that you are never out of the race. Never!  More fight from each leg.
+728,21,977,Girls,623.99,0,Good efforts - won your heat by 16 seconds!
+729,21,977,Girls,696.81,0,"Great relay for these girls.  Lord returns to competition, Vinton PR’s, Reese’s first ever 800, Schiffman runs strong."
+730,21,977,Boys,557.7,0,Good second effort for these boys.  Be patient - all of you - with the clock. Expect improvement and be willing  to work during the week to get it.
+731,21,977,Boys,529.06,0,Coaches can see that this relay will take lots of time off in weeks to come.
+732,18,977,Girls,55.78,0,This relay gets the award for the best baton passing of the day for Tatnall - maybe the entire meet!  Well done girls...keep the school record of 53.07 in your mind.
+733,18,977,Boys,47.86,0,Nice race boys.  You too should look at breaking the school record of 46.5 set in 1984.  Possible?
+734,18,977,Boys,54.86,0,Well done boys.  First time for many of you.
+735,20,977,Girls,260.19,0,End of long day - Each race is another opportunity.  Find the fight within you - each race.
+736,20,977,Girls,278.62,0,Keep up the good work girls.
+737,20,977,Girls,299.69,0,Multiple races help in the end.  Work hard even when you are tired at the end of the meet.
+738,20,977,Boys,236.82,0,For the 100-200 sprinters in this group - running the 400 often will help you hold your top speed in the shorter races...look forward to it every meet.
+739,20,977,Boys,229.32,0,This relay can go places!
+740,20,977,Boys,252.9,0,Good job guys.  Times will drop.
 741,21,347,Girls,624.4,1,
 742,20,347,Girls,262.9,1,
 743,20,347,Girls,275.6,1,
@@ -778,10 +778,10 @@ CRAZY SPLITS!! Congratulations girls!"
 773,21,351,Boys,585.99,0,
 774,21,352,Girls,563.19,0,Great Job girls!  21st out of 70 teams!
 775,20,352,Girls,244.6,0,SCHOOL RECORD and third in Northern Delaware Division!
-776,18,977,Boys,47.06,0,Tatnall’s first ever boys 4x100 at Penn Relays!  These boys ran the 2nd fastest time in Tatnall history and the fastest time since 1984!!
+776,18,978,Boys,47.06,0,Tatnall’s first ever boys 4x100 at Penn Relays!  These boys ran the 2nd fastest time in Tatnall history and the fastest time since 1984!!
 777,18,353,Girls,52.3,0,SCHOOL RECORD!  Way to go Girls!!  You did it!
 778,20,353,Girls,253.28,0,good workout.....use this kind of thing as an opportunity to put in another hard effort. Get used to running 2 or 3 per meet.
-779,20,978,Boys,224.04,0,Congratulations on your Penn appearance.  Handoff traffic can make or break your race at Penn. Be willing to get out fast and be tough in exchange zones.
+779,20,979,Boys,224.04,0,Congratulations on your Penn appearance.  Handoff traffic can make or break your race at Penn. Be willing to get out fast and be tough in exchange zones.
 780,19,353,Girls,125.29,0,Novice 4x200 relay!  Great Job Girls!  That was fun.
 781,20,354,Girls,255.7,0,"Good workout, guys."
 782,20,354,Boys,220.03,0,One second off season PR!
@@ -936,11 +936,11 @@ CRAZY SPLITS!! Congratulations girls!"
 931,21,384,Girls,596.95,0,
 932,18,385,Boys,46.35,0,
 933,18,385,Girls,55.93,0,
-934,36,979,Girls,709.37,0,PENN RELAY CHAMPIONS OF AMERICA!  STATE RECORD - Unbelievable moment in our history! SO HAPPY for all of you!
-935,20,979,Girls,262.36,0,Great job girls!
-936,18,979,Girls,55.7,0,
-937,18,979,Boys,45.96,0,
-938,20,979,Boys,208.49,0,
+934,36,980,Girls,709.37,0,PENN RELAY CHAMPIONS OF AMERICA!  STATE RECORD - Unbelievable moment in our history! SO HAPPY for all of you!
+935,20,980,Girls,262.36,0,Great job girls!
+936,18,980,Girls,55.7,0,
+937,18,980,Boys,45.96,0,
+938,20,980,Boys,208.49,0,
 939,21,386,Girls,600.5,0,Congratulations to these girls...HUGE PR’s for Salter and Anderson.  Season PR for Vinton and a huge thanks for stepping in last minute!
 940,19,386,Girls,121.84,0,You guys looked like veteran 4x2 girls!  Nice race!
 941,20,386,Girls,252.15,0,Another great effort by all four girls!
@@ -965,7 +965,7 @@ CRAZY SPLITS!! Congratulations girls!"
 960,21,393,Boys,536.01,0,You boys took a run at it.  Lots going on with this race! Congratulations on making it here.  Case - you ended your high school career with your fastest 800 split of your life.  Well done.
 961,20,393,Girls,234.25,0,SCHOOL RECORD!  Great job.  This was your best all year.
 962,20,393,Boys,202.7,0,HOLY COW!  SCHOOL RECORD! Awesome splits for all of you.  You are in a new league with that time! Congratulations!
-963,21,980,Girls,543.68,0,Fastest time in DE history!
+963,21,981,Girls,543.68,0,Fastest time in DE history!
 964,40,397,Boys,239.61,0,
 965,36,397,Boys,753.88,0,
 966,36,397,Boys,698.83,0,
@@ -1011,11 +1011,11 @@ CRAZY SPLITS!! Congratulations girls!"
 1006,20,405,Girls,249.88,0,Running tired made that 4:09 and 2nd place very impressive.  You girls are troopers.  You really went after it.  Thank you Haley for volunteering to run this race after your triple!
 1007,20,406,Boys,204.6,0,HOLY COW!  Second fastest 4x4 in indoor history. That was a huge step for you four boys.  Way to go after the win in the last 100 meters Princely!
 1008,36,406,Boys,640.64,0,Fastest time in Delaware History!  Every guy stepped up to make this one happen.  A 17 second drop off the record!
-1009,29,981,Girls,1424.9,1,
-1010,41,981,Girls,162.8,1,
-1011,21,981,Girls,607.0,1,
-1012,40,981,Girls,278.5,1,
-1013,19,981,Girls,123.8,1,
+1009,29,982,Girls,1424.9,1,
+1010,41,982,Girls,162.8,1,
+1011,21,982,Girls,607.0,1,
+1012,40,982,Girls,278.5,1,
+1013,19,982,Girls,123.8,1,
 1014,21,409,Girls,575.43,0,Won championship section.
 1015,21,409,Girls,622.77,0,
 1016,21,409,Girls,726.14,0,
@@ -1064,9 +1064,9 @@ CRAZY SPLITS!! Congratulations girls!"
 1059,20,415,Girls,257.31,0,Great job to all of you girls!  Exchange zone traffic is always going to slow us up...just be ready for it.
 1060,18,415,Girls,53.69,0,Some good baton passing.  Great start Sydney.  Best time of the season for our 4x100!
 1061,21,415,Girls,568.44,0,Our best time of the season!  Well done girls! You all ran great and all have more in the tank! 6th in our heat!
-1062,18,982,Boys,43.79,0,"SCHOOL RECORD! Nice passes, almost 3 sec faster than last year at PENN. Fastest DE time of the Day!"
-1063,20,983,Boys,204.13,0,Congratulations on winning the Northern Delaware Section! A very nice 5 second margin!  First ever boys win at PENN RELAYS!
-1064,20,983,Boys,206.03,0,4th in the Philly area championship out of 9 schools!  GREAT JOB! Highest finish by a Delaware school in this race in history!
+1062,18,983,Boys,43.79,0,"SCHOOL RECORD! Nice passes, almost 3 sec faster than last year at PENN. Fastest DE time of the Day!"
+1063,20,984,Boys,204.13,0,Congratulations on winning the Northern Delaware Section! A very nice 5 second margin!  First ever boys win at PENN RELAYS!
+1064,20,984,Boys,206.03,0,4th in the Philly area championship out of 9 schools!  GREAT JOB! Highest finish by a Delaware school in this race in history!
 1065,19,417,Girls,112.77,0,Excellent time girls.  Great lead off split for Syd!
 1066,19,417,Boys,89.97,0,SCHOOL RECORD!
 1067,20,417,Boys,204.21,0,Outstanding closing relay - County champs!
@@ -1129,7 +1129,7 @@ CRAZY SPLITS!! Congratulations girls!"
 1124,19,437,Boys,107.2,0,DQ - baton out of zone.  This is an event of practice and precision.  Timing is everything.  Nice job in getting back up and into the race boys.
 1125,20,437,Girls,251.33,0,
 1126,20,437,Boys,208.87,0,
-1127,30,984,Boys,1102.26,0,
+1127,30,985,Boys,1102.26,0,
 1128,29,441,Boys,1118.2,1,
 1129,39,441,Girls,73.9,1,
 1130,41,441,Girls,156.9,1,
@@ -1194,7 +1194,7 @@ CRAZY SPLITS!! Congratulations girls!"
 1189,18,449,Girls,53.8,1,1st
 1190,21,450,Boys,541.1,1,
 1191,20,450,Girls,253.9,1,
-1192,21,985,Girls,581.15,0,
+1192,21,986,Girls,581.15,0,
 1193,21,452,Boys,502.85,0,
 1194,19,451,Boys,116.2,1,
 1195,18,452,Girls,58.07,0,
@@ -1509,8 +1509,8 @@ CRAZY SPLITS!! Congratulations girls!"
 1504,19,561,Boys,99.04,0,Fastest time of the season!
 1505,20,561,Girls,271.43,0,
 1506,20,561,Boys,213.47,0,Season PR by 8 seconds!  Clinched the Team State title with this effort! These 4 boys were seeded 8th in this event and placed 2nd out of the slow heat!
-1507,30,986,Boys,1068.95,0,
-1508,36,986,Boys,640.16,0,
+1507,30,987,Boys,1068.95,0,
+1508,36,987,Boys,640.16,0,
 1509,19,563,Girls,114.41,0,
 1510,20,563,Girls,259.32,0,
 1511,21,563,Girls,606.67,0,
@@ -1571,7 +1571,7 @@ CRAZY SPLITS!! Congratulations girls!"
 1566,20,580,Boys,207.07,0,
 1567,21,580,Boys,472.69,0,
 1568,40,580,Boys,242.42,0,
-1569,18,987,Girls,54.21,0,
+1569,18,988,Girls,54.21,0,
 1570,19,581,Girls,109.46,0,2nd overall!!! Season PR!
 1571,20,581,Girls,256.49,0,Won Gold!
 1572,21,581,Girls,599.78,0,Won Gold!
@@ -1667,8 +1667,8 @@ CRAZY SPLITS!! Congratulations girls!"
 1662,20,604,Boys,215.71,0,Fastest time of the season!  All 4 guys ran lifetime best 400 splits!
 1663,20,604,Boys,241.63,0,
 1664,19,605,Boys,115.12,0,
-1665,20,988,Girls,251.82,0,3rd place in Northern Delaware section!
-1666,18,988,Girls,53.99,0,"205th out of 421 relay teams!  
+1665,20,989,Girls,251.82,0,3rd place in Northern Delaware section!
+1666,18,989,Girls,53.99,0,"205th out of 421 relay teams!  
 In Tatnall history this was #14 out of 105 times the 4x1 relay has ever been run by Tatnall girls."
 1667,18,606,Boys,46.69,0,"183 out of 327 teams.
 NO - WE WERE NOT DISQUALIFIED.
@@ -1793,11 +1793,11 @@ In Tatnall history this was #19 out of 97 times"
 1785,19,642,Boys,114.69,0,
 1786,18,642,Girls,58.82,0,
 1787,20,642,Girls,251.94,0,
-1788,21,989,Girls,573.74,0,8th in heat
-1789,20,989,Girls,251.54,0,3rd in Northern Delaware Heat
-1790,18,989,Girls,50.59,0,SCHOOL RECORD!!
-1791,18,990,Boys,45.7,0,
-1792,21,990,Boys,492.02,0,
+1788,21,990,Girls,573.74,0,8th in heat
+1789,20,990,Girls,251.54,0,3rd in Northern Delaware Heat
+1790,18,990,Girls,50.59,0,SCHOOL RECORD!!
+1791,18,991,Boys,45.7,0,
+1792,21,991,Boys,492.02,0,
 1793,20,643,Girls,259.0,0,
 1794,20,643,Boys,223.63,0,
 1795,19,643,Boys,112.4,1,
@@ -1906,10 +1906,10 @@ In Tatnall history this was #19 out of 97 times"
 1898,20,669,Boys,232.24,0,
 1899,20,669,Girls,272.97,0,
 1900,21,670,Girls,607.21,0,
-1901,21,991,Girls,569.7,0,Season PR! 15th out of 33 small schools!
-1902,18,991,Girls,50.25,0,SCHOOL RECORD!  45th out of 350 small schools!
-1903,20,991,Girls,240.64,0,Northern Delaware Division Champions!  Season Best!
-1904,21,992,Boys,472.01,0,"Season PR...Second fastest time in School history!
+1901,21,992,Girls,569.7,0,Season PR! 15th out of 33 small schools!
+1902,18,992,Girls,50.25,0,SCHOOL RECORD!  45th out of 350 small schools!
+1903,20,992,Girls,240.64,0,Northern Delaware Division Champions!  Season Best!
+1904,21,993,Boys,472.01,0,"Season PR...Second fastest time in School history!
 7th out of 32 small schools!"
 1905,20,671,Girls,242.58,0,Great relay end of long weekend!
 1906,21,671,Girls,621.74,0,
@@ -2094,9 +2094,9 @@ In Tatnall history this was #19 out of 97 times"
 2085,21,728,Girls,618.63,0,
 2086,20,728,Boys,222.7,0,
 2087,21,728,Boys,662.87,0,
-2088,20,993,Boys,212.29,0,4th place overall Northern Delaware
-2089,18,993,Girls,50.04,0,
-2090,20,993,Girls,242.27,0,PENN RELAY CHAMPIONS
+2088,20,994,Boys,212.29,0,4th place overall Northern Delaware
+2089,18,994,Girls,50.04,0,
+2090,20,994,Girls,242.27,0,PENN RELAY CHAMPIONS
 2091,18,732,Girls,56.38,0,
 2092,19,732,Girls,115.46,0,Season best for Tatnall!
 2093,20,732,Girls,245.9,0,
@@ -2323,9 +2323,9 @@ everyone on the team coming back from the mile and running close to PR’s. Have
 2311,21,832,Boys,535.53,0,Finals�H1 11th
 2312,19,832,Girls,107.45,0,Finals�H6 2nd
 2313,19,832,Boys,101.56,0,Finals�H4 29th SB
-2314,21,994,Girls,536.83,0,2nd overall - Tatnall Indoor/Outdoor school Record!  US #2.  Broke Millrose Games Record
-2315,36,995,Girls,700.86,0,"4th, championship (leg order not published) (from published results: https://sports.yahoo.com/padua-exits-indoor-season-national-084451855.html)"
-2316,30,996,Girls,1214.42,0,"1st, championship (from published results: https://sports.yahoo.com/padua-exits-indoor-season-national-084451855.html)"
+2314,21,995,Girls,536.83,0,2nd overall - Tatnall Indoor/Outdoor school Record!  US #2.  Broke Millrose Games Record
+2315,36,996,Girls,700.86,0,"4th, championship (leg order not published) (from published results: https://sports.yahoo.com/padua-exits-indoor-season-national-084451855.html)"
+2316,30,997,Girls,1214.42,0,"1st, championship (from published results: https://sports.yahoo.com/padua-exits-indoor-season-national-084451855.html)"
 2317,20,837,Girls,253.21,0,1st
 2318,20,837,Boys,218.52,0,3rd
 2319,18,837,Girls,52.18,0,1st
@@ -2405,11 +2405,11 @@ everyone on the team coming back from the mile and running close to PR’s. Have
 2393,20,890,Girls,259.23,0,5th
 2394,18,891,Girls,48.22,0,
 2395,21,891,Boys,469.54,0,2nd in heat - Made final
-2396,18,997,Boys,46.65,0,60th place overall
-2397,20,997,Boys,214.54,0,7th in Northern Delaware
-2398,21,997,Boys,468.09,0,9th
+2396,18,998,Boys,46.65,0,60th place overall
+2397,20,998,Boys,214.54,0,7th in Northern Delaware
+2398,21,998,Boys,468.09,0,9th
 2399,20,892,Girls,289.61,0,4th
-2400,20,998,Girls,231.61,0,
+2400,20,999,Girls,231.61,0,
 2401,19,895,Girls,110.03,0,1st
 2402,19,895,Boys,99.02,0,5th
 2403,21,896,Boys,480.95,0,1st
@@ -2454,10 +2454,10 @@ State Record!
 2438,20,928,Girls,248.38,0,3rd
 2439,20,930,Girls,255.1,0,2
 2440,21,930,Boys,507.85,0,2
-2441,18,999,Girls,51.64,0,
+2441,18,1000,Girls,51.64,0,
 2442,18,933,Boys,45.53,0,
 2443,20,933,Girls,238.49,0,
-2444,20,1000,Boys,215.76,0,
+2444,20,1001,Boys,215.76,0,
 2445,20,935,Boys,225.8,0,2nd
 2446,18,935,Girls,55.54,0,3rd
 2447,18,935,Boys,50.36,0,1st
@@ -2472,88 +2472,89 @@ State Record!
 2456,19,937,Girls,117.64,0,18th Finals�H2
 2457,19,937,Boys,99.37,0,21st Finals�H1
 2458,21,938,Boys,515.79,0,5th
-2459,18,945,Boys,62.6,1,
-2460,19,945,Boys,126.4,1,
-2461,21,945,Girls,648.7,1,
-2462,19,945,Girls,117.1,1,
-2463,21,945,Boys,595.4,1,
-2464,19,945,Girls,117.5,1,
-2465,21,945,Girls,735.4,1,
-2466,18,945,Boys,62.6,1,
-2467,19,945,Boys,130.4,1,
-2468,18,945,Girls,55.9,1,
-2469,19,945,Girls,123.9,1,
-2470,21,945,Girls,687.0,0,
-2471,19,945,Boys,101.1,1,
-2472,19,945,Girls,121.4,1,
-2473,19,945,Boys,106.5,1,
-2474,21,945,Girls,719.6,1,
-2475,21,945,Boys,595.4,1,
-2476,21,945,Girls,669.1,1,
-2477,19,945,Girls,127.3,1,
-2478,19,945,Girls,118.9,1,
-2479,19,945,Girls,121.3,1,
-2480,19,945,Girls,127.5,1,
-2481,21,945,Girls,688.1,1,
-2482,21,945,Girls,669.1,1,
-2483,21,945,Girls,688.1,1,
-2484,19,945,Boys,101.1,1,
-2485,21,945,Boys,595.4,1,
-2486,19,945,Boys,109.7,1,
-2487,19,945,Girls,127.3,1,
-2488,21,945,Girls,669.1,1,
-2489,19,945,Girls,118.8,1,
-2490,19,945,Girls,125.2,1,
-2491,21,945,Girls,719.6,1,
-2492,19,945,Girls,126.4,1,
-2493,19,945,Girls,121.4,1,
-2494,21,945,Girls,688.1,1,
-2495,20,948,Boys,239.1,1,
-2496,20,953,Boys,252.5,1,
-2497,40,1001,Boys,280.7,1,
-2498,40,1001,Boys,251.0,1,
-2499,36,1001,Boys,677.7,1,
-2500,29,1001,Boys,1166.1,1,
-2501,20,1001,Boys,230.1,1,
-2502,21,1002,Boys,561.68,0,
-2503,19,1003,Boys,115.68,0,
-2504,19,1004,Girls,106.63,0,7th
-2505,36,1004,Boys,656.9,0,SB 4th
-2506,20,1005,Girls,238.31,0,SB 1st
-2507,20,1005,Boys,217.37,0,SB 14th
-2508,21,1005,Girls,625.65,0,SB 3rd
-2509,21,1005,Boys,534.6,0,SB 9th
-2510,19,1005,Girls,108.12,0,4th
-2511,20,1006,Girls,244.15,0,2nd
-2512,20,1006,Boys,209.93,0,5th
-2513,18,1006,Boys,50.14,0,25th
-2514,20,1007,Girls,262.34,0,4th
-2515,20,1007,Boys,226.14,0,6th
-2516,18,1007,Boys,49.94,0,4th
-2517,29,1008,Boys,1328.36,0,5th
-2518,20,1009,Boys,212.95,0,1st Jackson Downin (51.7)
-2519,18,1009,Girls,48.95,0,2nd
-2520,18,1009,Boys,50.74,0,5th
-2521,19,1010,Girls,133.53,0,16th
-2522,20,1011,Boys,243.28,0,9th
-2523,20,1011,Girls,281.27,0,6th
-2524,19,1012,Girls,125.42,0,4th
-2525,20,1013,Girls,249.26,0,2nd Finals�H5
-2526,20,1013,Boys,226.55,0,20th Finals�H3
-2527,20,1014,Boys,235.1,0,5th
-2528,20,1014,Girls,259.01,0,1st
-2529,18,1014,Boys,47.29,0,2nd
-2530,18,1014,Girls,51.54,0,1st
-2531,19,1014,Girls,120.09,0,2nd
-2532,19,1015,Girls,124.62,0,6th
-2533,19,1015,Boys,104.14,0,7th
-2534,19,1015,Boys,128.76,0,6th
-2535,18,1016,Girls,56.84,0,
-2536,18,1016,Boys,48.5,0,
-2537,19,1016,Girls,112.39,0,
-2538,19,1016,Boys,100.22,0,
-2539,20,1016,Girls,239.05,0,
-2540,20,1016,Boys,210.05,0,
-2541,21,1016,Girls,580.66,0,
-2542,21,1016,Boys,496.44,0,
-2543,20,1017,Girls,248.12,0,3rd
+2459,19,945,Girls,141.78,0,"22nd, Finals (MileSplit meet 791540)"
+2460,18,946,Boys,62.6,1,
+2461,19,946,Boys,126.4,1,
+2462,21,946,Girls,648.7,1,
+2463,19,946,Girls,117.1,1,
+2464,21,946,Boys,595.4,1,
+2465,19,946,Girls,117.5,1,
+2466,21,946,Girls,735.4,1,
+2467,18,946,Boys,62.6,1,
+2468,19,946,Boys,130.4,1,
+2469,18,946,Girls,55.9,1,
+2470,19,946,Girls,123.9,1,
+2471,21,946,Girls,687.0,0,
+2472,19,946,Boys,101.1,1,
+2473,19,946,Girls,121.4,1,
+2474,19,946,Boys,106.5,1,
+2475,21,946,Girls,719.6,1,
+2476,21,946,Boys,595.4,1,
+2477,21,946,Girls,669.1,1,
+2478,19,946,Girls,127.3,1,
+2479,19,946,Girls,118.9,1,
+2480,19,946,Girls,121.3,1,
+2481,19,946,Girls,127.5,1,
+2482,21,946,Girls,688.1,1,
+2483,21,946,Girls,669.1,1,
+2484,21,946,Girls,688.1,1,
+2485,19,946,Boys,101.1,1,
+2486,21,946,Boys,595.4,1,
+2487,19,946,Boys,109.7,1,
+2488,19,946,Girls,127.3,1,
+2489,21,946,Girls,669.1,1,
+2490,19,946,Girls,118.8,1,
+2491,19,946,Girls,125.2,1,
+2492,21,946,Girls,719.6,1,
+2493,19,946,Girls,126.4,1,
+2494,19,946,Girls,121.4,1,
+2495,21,946,Girls,688.1,1,
+2496,20,949,Boys,239.1,1,
+2497,20,954,Boys,252.5,1,
+2498,40,1002,Boys,280.7,1,
+2499,40,1002,Boys,251.0,1,
+2500,36,1002,Boys,677.7,1,
+2501,29,1002,Boys,1166.1,1,
+2502,20,1002,Boys,230.1,1,
+2503,21,1003,Boys,561.68,0,
+2504,19,1004,Boys,115.68,0,
+2505,19,1005,Girls,106.63,0,7th
+2506,36,1005,Boys,656.9,0,SB 4th
+2507,20,1006,Girls,238.31,0,SB 1st
+2508,20,1006,Boys,217.37,0,SB 14th
+2509,21,1006,Girls,625.65,0,SB 3rd
+2510,21,1006,Boys,534.6,0,SB 9th
+2511,19,1006,Girls,108.12,0,4th
+2512,20,1007,Girls,244.15,0,2nd
+2513,20,1007,Boys,209.93,0,5th
+2514,18,1007,Boys,50.14,0,25th
+2515,20,1008,Girls,262.34,0,4th
+2516,20,1008,Boys,226.14,0,6th
+2517,18,1008,Boys,49.94,0,4th
+2518,29,1009,Boys,1328.36,0,5th
+2519,20,1010,Boys,212.95,0,1st Jackson Downin (51.7)
+2520,18,1010,Girls,48.95,0,2nd
+2521,18,1010,Boys,50.74,0,5th
+2522,19,1011,Girls,133.53,0,16th
+2523,20,1012,Boys,243.28,0,9th
+2524,20,1012,Girls,281.27,0,6th
+2525,19,1013,Girls,125.42,0,4th
+2526,20,1014,Girls,249.26,0,2nd Finals�H5
+2527,20,1014,Boys,226.55,0,20th Finals�H3
+2528,20,1015,Boys,235.1,0,5th
+2529,20,1015,Girls,259.01,0,1st
+2530,18,1015,Boys,47.29,0,2nd
+2531,18,1015,Girls,51.54,0,1st
+2532,19,1015,Girls,120.09,0,2nd
+2533,19,1016,Girls,124.62,0,6th
+2534,19,1016,Boys,104.14,0,7th
+2535,19,1016,Boys,128.76,0,6th
+2536,18,1017,Girls,56.84,0,
+2537,18,1017,Boys,48.5,0,
+2538,19,1017,Girls,112.39,0,
+2539,19,1017,Boys,100.22,0,
+2540,20,1017,Girls,239.05,0,
+2541,20,1017,Boys,210.05,0,
+2542,21,1017,Girls,580.66,0,
+2543,21,1017,Boys,496.44,0,
+2544,20,1018,Girls,248.12,0,3rd

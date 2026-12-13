@@ -1,5 +1,542 @@
 {
- "meets": {},
- "results": [],
- "relays": []
+ "meets": {
+  "791540": {
+   "name": "Tower Hill School Indoor Invitational #1",
+   "date": "2026-12-11",
+   "season": "indoor",
+   "url": "https://de.milesplit.com/meets/791540-tower-hill-school-indoor-invitational-1-2027",
+   "checked": "2026-12-13"
+  },
+  "769917": {
+   "name": "SJTCA #1",
+   "date": "2026-12-11",
+   "season": "indoor",
+   "url": "https://nj.milesplit.com/meets/769917-sjtca-1-2027",
+   "checked": "2026-12-13"
+  },
+  "769590": {
+   "name": "SJTCA #2",
+   "date": "2026-12-12",
+   "season": "indoor",
+   "url": "https://nj.milesplit.com/meets/769590-sjtca-2-2027",
+   "checked": "2026-12-13"
+  },
+  "780574": {
+   "name": "CNU's High School Winter Frolic",
+   "date": "2026-12-11",
+   "season": "indoor",
+   "url": "https://va.milesplit.com/meets/780574-cnus-high-school-winter-frolic-2027",
+   "checked": "2026-12-13"
+  },
+  "793813": {
+   "name": "Air Force December High School Open",
+   "date": "2026-12-06",
+   "season": "indoor",
+   "url": "https://www.milesplit.com/meets/793813-air-force-december-high-school-open-2027",
+   "checked": "2026-12-13"
+  },
+  "767045": {
+   "name": "Brooks Championships",
+   "date": "2026-12-12",
+   "season": "xc",
+   "url": "",
+   "checked": "2026-12-13"
+  },
+  "769045": {
+   "name": "New Balance RunningLane Championships",
+   "date": "2026-12-05",
+   "season": "xc",
+   "url": "",
+   "checked": "2026-12-13"
+  },
+  "770580": {
+   "name": "Nike Cross Nationals",
+   "date": "2026-12-05",
+   "season": "xc",
+   "url": "",
+   "checked": "2026-12-13"
+  },
+  "796054": {
+   "name": "Delaware Open Championships",
+   "date": "2026-11-28",
+   "season": "xc",
+   "url": "",
+   "checked": "2026-12-13"
+  },
+  "766543": {
+   "name": "Brooks Northeast Championships",
+   "date": "2026-11-21",
+   "season": "xc",
+   "url": "",
+   "checked": "2026-12-13"
+  },
+  "770029": {
+   "name": "Cross Country Coaches National Youth Championships",
+   "date": "2026-11-21",
+   "season": "xc",
+   "url": "",
+   "checked": "2026-12-13"
+  },
+  "793356": {
+   "name": "DIAA State Championships",
+   "date": "2026-11-14",
+   "season": "xc",
+   "url": "",
+   "checked": "2026-12-13"
+  },
+  "746248": {
+   "name": "Middle School XC Nationals",
+   "date": "2026-11-14",
+   "season": "xc",
+   "url": "",
+   "checked": "2026-12-13"
+  },
+  "772208": {
+   "name": "Toad Two Mile",
+   "date": "2026-11-14",
+   "season": "xc",
+   "url": "",
+   "checked": "2026-12-13"
+  },
+  "783909": {
+   "name": "Warrior XC Classic",
+   "date": "2026-11-11",
+   "season": "xc",
+   "url": "",
+   "checked": "2026-12-13"
+  },
+  "795262": {
+   "name": "Henlopen Conference Championships",
+   "date": "2026-11-07",
+   "season": "xc",
+   "url": "",
+   "checked": "2026-12-13"
+  },
+  "794089": {
+   "name": "NCC JR HIGH XC",
+   "date": "2026-11-07",
+   "season": "xc",
+   "url": "",
+   "checked": "2026-12-13"
+  },
+  "781834": {
+   "name": "New Castle County JR High Open Championships",
+   "date": "2026-11-07",
+   "season": "xc",
+   "url": "",
+   "checked": "2026-12-13"
+  },
+  "791780": {
+   "name": "New Castle County Championships",
+   "date": "2026-11-06",
+   "season": "xc",
+   "url": "",
+   "checked": "2026-12-13"
+  },
+  "793883": {
+   "name": "New Castle County Championships - Old Timers Meet",
+   "date": "2026-11-06",
+   "season": "xc",
+   "url": "",
+   "checked": "2026-12-13"
+  },
+  "774462": {
+   "name": "Blue Hen Conference Championships",
+   "date": "2026-10-29",
+   "season": "xc",
+   "url": "",
+   "checked": "2026-12-13"
+  },
+  "781840": {
+   "name": "DSAC Championships",
+   "date": "2026-10-28",
+   "season": "xc",
+   "url": "",
+   "checked": "2026-12-13"
+  },
+  "792826": {
+   "name": "Sussex County Championships",
+   "date": "2026-10-28",
+   "season": "xc",
+   "url": "",
+   "checked": "2026-12-13"
+  },
+  "791814": {
+   "name": "Catholic Conference Championships",
+   "date": "2026-10-27",
+   "season": "xc",
+   "url": "",
+   "checked": "2026-12-13"
+  },
+  "790355": {
+   "name": "CYM Cross Country Championship",
+   "date": "2026-10-25",
+   "season": "xc",
+   "url": "",
+   "checked": "2026-12-13"
+  },
+  "779117": {
+   "name": "The Ugly Duckling HS & MS Invitational",
+   "date": "2026-10-24",
+   "season": "xc",
+   "url": "",
+   "checked": "2026-12-13"
+  },
+  "775330": {
+   "name": "DISC XC Championships",
+   "date": "2026-10-23",
+   "season": "xc",
+   "url": "",
+   "checked": "2026-12-13"
+  },
+  "791718": {
+   "name": "Garden State Showcase #1",
+   "date": "2026-10-18",
+   "season": "xc",
+   "url": "",
+   "checked": "2026-12-13"
+  },
+  "735172": {
+   "name": "The VA XC Showcase",
+   "date": "2026-10-17",
+   "season": "xc",
+   "url": "",
+   "checked": "2026-12-13"
+  },
+  "769608": {
+   "name": "Joe O'Neill XC Invitational",
+   "date": "2026-10-16",
+   "season": "xc",
+   "url": "",
+   "checked": "2026-12-13"
+  },
+  "752573": {
+   "name": "Manhattan University Invitational",
+   "date": "2026-10-10",
+   "season": "xc",
+   "url": "",
+   "checked": "2026-12-13"
+  },
+  "757250": {
+   "name": "Patrick Henry Invitational",
+   "date": "2026-10-03",
+   "season": "xc",
+   "url": "",
+   "checked": "2026-12-13"
+  },
+  "762597": {
+   "name": "Salesianum Invitational",
+   "date": "2026-10-03",
+   "season": "xc",
+   "url": "",
+   "checked": "2026-12-13"
+  },
+  "733642": {
+   "name": "FLRunners.com Invitational",
+   "date": "2026-10-02",
+   "season": "xc",
+   "url": "",
+   "checked": "2026-12-13"
+  },
+  "768069": {
+   "name": "Carlisle Invitational",
+   "date": "2026-09-26",
+   "season": "xc",
+   "url": "",
+   "checked": "2026-12-13"
+  },
+  "719061": {
+   "name": "On Twilight at PR'ville",
+   "date": "2026-09-26",
+   "season": "xc",
+   "url": "",
+   "checked": "2026-12-13"
+  },
+  "770101": {
+   "name": "Spartan Moonlight Showcase",
+   "date": "2026-09-19",
+   "season": "xc",
+   "url": "",
+   "checked": "2026-12-13"
+  },
+  "718700": {
+   "name": "The RVA Relays",
+   "date": "2026-09-19",
+   "season": "xc",
+   "url": "",
+   "checked": "2026-12-13"
+  }
+ },
+ "results": [
+  {
+   "meet_id": "791540",
+   "date": "2026-12-11",
+   "meet": "Tower Hill School Indoor Invitational #1",
+   "season": "indoor",
+   "gender": "Girls",
+   "first": "Talia",
+   "last": "Guity",
+   "grade": 11,
+   "event": "55 Meter Dash",
+   "mark": "8.91",
+   "place": "46th",
+   "round": "Finals",
+   "division": ""
+  },
+  {
+   "meet_id": "791540",
+   "date": "2026-12-11",
+   "meet": "Tower Hill School Indoor Invitational #1",
+   "season": "indoor",
+   "gender": "Girls",
+   "first": "Bree",
+   "last": "Slaughter",
+   "grade": 11,
+   "event": "55 Meter Dash",
+   "mark": "9.35",
+   "place": "59th",
+   "round": "Finals",
+   "division": ""
+  },
+  {
+   "meet_id": "791540",
+   "date": "2026-12-11",
+   "meet": "Tower Hill School Indoor Invitational #1",
+   "season": "indoor",
+   "gender": "Girls",
+   "first": "Bonnie",
+   "last": "Sanford",
+   "grade": 11,
+   "event": "55 Meter Dash",
+   "mark": "9.69",
+   "place": "65th",
+   "round": "Finals",
+   "division": ""
+  },
+  {
+   "meet_id": "791540",
+   "date": "2026-12-11",
+   "meet": "Tower Hill School Indoor Invitational #1",
+   "season": "indoor",
+   "gender": "Girls",
+   "first": "Adley",
+   "last": "Buck",
+   "grade": 10,
+   "event": "200 Meter Dash",
+   "mark": "31.18",
+   "place": "25th",
+   "round": "Finals",
+   "division": ""
+  },
+  {
+   "meet_id": "791540",
+   "date": "2026-12-11",
+   "meet": "Tower Hill School Indoor Invitational #1",
+   "season": "indoor",
+   "gender": "Girls",
+   "first": "Zoey",
+   "last": "Bills",
+   "grade": 9,
+   "event": "200 Meter Dash",
+   "mark": "31.69",
+   "place": "36th",
+   "round": "Finals",
+   "division": ""
+  },
+  {
+   "meet_id": "791540",
+   "date": "2026-12-11",
+   "meet": "Tower Hill School Indoor Invitational #1",
+   "season": "indoor",
+   "gender": "Girls",
+   "first": "Jada",
+   "last": "Boothe",
+   "grade": 10,
+   "event": "400 Meter Dash",
+   "mark": "1:08.72",
+   "place": "14th",
+   "round": "Finals",
+   "division": ""
+  },
+  {
+   "meet_id": "791540",
+   "date": "2026-12-11",
+   "meet": "Tower Hill School Indoor Invitational #1",
+   "season": "indoor",
+   "gender": "Girls",
+   "first": "Zoey",
+   "last": "Bills",
+   "grade": 9,
+   "event": "400 Meter Dash",
+   "mark": "1:11.27",
+   "place": "24th",
+   "round": "Finals",
+   "division": ""
+  },
+  {
+   "meet_id": "791540",
+   "date": "2026-12-11",
+   "meet": "Tower Hill School Indoor Invitational #1",
+   "season": "indoor",
+   "gender": "Girls",
+   "first": "Bree",
+   "last": "Slaughter",
+   "grade": 11,
+   "event": "400 Meter Dash",
+   "mark": "1:34.09",
+   "place": "65th",
+   "round": "Finals",
+   "division": ""
+  },
+  {
+   "meet_id": "791540",
+   "date": "2026-12-11",
+   "meet": "Tower Hill School Indoor Invitational #1",
+   "season": "indoor",
+   "gender": "Girls",
+   "first": "Jada",
+   "last": "Boothe",
+   "grade": 10,
+   "event": "55 Meter Hurdles",
+   "mark": "8.74",
+   "place": "1st",
+   "round": "Finals",
+   "division": ""
+  },
+  {
+   "meet_id": "791540",
+   "date": "2026-12-11",
+   "meet": "Tower Hill School Indoor Invitational #1",
+   "season": "indoor",
+   "gender": "Girls",
+   "first": "Adley",
+   "last": "Buck",
+   "grade": 10,
+   "event": "55 Meter Hurdles",
+   "mark": "11.57",
+   "place": "15th",
+   "round": "Finals",
+   "division": ""
+  },
+  {
+   "meet_id": "791540",
+   "date": "2026-12-11",
+   "meet": "Tower Hill School Indoor Invitational #1",
+   "season": "indoor",
+   "gender": "Girls",
+   "first": "Ayanna",
+   "last": "Osorio",
+   "grade": 10,
+   "event": "Shot Put",
+   "mark": "29-3",
+   "place": "6th",
+   "round": "Finals",
+   "division": ""
+  },
+  {
+   "meet_id": "791540",
+   "date": "2026-12-11",
+   "meet": "Tower Hill School Indoor Invitational #1",
+   "season": "indoor",
+   "gender": "Girls",
+   "first": "Jeanette",
+   "last": "Pambou",
+   "grade": 10,
+   "event": "Shot Put",
+   "mark": "25-0.5",
+   "place": "11th",
+   "round": "Finals",
+   "division": ""
+  },
+  {
+   "meet_id": "791540",
+   "date": "2026-12-11",
+   "meet": "Tower Hill School Indoor Invitational #1",
+   "season": "indoor",
+   "gender": "Girls",
+   "first": "Lucy",
+   "last": "Choa",
+   "grade": 10,
+   "event": "Shot Put",
+   "mark": "20-4",
+   "place": "21st",
+   "round": "Finals",
+   "division": ""
+  },
+  {
+   "meet_id": "791540",
+   "date": "2026-12-11",
+   "meet": "Tower Hill School Indoor Invitational #1",
+   "season": "indoor",
+   "gender": "Boys",
+   "first": "Teddy",
+   "last": "Zeberkiewicz",
+   "grade": 9,
+   "event": "55 Meter Dash",
+   "mark": "7.76",
+   "place": "53rd",
+   "round": "Finals",
+   "division": ""
+  },
+  {
+   "meet_id": "791540",
+   "date": "2026-12-11",
+   "meet": "Tower Hill School Indoor Invitational #1",
+   "season": "indoor",
+   "gender": "Boys",
+   "first": "Teddy",
+   "last": "Zeberkiewicz",
+   "grade": 9,
+   "event": "200 Meter Dash",
+   "mark": "38.95",
+   "place": "59th",
+   "round": "Finals",
+   "division": ""
+  },
+  {
+   "meet_id": "791540",
+   "date": "2026-12-11",
+   "meet": "Tower Hill School Indoor Invitational #1",
+   "season": "indoor",
+   "gender": "Boys",
+   "first": "Alex",
+   "last": "Austria",
+   "grade": 11,
+   "event": "800 Meter Run",
+   "mark": "2:11.03",
+   "place": "3rd",
+   "round": "Finals",
+   "division": ""
+  },
+  {
+   "meet_id": "791540",
+   "date": "2026-12-11",
+   "meet": "Tower Hill School Indoor Invitational #1",
+   "season": "indoor",
+   "gender": "Boys",
+   "first": "Cam",
+   "last": "Jones",
+   "grade": 11,
+   "event": "Shot Put",
+   "mark": "32-0",
+   "place": "18th",
+   "round": "Finals",
+   "division": ""
+  }
+ ],
+ "relays": [
+  {
+   "meet_id": "791540",
+   "date": "2026-12-11",
+   "meet": "Tower Hill School Indoor Invitational #1",
+   "season": "indoor",
+   "gender": "Girls",
+   "event": "4x200 Meter Relay",
+   "mark": "2:21.78",
+   "place": "22nd",
+   "round": "Finals",
+   "division": "",
+   "runners": []
+  }
+ ]
 }
